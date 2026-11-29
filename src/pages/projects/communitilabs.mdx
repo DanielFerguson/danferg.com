@@ -2,7 +2,7 @@
 layout: ../../layouts/ProjectLayout.astro
 title: Communiti Labs
 seoTitle: "Communiti Labs: a civic tech founder retrospective"
-description: A founder retrospective on turning fragmented community feedback into defensible evidence—and learning why meaningful product impact did not sustain the company.
+description: A founder retrospective on turning messy community feedback into traceable evidence, and why strong product impact didn't sustain the company.
 tags:
   - Civic technology
   - Product strategy
@@ -100,27 +100,17 @@ export const impactMetrics = [
   },
 ];
 
-## The outcome, honestly
-
-Communiti Labs did not become the sustainable company we set out to build. It also did real and consequential work.
-
-Across three years, our team moved from research interviews and rough sketches to products that helped engagement practitioners bring fragmented community feedback into one evidence trail. In 2025 alone, Communiti Analysis processed more than 2.5 million contributions and returned thousands of hours to the people responsible for understanding them.
-
-Those truths belong together. Product impact is not the same thing as commercial sustainability, and a meaningful mission does not remove the need for a repeatable path to market. This is the story of what we built, how it evolved, what worked, and what I would do differently.
-
 ## The question that started it
 
-Steven Germain and I began with a broad question: **how might we help Victorians better engage with community and natural spaces?** We did not begin with a predetermined product.
+Communiti Labs ran for three years before we began winding it down in 2026. Steven Germain and I didn't start with a product in mind. We started with a broad question: how might we help Victorians better engage with community and natural spaces?
 
-We cold-called and emailed around 100 practitioners and asked what they loved about their work and what stopped them from doing it well. Across those conversations we identified roughly 13 recurring challenges. One thread connected almost everyone: they had too much data and not enough time, resources, or specialised skills to bring it together meaningfully.
+We cold-called and emailed around 100 practitioners and asked what they loved about their work and what got in the way. Across those conversations, roughly 13 recurring challenges kept surfacing, with one thread connecting almost everyone: too much fragmented feedback, and not enough time, resources, or specialised skills to pull it together properly.
 
-These were _people people_. They cared about advocating for communities, building relationships, and helping organisations make better decisions. But the better they engaged, the more work they created for themselves across workshops, surveys, handwritten notes, spreadsheets, submissions, recordings, interviews, and reports.
-
-Our ambition became simple to say and difficult to deliver: **help ensure that no community voice was lost.**
+These were _people people_. They cared about advocating for communities, building relationships, and helping organisations make better decisions. Yet the better they did their job, the more work they created for themselves across workshops, surveys, handwritten notes, spreadsheets, submissions, recordings, interviews, and reports. Our goal settled around a plain idea: help make sure no community voice got lost in the pile.
 
 <CaseStudyFigure
   number="02"
-  label="Origins — identity and first sketch"
+  label="Origins: identity and first sketch"
   layout="two-up"
   items={[
     {
@@ -139,24 +129,24 @@ Our ambition became simple to say and difficult to deliver: **help ensure that n
   ]}
 />
 
-<CaseStudyDataBand label="Milestones — 2023 to 2026" items={milestones} />
+<CaseStudyDataBand label="Milestones: 2023 to 2026" items={milestones} />
 
-## Turning research into product rules
+## Co-designing Communiti Analysis
 
-We began with Communiti Analysis and spent 2024 co-designing it with practitioners and organisations across 13 local-government areas and councils. That was separate from the 13 recurring challenges identified during discovery: one number described the research themes; the other described the breadth of people and places involved in shaping the product.
+We started with Communiti Analysis and spent 2024 co-designing it alongside practitioners and organisations across 13 local-government areas and councils. That number was separate from the 13 recurring challenges from discovery: one came from the research themes, the other from the breadth of people and places helping shape the software.
 
-The work established a set of non-negotiable product rules:
+Those sessions pinned down four non-negotiable rules for the product:
 
 - Accept the messy formats engagement actually produces.
-- Preserve the original evidence behind every conclusion.
-- Keep practitioners in control of interpretation and review.
+- Keep the original evidence attached to every conclusion.
+- Leave practitioners in control of interpretation and review.
 - Make the final reasoning easy to trace, question, and defend.
 
-The first prototype proved the broad workflow. Twelve months of observation and feedback turned it into a shared analysis workspace grounded in how projects were actually run.
+The first prototype proved the rough workflow. Twelve months of watching how projects actually ran turned it into a shared analysis workspace.
 
 <CaseStudyFigure
   number="03"
-  label="Product evolution — prototype to workspace"
+  label="Product evolution: prototype to workspace"
   layout="two-up"
   items={[
     {
@@ -173,15 +163,13 @@ The first prototype proved the broad workflow. Twelve months of observation and 
   ]}
 />
 
-## Taking Communiti Analysis to market
+## Taking it to market, with auditability at the centre
 
-The first public version was presented at Engage by the Beach in 2024. In 2025, we took the product to market as Communiti Analysis.
-
-It brought surveys, spreadsheets, documents, written submissions, transcripts, recordings, images, and in-person feedback into one workspace. Teams could identify themes, topics, sentiment, arguments, and supporting evidence without treating every channel as a separate analysis project.
+We presented the first public version at Engage by the Beach in 2024 and took Communiti Analysis to market in 2025. It pulled surveys, spreadsheets, documents, written submissions, transcripts, recordings, images, and in-person notes into one workspace, letting teams work through themes, topics, sentiment, arguments, and supporting evidence without treating every channel as a separate analysis job.
 
 <CaseStudyFigure
   number="04"
-  label="Milestone — first public version"
+  label="Milestone: first public version"
   layout="single"
   items={[
     {
@@ -193,19 +181,15 @@ It brought surveys, spreadsheets, documents, written submissions, transcripts, r
   ]}
 />
 
-## Auditability was the product
-
-The aim was never merely to produce a plausible summary or add a chatbot to an existing workflow. Every answer needed to show its working.
-
-Themes, arguments, positions, and reports had to lead reviewers back to the individual, verbatim contributions from which they were derived. The technology was intended to support practitioner judgement, not quietly replace it. That distinction mattered in work shaped by public accountability, conflicting experiences, and decisions with real consequences.
+A plausible summary or a chatbot bolted onto uploaded files wouldn't have been enough. Every theme, argument, position, and report had to lead a reviewer straight back to the individual, verbatim contributions behind it. In work shaped by public accountability, conflicting experiences, and real-world decisions, software has to back up practitioner judgement so people can check and defend how a conclusion was reached.
 
 > It is never good enough to say, “The platform told me so.”
 
-Building that evidence trail at the convergence of rapidly developing language models, traditional machine learning, and qualitative and quantitative research was one of the hardest technical challenges of my career. It was also one of the most rewarding.
+Building that evidence trail across rapidly changing language models, traditional machine learning, and qualitative and quantitative research was one of the hardest, and most rewarding, engineering problems I've worked on.
 
 <CaseStudyFigure
   number="05"
-  label="Product principle — follow the evidence"
+  label="Product principle: follow the evidence"
   layout="single"
   items={[
     {
@@ -217,17 +201,17 @@ Building that evidence trail at the convergence of rapidly developing language m
   ]}
 />
 
-## What product progress looked like
+## What product use looked like in 2025
 
-The numbers below describe product use and estimated customer value. They do not describe a sustainable business, and the distinction matters.
+In 2025, Communiti Analysis processed more than 2.5 million community contributions and saved teams thousands of hours of manual synthesis. Those figures show real product use and estimated customer value, though they don't describe a sustainable business, and keeping that distinction clear matters.
 
-<CaseStudyDataBand label="2025 — product impact" items={impactMetrics} />
+<CaseStudyDataBand label="2025: product impact" items={impactMetrics} />
 
-The time-saved and ROI figures were estimates based on the manual coding and synthesis avoided relative to platform investment. They were useful indicators of customer value, not audited financial results.
+The hours-saved and ROI figures were estimates based on avoided manual coding and synthesis compared with platform spend. They were useful indicators of customer value, not audited financial results.
 
 <CaseStudyFigure
   number="06"
-  label="Progress — impact and iteration"
+  label="Progress: impact and iteration"
   layout="two-up"
   items={[
     {
@@ -247,21 +231,23 @@ The time-saved and ROI figures were estimates based on the manual coding and syn
   ]}
 />
 
-The practitioner reactions mattered just as much as the totals:
+Hearing how practitioners reacted mattered just as much as the totals. Stephanie Roberts at Campbelltown City Council summed up the time shift after running a report:
 
-> “I can't believe this took about 20 minutes to produce. It's exactly how I'd set out my engagement report—but without the hours and hours of manual work.” — Stephanie Roberts, Campbelltown City Council
+> “I can't believe this took about 20 minutes to produce. It's exactly how I'd set out my engagement report, but without the hours and hours of manual work.”
 
-> “What took us three weeks in consulting, Communiti Analysis did in minutes.” — Joyce Jiao, Herekind
+Joyce Jiao at Herekind put it even more directly:
+
+> “What took us three weeks in consulting, Communiti Analysis did in minutes.”
 
 ## Looking beyond the online portal
 
-Our research eventually led to a broader question: **what would community engagement look like if technology supported the entire process, not only the survey or the analysis at the end?**
+Our research eventually pushed us towards a wider question: what would community engagement look like if software supported the whole process, rather than just the survey or the analysis at the end?
 
-That question became Communiti Conversations. We began building an engagement operating system through which teams could plan together, engage across multiple channels, review participation consistently, hand feedback into analysis, and [close the loop](/articles/democracy-doesnt-need-another-survey) with their communities.
+That led to Communiti Conversations. We started building an engagement workspace where teams could plan together, gather input across multiple channels, review participation consistently, pass feedback straight into analysis, and [close the loop](/articles/democracy-doesnt-need-another-survey) with their communities.
 
 <CaseStudyFigure
   number="07"
-  label="Platform expansion — connected project workspace"
+  label="Platform expansion: connected project workspace"
   layout="single"
   items={[
     {
@@ -273,11 +259,11 @@ That question became Communiti Conversations. We began building an engagement op
   ]}
 />
 
-Communities should not have to come to a platform simply because it is convenient for the organisation running the engagement. Participation needed to work across web forms, SMS, email, voice, uploads, in-person activities, and the other channels people already used. Multilingual participation and follow-up also needed to be part of the complete workflow rather than separate, inconsistent tasks.
+Communities shouldn't have to visit a portal simply because it suits the organisation running the consultation. Participation had to work across web forms, SMS, email, voice, uploads, in-person activities, and whichever channels people already used, with multilingual participation and follow-up built into the same workflow instead of bolted on afterwards.
 
 <CaseStudyFigure
   number="08"
-  label="Platform expansion — multichannel participation"
+  label="Platform expansion: multichannel participation"
   layout="two-up"
   items={[
     {
@@ -295,22 +281,22 @@ Communities should not have to come to a platform simply because it is convenien
   ]}
 />
 
-We did not have enough time to give Conversations the future it deserved. Its first pilots nevertheless strengthened my belief that the underlying thesis was right: public participation needs connected systems for planning, participation, analysis, decision-making, and accountability—not simply another online portal.
+We didn't have enough time to take Conversations as far as it needed to go. Even so, the early pilots backed up the thesis: public participation needs connected systems for planning, participation, analysis, decision-making, and accountability, rather than another standalone portal.
 
-## What did not work
+## Why it didn't become a sustainable company
 
-Meaningful product outcomes did not become a repeatable and sustainable path to market quickly enough. Enthusiasm for the mission was real, but enthusiasm and the organisational conditions required to purchase, adopt, and champion a new category of technology were not the same thing.
+Real product impact didn't turn into a repeatable, sustainable path to market fast enough. People genuinely cared about the mission, but enthusiasm wasn't the same thing as having the organisational conditions in place to buy, adopt, and champion a new category of software.
 
-We could have narrowed our focus sooner. I could have validated willingness and capacity to buy more rigorously, treated procurement and change management as part of the product problem, and built a more disciplined go-to-market motion before broadening the platform vision.
+Looking back, I'd narrow our focus sooner. I should've tested willingness and capacity to buy much harder, treated procurement and change management as part of the product problem, and built a more disciplined go-to-market motion before broadening the platform.
 
-Health and personal capacity also shaped the decision to wind down. A company cannot sustainably pursue its mission when continuing requires more from its people than they can responsibly keep giving. As co-founder and CEO, the responsibility for recognising and responding to those realities was ultimately mine.
+Health and personal capacity also shaped the decision to wind down. A company can't keep chasing its mission when staying afloat demands more from its people than they can responsibly keep giving. As co-founder and CEO, recognising and acting on that was ultimately my responsibility.
 
-Failure to create a sustainable company does not erase what the team built or the value customers received. It does change how I understand the work: a strong product, a necessary mission, and impressive use are all meaningful, but none is a substitute for a durable business model.
+Winding the company down doesn't erase what the team built or the value customers got from it. It did leave me clearer on a hard reality: a good product, a worthwhile mission, and strong usage all matter, and none of them replace a durable business model.
 
 ## What remains
 
-Communiti Labs existed because Steven, Finn, Jarryd, Laura, Becky, our customers, pilot partners, investors, advisers, and many generous practitioners chose to give an ambitious idea their time, trust, criticism, and care. The quality of their work should never be confused with the outcome of the company.
+Communiti Labs only existed because Steven, Finn, Jarryd, Laura, Becky, our customers, pilot partners, investors, advisers, and a lot of generous practitioners gave an ambitious idea their time, trust, criticism, and care. The quality of their work shouldn't be confused with how the company ended.
 
-The mission remains important. Community voices still deserve to be heard, understood, and reflected in the decisions that shape people’s lives. The products and technology may yet continue in another form, but their future was not settled when we announced the wind-down.
+The underlying problem hasn't gone away. Community voices still deserve to be heard, understood, and reflected in the decisions that affect people's lives. The products and technology may still continue in another form, though their future wasn't settled when we announced the wind-down.
 
-The full personal account—including the people who made the journey possible and the circumstances behind the decision—is in [Closing a chapter: Thank you from Communiti Labs](https://communitilabs.com/blogs/2026-07-13-closing-a-chapter-thank-you-from-communiti-labs).
+The full personal account, including the people behind it and the circumstances of the decision, is in [Closing a chapter: Thank you from Communiti Labs](https://communitilabs.com/blogs/2026-07-13-closing-a-chapter-thank-you-from-communiti-labs).

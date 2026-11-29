@@ -25,70 +25,60 @@ publishedDate: "2026-07-17"
 updatedDate: "2026-08-24"
 ---
 
-## The fortnightly ritual I wanted to make easier
+## The fortnightly dinner ritual
 
-Every couple of weeks, my wife and I sit down to work out what we are going to eat. We talk through the nights ahead, find meals that sound good, make the grocery list, remember what has run out, and eventually place an order.
+Every couple of weeks, my wife and I sit down to figure out what we're eating. We talk through the week ahead, pick meals that sound good, pull together a grocery list, remember what's run out, and eventually put an order in.
 
-It works. It can also consume a few hours.
+It works, though it can easily swallow a few hours. I started Chef to keep the freedom of shopping for ourselves while cutting out the repetitive coordination: who's eating, what worked last time, which nights are busy, what's already in the pantry, and whether the final shop still resembles the plan.
 
-Chef began as my attempt to keep the freedom of shopping for ourselves while removing more of the coordination: who is eating, what we enjoyed last time, which nights are busy, what is already in the pantry, and whether the final shop still resembles the plan.
+## Starting with a full web app
 
-## The application prototype
+The first version of Chef grew into a substantial private Laravel, Inertia, and React application. It handled everything from a planning chat through editable meal plans, household constraints, versioned recipes, traceable grocery lists, cooking progress, and person-by-person feedback.
 
-The first Chef became a substantial private Laravel, Inertia and React application. It covered the journey from a planning conversation through editable plans, explicit household constraints, versioned recipes, traceable grocery lists, cooking progress and person-specific feedback.
-
-Its central product rule was:
+Its guiding product rule was simple:
 
 > Conversation is the primary interface for intent; structured state is the source of what the household actually decided.
 
-That distinction still matters. An allergy, preference, meal, grocery item or outcome should not quietly disappear when a chat ends. The prototype showed that the workflow was coherent, but it also showed how much application I would need to distribute and maintain before another household could try the useful part.
+That distinction still holds up. An allergy, preference, planned meal, grocery item, or bit of feedback shouldn't disappear the moment a chat scrolls away. The prototype proved the workflow made sense, though it also made clear how much web infrastructure I'd have to host and maintain before another household could even try the useful part.
 
-## The first simplification was not simple enough
+## Why the first Agent Skills version was still too heavy
 
-I initially turned the product into five portable Agent Skills backed by a Python utility and SQLite. That became Chef 0.1. It retained the strongest parts of the application model: explicit safety records, immutable recipe versions, plan and grocery states, traceable approvals and verified basket quantities.
+Next, I distilled the product into five portable Agent Skills backed by a Python utility and SQLite, which became Chef 0.1. It carried over the best parts of the web app's data model: explicit safety records, immutable recipe versions, plan and grocery states, traceable approvals, and verified basket quantities.
 
-It was technically tidy. It was also asking someone planning dinner to operate a small records system.
+It was technically tidy, yet it still asked someone planning dinner to operate a miniature records system.
 
-The mismatch became particularly obvious in the conversations I actually wanted Chef to support. A useful exchange might begin with a few dinner ideas, continue with “let’s do the chicken schnitzel”, then move straight into the recipe and a single-serve calorie estimate for Bevel. Another week might involve “we had the burgers”, “what’s left?” and “we already have rice and soy sauce”. None of those moments benefits from an internal ID or an approval phrase.
+That mismatch showed up fast in normal use. A real exchange might start with a few dinner ideas, move to "let's do the chicken schnitzel", and jump straight into the recipe and a single-serve calorie estimate for Bevel. Another week is just "we had the burgers", "what's left?", and "we already have rice and soy sauce". None of those moments benefits from internal IDs or formal approval phrases. The database was solving problems the public skill didn't have yet.
 
-The database was solving problems the public skill did not yet have.
+## Stripping it back to Markdown in 0.2
 
-## Markdown is enough for this version
+Chef 0.2 pares the public release down to two skills. The main `chef` skill covers household setup, meal planning, recipes, cooking guidance, nutrition estimates, and feedback, while `chef-prepare-shop` handles grocery lists and explicitly requested basket filling.
 
-Chef 0.2 reduces the public product to two skills. The main `chef` skill handles household setup, planning, recipes, cooking guidance, nutrition estimates and feedback. `chef-prepare-shop` handles grocery lists and explicitly requested basket filling.
+On local Codex, the durable state is plain Markdown inside `~/Documents/Chef`:
 
-On local Codex, the durable record is now ordinary Markdown under `~/Documents/Chef`:
+- `MEMORY.md` holds household details, explicit safety requirements, preferences, planning defaults, usual staples, and a compact current-plan checklist.
+- `plans/YYYY-Www.md` keeps the full week, temporary pantry notes, grocery list, recipes used while planning, and reported outcomes.
+- `recipes/<slug>.md` is only created when someone explicitly asks to save, favourite, or repeat a recipe.
 
-- `MEMORY.md` keeps the household, explicit safety requirements, preferences, planning defaults, usual staples and a compact current-plan checklist.
-- `plans/YYYY-Www.md` keeps the detailed week, temporary pantry declarations, grocery list, recipes used during planning and reported outcomes.
-- `recipes/<slug>.md` exists only when someone explicitly asks to save, favourite or repeat a recipe.
+It's intentionally simpler. You can open the files, edit the wording yourself, add your own headings, and back them up however you like. Before writing anything, the skill re-reads the file and patches only the relevant section so custom headings stay intact. Built-in agent memory can still act as a quick recall cue, though the Markdown files remain the household's source of truth. On a host without local file access, Chef runs for that session and tells you plainly that nothing was saved.
 
-This is deliberately less clever. People can read the files, fix my wording, add their own section and back them up with whatever they already use. The skill re-reads a file immediately before changing it and patches only the relevant section, so an unknown heading is not an invitation to rewrite the document.
+## Remembering without turning dinner into data entry
 
-Built-in agent memory can still be a useful recall cue, but it is not Chef’s source of household truth. On a host without local file access, Chef continues the conversation for that session and says honestly that nothing was saved.
+Clear facts get saved straight away. If you mention you love Korean food, hate mushrooms, or usually plan four dinners, Chef notes it without asking you to confirm what you just said. Direct allergies and safety rules are recorded and acknowledged immediately.
 
-## What Chef remembers without making dinner feel like data entry
+Ambiguous remarks get a quick check first. "We avoid peanuts" could mean a serious allergy, a household rule, or a mild preference, so Chef asks before writing it into the safety section. Casual feedback can become a preference note, never a silent allergy entry, and weakening an existing safety rule always needs an explicit instruction.
 
-Clear statements can be useful immediately. If someone says they love Korean food, dislike mushrooms or usually plan four dinners, Chef records it without asking them to confirm what they just said. A direct allergy or safety statement is recorded and acknowledged.
+Plans work the same way. Saying "we had burgers" ticks off that meal, and "let's do the schnitzel tonight" moves it to tonight. The files stay structured enough to answer "what's left?", while you just talk normally.
 
-Ambiguity is different. “We avoid peanuts” might describe an allergy, a household rule or an ordinary preference. Chef asks before putting that in the safety section. Feedback can become an observation, but it cannot silently become an allergy. Weakening a safety requirement still needs an explicit instruction.
+## A clearer line around shopping
 
-The same principle applies to plans. “We had burgers” can tick off the matching meal. “Let’s do the schnitzel tonight” can move it to tonight. The underlying file remains structured enough to answer “what’s left?”, but the household does not have to speak in state transitions.
+An early computer-use experiment successfully filled a real online grocery basket for review, though it also showed how brittle automated shopping is when retailer layouts change, sessions expire, products get substituted, or verification is uncertain.
 
-## A smaller, clearer shopping boundary
+Chef 0.2 keeps one sharp boundary: asking for a grocery list never touches your basket, whereas explicitly asking Chef to "fill my cart" does. That direct request is enough authority without reciting a confirmation token. Even then, Chef inspects and preserves whatever is already in your basket, works from absolute intended quantities, checks explicit dietary rules where current product details are visible, and verifies the final basket itself. If a line item can't be verified, it tells you which one instead of calling the shop done. Checkout, payment, fulfilment, address changes, restricted products, and order placement always stay with a human. Chef isn't endorsed by Coles, Woolworths, or any other retailer.
 
-The early computer-use experiment successfully assembled a real grocery basket for review. It also exposed the fragile boundary around changing retailer sites, logged-in sessions, product substitutions and uncertain verification.
+## What's out now
 
-Chef 0.2 keeps one consequential distinction. Asking for a grocery list does not change a basket. Directly asking Chef to “fill my cart” does.
+The public `0.2.0` release bundles the two instruction-only skills, three Markdown templates, an installable OpenAI plugin, portable Agent Skills packaging, synthetic acceptance cases, and deterministic release checks.
 
-That request is sufficient authority; there is no token to repeat. Chef still inspects and preserves the existing basket, works with absolute intended quantities, checks explicit dietary requirements where current product information is visible and verifies the final basket itself. If one line cannot be verified, it says which one rather than calling the shop complete.
+The [plugin ZIP](https://github.com/DanielFerguson/chef-skills/releases/download/v0.2.0/chef-plugin-0.2.0.zip), [portable Agent Skills ZIP](https://github.com/DanielFerguson/chef-skills/releases/download/v0.2.0/chef-agent-skills-0.2.0.zip), checksums, and source are all public, and the [0.1.0 release](https://github.com/DanielFerguson/chef-skills/releases/tag/v0.1.0) stays archived for anyone who prefers the SQLite records version. OpenAI directory submission is still a separate step.
 
-Checkout, payment, fulfilment, address changes, restricted products and order placement remain human-controlled. Chef is not endorsed by Coles, Woolworths or another retailer.
-
-## What is available now
-
-The public `0.2.0` release includes the two instruction-only skills, three Markdown templates, an installable OpenAI plugin, portable Agent Skills packaging, synthetic acceptance cases and deterministic release checks.
-
-The [plugin ZIP](https://github.com/DanielFerguson/chef-skills/releases/download/v0.2.0/chef-plugin-0.2.0.zip), [portable Agent Skills ZIP](https://github.com/DanielFerguson/chef-skills/releases/download/v0.2.0/chef-agent-skills-0.2.0.zip), checksums and source are publicly available. The [0.1.0 release](https://github.com/DanielFerguson/chef-skills/releases/tag/v0.1.0) remains archived for anyone who wants the records-oriented version. OpenAI directory submission is still a separate step.
-
-I think this is closer to the product I was trying to build in the first place: enough memory to make the next conversation better, in a form a person can inspect, without making the household learn the machinery behind it.
+This version feels much closer to what I originally wanted: enough transparent memory to make the next conversation easier, in files a person can inspect, without asking a household to learn the machinery behind it.

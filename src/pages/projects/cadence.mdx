@@ -19,7 +19,7 @@ imageAlt: Cadence fused beneath a MacBook Pro camera notch, tracking spoken word
 heroCaption: Cadence anchored directly beneath the MacBook camera notch, tracking speech with a five-band audio beam, dimmed spoken text above, an amber [pause] cue, and Cue 2/3 progress on the right ear.
 canonicalUrl: /projects/cadence
 publishedDate: "2026-11-27"
-updatedDate: "2026-11-28"
+updatedDate: "2026-11-29"
 release:
   version: "1.2.0"
   releaseDateLabel: "28 November 2026"
@@ -50,24 +50,24 @@ import workspaceDark from "../../assets/projects/cadence/workspace-dark.webp";
 import settingsVoice from "../../assets/projects/cadence/settings-voice.webp";
 import settingsPrompter from "../../assets/projects/cadence/settings-prompter.webp";
 
-## Keeping your eye line near the lens
+## Why I built Cadence
 
-Every time you record a product walkthrough, film a short update, or run an important client call, you hit the same minor dilemma. Either you try to memorise every point under pressure, or you keep notes off to the side and your eyes visibly drift away from the camera while you talk.
+Recording a product walkthrough or filming a quick update always brings up the same small annoyance. Either you try to remember every point under pressure, or you keep notes off to the side of the screen and your eyes noticeably drift away from the camera while you speak.
 
-Existing Mac teleprompters solve parts of that problem, though most ask for a recurring subscription, push your speech through a cloud API, or behave clumsily once you are also running Zoom, Loom, OBS, or a pair of AirPods. I wanted something free, native, and completely local on my Mac, and I was curious how far macOS 26's built-in on-device speech stack could go compared with open local streaming models.
+Mac teleprompters have been around for years, though most want a recurring subscription, send your audio to a cloud API, or get clumsy once Zoom, Loom, OBS, or a pair of AirPods are also open. I wanted something free, native, and completely offline on my Mac. I was also curious how well macOS 26's built-in on-device speech stack actually stacked up against open local streaming models when you put them side by side on the same script.
 
-Cadence is the result. It is a native Swift 6 macOS app for Apple Silicon that attaches a pitch-black teleprompter directly to your MacBook camera notch, listens locally on your machine, and scrolls your script at your real speaking pace. Speed up when you have momentum, slow down to land a point, or stop to breathe and improvise; the text waits calmly until you rejoin it.
+So I built Cadence: a native Swift 6 app for Apple Silicon that attaches a pitch-black teleprompter straight to the MacBook camera notch, listens locally, and scrolls at whatever pace you actually speak. Speed up when you're in a rhythm, slow down to land a point, or stop to improvise, and the text waits until you pick it back up.
 
 <CaseStudyDataBand
   label="Cadence 1.2.0: core release specs"
   items={cadenceAtAGlance}
 />
 
-## Living inside the MacBook notch
+## Putting the script inside the notch
 
-The placement is the main trick. Because the camera lens sits right inside the MacBook notch, putting the active reading line immediately below that bezel keeps your gaze natural on video. The notch Live Activity interaction was directly inspired by [Moody Teleprompter](https://moodyteleprompter.com/), adapted around local speech tracking and a native script library.
+Because the MacBook camera sits inside the notch, putting your active reading line right below that bezel keeps your eye line close to the lens. That notch interaction was inspired directly by [Moody Teleprompter](https://moodyteleprompter.com/), rebuilt around local voice tracking and a proper script library.
 
-To make the window feel attached to the hardware rather than pasted over the menu bar, the overlay uses a non-activating floating `NSPanel` matched to pure black (`#000000`) with concave top shoulders that melt into the physical notch bezel. Your active reading anchor sits at 28% from the top of the viewport, with spoken text dimmed to 38%, the active line at full contrast, and upcoming lines at 80% so your eye does not hunt for its place.
+To make the prompter look attached to the display rather than stuck over the menu bar, it runs in a non-activating floating `NSPanel` matched to pure black (`#000000`) with concave top corners that blend into the bezel. Your active reading anchor sits 28% down from the top, with spoken lines dimmed to 38%, the active line at full contrast, and upcoming lines at 80% so your eye doesn't hunt for its place.
 
 <CadenceGalleryFigure
   number="01"
@@ -85,9 +85,9 @@ To make the window feel attached to the hardware rather than pasted over the men
   ]}
 />
 
-Motion matters more than I expected in a teleprompter. Bouncy springs feel playful in a launcher, yet distracting when you are reading out loud on camera. Cadence uses non-bouncy, critically damped transitions across its six notch states: a 3-second countdown ring that pre-warms the microphone, active voice tracking, hover hold, manual pause, a compact tucked pill when you want the text out of the way, and full dismissal.
+Motion turned out to matter more than I expected. Bouncy springs feel fine in a launcher, but they're distracting when you're trying to read out loud on camera. Cadence uses critically damped, non-bouncy transitions across its six notch states: a three-second countdown ring that warms the microphone before word one, active voice tracking, hover hold, manual pause, a compact tucked pill when you want the screen back, and full dismissal.
 
-On an external monitor without a notch, or whenever you want to drag the script closer to an external webcam, one click detaches the prompter into a translucent floating window with symmetrical bottom-corner drag-to-resize.
+When you're on an external monitor without a notch, or using an external webcam, one click detaches the prompter into a translucent floating window with symmetrical bottom-corner drag-to-resize.
 
 <CadenceGalleryFigure
   number="02"
@@ -113,64 +113,20 @@ On an external monitor without a notch, or whenever you want to drag the script 
   ]}
 />
 
-## A script library that behaves like Apple Notes
+## Following your voice without touching your mic routing
 
-Most teleprompters treat writing as an afterthought: you draft in Notion or Notes, copy-paste into a bare text box, and immediately lose your edits the next time you tweak a line during rehearsal. I wanted the editor to be somewhere you can actually keep your talks, walkthroughs, and call outlines.
+Once the text sits in the right place, the harder job is keeping it moving with you without fighting the rest of macOS. Voice-followed teleprompters tend to break down when speech recognition lags or chokes on proper nouns, or when aggressive audio capture grabs the microphone and kicks Bluetooth headphones into low-bandwidth hands-free mode mid-call.
 
-The main workspace borrows Apple Notes' restraint: a three-column native macOS layout with folders, pinned scripts, instant search, live word count and reading-time estimates, and a clean writing canvas. It supports lightweight Markdown cue syntax directly in the editor: `# Section` headings create jumpable cue markers in the notch header, `[pause]`, `[smile]`, and `[breathe]` render as amber stage-cue pills that the voice aligner skips automatically, and `**bold**` emphasises key phrases.
+To stay out of the way, `AudioCaptureService` attaches a passive, read-only `AVAudioEngine` input tap that also drives the five-band Goertzel volume beam in the notch. It leaves AirPods routing alone and doesn't interfere with Zoom, Loom, OBS, or Screen Studio.
 
-Every script stays in plain UTF-8 Markdown mirrors on disk alongside the local library index, and you can import existing `.txt`, `.md`, or `.rtf` files straight into a folder.
+Partial transcripts from that tap go through a three-tier bounded dynamic-programming aligner with Double Metaphone phonetic matching and fuzzy fallback. Even if a local model mishears an acronym or you drop a connecting word, the aligner stays locked onto your place and feeds a target position into a critically damped 120 Hz scroll controller. Voice-activity detection holds the scroll still the moment you pause, and pressing `V` switches to Classic Auto-Scroll between 75 and 240 WPM whenever you'd rather read at a fixed speed.
 
-<CadenceGalleryFigure
-  number="03"
-  label="Apple Notes-inspired three-column workspace"
-  layout="theme-pair"
-  light={workspaceLight}
-  dark={workspaceDark}
-  alt="Cadence three-column macOS workspace showing library folders, pinned scripts, live word count and duration ribbon, and the script editor with section headings and amber stage-cue pills."
-  caption="Folders, pinned scripts, live reading-time estimates, section jump menu, and amber stage-cue pills in native macOS light and dark appearances. Toggle this site's theme to preview both."
-/>
-
-## Drafting and revising scripts from your AI tools via local MCP
-
-A lot of the scripts I want to read on camera start inside another tool: a product walkthrough drafted while looking at a codebase in Cursor, Claude Code, Google Antigravity, or Gemini CLI, or a tight two-minute update shaped in Claude Desktop or ChatGPT. Copying drafts back and forth every time you shorten an intro or add a `[pause]` cue gets old quickly.
-
-Cadence exposes your local script library through the Model Context Protocol (`CadenceMCP`) using two strictly local transports: a bundled native Swift `cadence-mcp` stdio helper (symlinked to `~/.local/bin/cadence-mcp` so paths stay stable and edits still work when Cadence is closed) plus an in-app localhost Streamable HTTP server at `http://127.0.0.1:48621/mcp` bound strictly to loopback with Origin validation. Nothing leaves your machine unless you send it to whatever AI client you are already using.
-
-The server exposes 17 tools covering folder and script management, surgical updates through `edit_script` (find-and-replace, append, or single-section rewrites), `analyze_script` for word-count, pacing, and cue metrics, and `open_script` to highlight a script in the workspace. It also exposes your library as MCP Resources and includes Cadence-native authoring Prompts that already understand `# Section` headings and amber `[stage cue]` pills.
-
-Because letting an external tool edit your speaking notes needs real guardrails, Cadence builds safety into the storage boundary itself:
-
-- **Atomic file locking and live reload:** `Cadence.app` and `cadence-mcp` coordinate reads and writes through POSIX `flock` locks (`ScriptLibraryRepository`) and cross-process notifications, reloading edits straight into the open editor while freezing any active teleprompter session mid-read so your text never jumps while you are speaking.
-- **No sudden overlays or permanent deletes:** `open_script` only selects a script in the workspace and never triggers the notch overlay, and delete calls only move scripts to Recently Deleted.
-- **20-revision undo safety:** Every AI mutation saves a pre-edit snapshot (keeping the last 20 revisions locally) alongside a recent AI activity strip with one-click Revert.
-
-Setup lives inside a dedicated **AI & MCP** tab in Settings (`⌘,`), a **Connect AI** sheet in the workspace toolbar with a subtle live connection indicator, and a quiet dismissible prompt in the sidebar footer until you connect your first client. Rather than making you hand-edit JSON files by default, Cadence uses native deeplinks for Cursor and VS Code, safe backed-up one-click installs for Claude Desktop (plus `.mcpb` export), Claude Code, Gemini CLI, Google Antigravity, and OpenAI Codex, and copyable JSON/URL cards for ChatGPT Desktop and custom clients, backed by a three-layer check (config status, local server self-test, and real client handshake tracking with a Copy Test Prompt button).
-
-<CadenceMCPPanel />
-
-## Syncing scripts to your iPhone
-
-Version 1.2.0 adds a dedicated **iPhone Sync** tab in Settings (`⌘,`) built for the companion [Cadence iOS](/projects/cadence-ios) camera teleprompter app. The goal is simple: write or revise a script at your Mac (or shape it through your AI client over MCP), then step away from your desk and film on your iPhone without emailing yourself text files.
-
-Two-way sync uses a shared `CadenceSync` module with deterministic Last-Write-Wins merging (`LibrarySyncMerger`) and 30-day permanent-delete tombstones, while keeping each device's local prompter settings separate. On the free ad-hoc `.dmg`, **Local Wi-Fi Sync** advertises your Mac over Bonjour (`_cadence-sync._tcp`) and pairs with your iPhone using a single-use two-minute 6-digit code — working completely offline with no cloud account. Private **iCloud CloudKit** sync (`CadenceLibraryZone`) is built into the same engine for Apple Developer provisioned builds, and safely stays inactive on ad-hoc builds without getting in your way.
-
-## On-device voice following without the cloud or audio drama
-
-Voice-followed teleprompting fails in two very specific ways in practice. First, speech recognition lags behind or trips over proper nouns, causing the text to stutter or freeze mid-sentence. Second, poorly behaved audio capture grabs exclusive control of the microphone or flips Bluetooth headphones into low-bandwidth hands-free mode right in the middle of a call.
-
-Cadence separates those responsibilities cleanly across Swift 6 modules: `CadenceCore` handles script storage, parsing, phonetic alignment, and scroll physics; `CadenceSpeech` handles passive audio capture and pluggable speech engines; `CadenceSync` handles local Bonjour Wi-Fi and CloudKit library sync; `CadenceMCP` handles local stdio and loopback HTTP tool calls; and `CadenceApp` owns the SwiftUI and AppKit UI.
-
-On the audio side, `AudioCaptureService` attaches a passive, read-only `AVAudioEngine` input tap (also feeding the 5-band Goertzel volume beam in the notch). It does not hijack AirPods routing or interrupt Zoom, Loom, OBS, or Screen Studio.
-
-On the tracking side, partial transcripts feed a three-tier bounded dynamic-programming aligner paired with Double Metaphone phonetic matching and fuzzy fallback. That lets Cadence stay locked onto your place even when a local model mishears an acronym or you drop a connecting word. The aligner outputs a target position into a critically damped 120 Hz scroll controller, while voice-activity detection holds the scroll steady the moment you stop talking. If you prefer steady pacing instead, press `V` anytime to switch to Classic Auto-Scroll between 75 and 240 WPM.
-
-Part of why I built Cadence was wanting to compare today's local macOS speech engines under identical conditions rather than guessing from model cards. Out of the box, Cadence uses Apple's built-in `SpeechAnalyzer` on the Neural Engine with zero download. Inside Settings, you can also download **Moonshine v2 Tiny**, **Moonshine v2 Small** (via [Moonshine Voice](https://github.com/moonshine-ai/moonshine-swift)), or **NVIDIA Parakeet Realtime EOU** (via [FluidAudio](https://github.com/FluidInference/FluidAudio)) with one click and A/B test latency and accuracy on your own scripts, offline.
+I also wanted to test today's local macOS speech engines under the same conditions instead of guessing from model cards. Out of the box, Cadence uses Apple's built-in `SpeechAnalyzer` on the Neural Engine with no download. Inside Settings, you can pull down Moonshine v2 Tiny or Moonshine v2 Small (via [Moonshine Voice](https://github.com/moonshine-ai/moonshine-swift)), or NVIDIA Parakeet Realtime EOU (via [FluidAudio](https://github.com/FluidInference/FluidAudio)), and compare latency and accuracy offline on your own scripts.
 
 <CadenceSpeechEngines />
 
 <CadenceGalleryFigure
-  number="04"
+  number="03"
   label="Settings: local speech engine manager and live notch geometry preview"
   layout="two-up"
   items={[
@@ -193,24 +149,60 @@ Part of why I built Cadence was wanting to compare today's local macOS speech en
   ]}
 />
 
-## Installing Cadence 1.2.0 on your Mac
+## Keeping your scripts where you actually rehearse
 
-Cadence is free and ready to run on any Apple Silicon Mac (`arm64`) running **macOS 26.0 (Tahoe) or later**. Because version 1.2.0 is ad-hoc signed rather than notarised with a paid Apple Developer ID certificate, macOS Gatekeeper will quarantine the browser-downloaded `.dmg` until you clear the quarantine attribute once. The full four-step setup and SHA-256 verification checksum are below.
+Most teleprompters treat writing as a scratchpad. You draft in Notion or Apple Notes, paste into a bare text box, tweak a clumsy sentence during rehearsal, and immediately have two out-of-sync copies. I wanted Cadence's workspace to be somewhere you can actually keep your talks, walkthroughs, and call outlines.
+
+The library borrows Apple Notes' three-column layout: folders, pinned scripts, instant search, live word counts and reading-time estimates, and a quiet editor. It reads lightweight Markdown cues directly in the canvas. `# Section` headings become jumpable cue markers in the notch header, `[pause]`, `[smile]`, and `[breathe]` show up as amber stage-cue pills that the voice aligner skips automatically, and `**bold**` highlights words you want to stress.
+
+Every script is mirrored to plain UTF-8 Markdown on disk alongside the local index, and you can import existing `.txt`, `.md`, or `.rtf` files straight into a folder.
+
+<CadenceGalleryFigure
+  number="04"
+  label="Apple Notes-inspired three-column workspace"
+  layout="theme-pair"
+  light={workspaceLight}
+  dark={workspaceDark}
+  alt="Cadence three-column macOS workspace showing library folders, pinned scripts, live word count and duration ribbon, and the script editor with section headings and amber stage-cue pills."
+  caption="Folders, pinned scripts, live reading-time estimates, section jump menu, and amber stage-cue pills in native macOS light and dark appearances. Toggle this site's theme to preview both."
+/>
+
+## Editing scripts from AI tools over local MCP
+
+A lot of the scripts I read on camera start somewhere else: a walkthrough drafted while looking at a codebase in Cursor, Claude Code, Google Antigravity, or Gemini CLI, or a short update tightened up in Claude Desktop or ChatGPT. Copying revisions back and forth every time you trim an intro gets old fast.
+
+In v1.1.0, I added a strictly local Model Context Protocol server (`CadenceMCP`) with two local transports: a bundled native Swift `cadence-mcp` stdio helper (symlinked to `~/.local/bin/cadence-mcp` so edits still work when Cadence is closed) and an in-app Streamable HTTP server bound strictly to `http://127.0.0.1:48621/mcp` with Origin checks. Nothing leaves your Mac unless you send it to whichever AI client you're already using.
+
+The server exposes 17 script and folder tools, including surgical edits through `edit_script`, pacing metrics through `analyze_script`, and workspace selection via `open_script`, alongside library resources and authoring prompts that already know Cadence's cue syntax. Both the app and the stdio helper coordinate through POSIX `flock` locks (`ScriptLibraryRepository`) so edits reload live into the open editor, while any active teleprompter session stays frozen mid-read so text never jumps while you're talking. Deletions only move scripts to Recently Deleted, `open_script` never pops the notch overlay unexpectedly, and every AI mutation saves a pre-edit snapshot locally (up to 20 revisions) with one-click Revert.
+
+You can connect clients from the AI & MCP tab in Settings (`⌘,`) or the Connect AI button in the toolbar, using native deeplinks for Cursor and VS Code, backed-up one-click installs for Claude Desktop (including `.mcpb` export), Claude Code, Gemini CLI, Google Antigravity, and OpenAI Codex, or copyable JSON snippets for custom clients.
+
+<CadenceMCPPanel />
+
+## Syncing scripts to your iPhone
+
+Writing at a desk solves half the problem. The other half shows up as soon as you want to film standing up, outdoors, or away from a laptop, so version 1.2.0 added a dedicated iPhone Sync tab in Settings for the companion [Cadence iOS](/projects/cadence-ios) camera teleprompter app.
+
+Both apps share a `CadenceSync` module built around deterministic Last-Write-Wins merging (`LibrarySyncMerger`) and 30-day permanent-delete tombstones, while keeping each device's local prompter settings independent. On the free ad-hoc `.dmg`, local Wi-Fi sync advertises your Mac over Bonjour (`_cadence-sync._tcp`) and pairs with your iPhone using a single-use two-minute 6-digit code, working completely offline with no cloud account. Private iCloud CloudKit sync (`CadenceLibraryZone`) lives in the same module for Apple Developer provisioned builds and stays safely inactive on ad-hoc builds.
+
+Under the hood, the repository is split across five Swift 6 modules: `CadenceCore` for storage, parsing, alignment, and scroll physics; `CadenceSpeech` for audio capture and speech engines; `CadenceSync` for Bonjour and CloudKit sync; `CadenceMCP` for local stdio and loopback HTTP tooling; and `CadenceApp` for the macOS SwiftUI and AppKit UI.
+
+## Installing Cadence 1.2.0
+
+Cadence is free and runs on Apple Silicon Macs (`arm64`) with macOS 26.0 (Tahoe) or later. Because this `.dmg` is ad-hoc signed rather than notarised with a paid Apple Developer ID certificate, macOS Gatekeeper quarantines the download until you clear the quarantine attribute once in Terminal. The four-step install guide and SHA-256 checksum are below.
 
 <CadenceInstallGuide />
 
-## Formatting, shortcuts, and day-to-day control
+## Formatting and keyboard shortcuts
 
-Once a script is open, you should rarely need to touch the mouse while recording. Global shortcuts let you summon the prompter, pause, or jump between `# Section` cues while another application (such as Keynote, Figma, or your browser) keeps focus.
+Once a script is open, you should rarely need to reach for the mouse while recording. Global shortcuts let you summon the prompter, pause, or step through `# Section` cues while another app keeps focus.
 
 <CadenceShortcutsAndSyntax />
 
-## Release notes, privacy, and what still has sharp edges
+## Limits and release notes
 
-Shipping version 1.2.0 today means being clear about the current boundaries alongside what already works well.
-
-Three trade-offs are worth knowing upfront. First, Cadence targets **Apple Silicon and macOS 26.0+** because it leans directly on Apple's modern on-device `SpeechAnalyzer` APIs and Swift 6 concurrency; Intel Macs and older macOS releases are not supported. Second, ad-hoc signing keeps this initial release free of Apple Developer Program overhead, at the cost of that one-line `xattr` step on first launch. If enough people use Cadence regularly, moving to a notarised Developer ID build is already wired into the release pipeline. Third, hiding an overlay from every screen recorder on modern macOS is less absolute than it used to be, so I have documented the `ScreenCaptureKit` caveat plainly below.
+A few limits are worth stating upfront. Cadence targets Apple Silicon and macOS 26.0 or later because it leans directly on Apple's on-device `SpeechAnalyzer` APIs and Swift 6 concurrency, so Intel Macs and older macOS releases aren't supported. Ad-hoc signing keeps the download free of Developer Program overhead at the cost of that one-line `xattr` command on first launch (Developer ID notarisation is already wired into the release pipeline). Hiding an overlay from every screen recorder on modern macOS is also less reliable than it used to be, so I've documented the `ScreenCaptureKit` caveat plainly alongside the release notes below.
 
 <CadenceReleaseNotes />
 
-Building Cadence in a day reinforced something I keep seeing with modern local models and native platform APIs: the distance between "this ought to exist as a focused, offline utility" and a working macOS binary has shrunk dramatically. The interesting work now is not wiring up a cloud API; it is sweat-the-details craft around latency, non-intrusive audio routing, eye-line geometry, and calm motion. If you try Cadence on your Mac and find a script style, microphone setup, or speech engine where it stumbles, I would genuinely like to hear about it.
+If you try Cadence on your Mac and find a script style, microphone setup, or speech engine where it stumbles, send a note. Those real-world edge cases are the ones I'm most keen to fix.

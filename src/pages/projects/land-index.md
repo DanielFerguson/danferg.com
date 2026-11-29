@@ -20,50 +20,35 @@ publishedDate: "2022-08-31"
 updatedDate: "2026-07-10"
 ---
 
-## The planning question
+## The planning gap we wanted to show
 
-As regional cities grow, urban development often expands into the productive land surrounding them. The market price of a parcel can make its development value obvious, but it says far less about the soil, water, climate, and location characteristics that make the same land valuable for agriculture.
+When regional cities expand, urban development often pushes straight into the productive farmland around their edges. A parcel's market price reflects what it's worth to develop, while saying very little about the soil quality, rainfall, water capacity, and proximity that make it valuable for growing food.
 
-The **Innovative Land Index** was created by Team CeRDIfy for GovHack 2019 to explore a different planning signal: could open data reveal where development would carry a larger, less visible cost to food production?
+At GovHack 2019, our team (Team CeRDIfy) built the Innovative Land Index to test a straightforward question: could public datasets reveal where urban growth would carry a higher hidden cost to agriculture? We focused the pilot on roughly 12,200 square kilometres around Ballarat, an area with varied soils and farming uses right next to rapid population growth and urban sprawl.
 
-The pilot focused on roughly 12,200 square kilometres around Ballarat. The region offered a useful test case because it contains diverse soil types and agricultural uses while also facing significant population growth and urban sprawl.
+## Turning point queries into a map layer
 
-## Turning point queries into a landscape
+The biggest technical hurdle was the Agriculture Victoria Soils API. It returned soil attributes for a single coordinate at a time, whereas we needed a continuous map layer we could compare against rainfall, urban centres, and planning zones.
 
-The central technical challenge was the Agriculture Victoria Soils API. It could return soil attributes for one coordinate, but the project needed a continuous spatial layer that could be compared with rainfall, towns, and planning zones.
-
-We generated a one-kilometre grid across the study area and queried the API for every point. Those results were brought into QGIS and interpolated into raster layers. The analysis considered characteristics including:
+To bridge that gap, we generated a one-kilometre grid across the study area, queried the API at every point, pulled the outputs into QGIS, and interpolated them into raster layers. The model combined six variables:
 
 - organic carbon;
 - electrical conductivity and salinity;
 - available water capacity;
 - variance from an agriculturally useful soil pH;
 - average annual rainfall; and
-- distance to the nearest major urban centre as a proxy for food miles.
+- distance to the nearest major urban centre, as a rough proxy for food miles.
 
-Each dataset used different units, so the layers were normalised before being combined. Variables generally associated with agricultural productivity—carbon, water capacity, and rainfall—contributed positively. Salinity and greater distance from distribution centres reduced the relative score.
+Because each dataset used different units, we normalised the layers before combining them. Traits linked to stronger agricultural productivity (organic carbon, water capacity, and rainfall) pushed the score up, while salinity and greater distance from distribution centres pulled it down. Rather than putting a dollar figure on land, the output gave a comparable index showing where multiple farming advantages overlapped.
 
-The result was not a single claim about what a parcel was worth. It was a comparable index showing where several agricultural advantages overlapped.
+## Making the index easy to inspect
 
-## Making the model inspectable
+Instead of stopping at a static report, we published the output as an interactive Leaflet map. Anyone can inspect the colour-coded index alongside simplified planning boundaries for agricultural, rural-living, conservation, urban, and infrastructure zones.
 
-The output became an interactive Leaflet map rather than a static report. Users could view the index as a colour layer and compare it with simplified planning boundaries for agricultural, rural-living, conservation, urban, and infrastructure zones.
+Putting those two layers together made the trade-offs concrete for different readers. Planners can see where proposed growth zones overlap with stronger agricultural pockets; farmers and rural decision-makers can compare location against productive traits; local communities have something more grounded than a zone line when debating sprawl and food security; and environmental specialists can spot where a fuller model would need to layer in water, habitat, and ecological constraints.
 
-That comparison made the idea tangible for several audiences:
+## Where the prototype stops
 
-- **Planners** could see where proposed growth might consume comparatively valuable agricultural land.
-- **Farmers and agricultural decision-makers** could explore the relationship between location and productive characteristics.
-- **Communities** could discuss food security and urban growth with something more concrete than a boundary line.
-- **Environmental specialists** could identify where a broader model should incorporate water, habitat, and ecological constraints.
+We were deliberate about framing the Innovative Land Index as a proof of concept, not a planning tool. Because the source API didn't expose native raster data, interpolating one-kilometre point queries reduced both resolution and certainty. The first model also weighted every variable equally, whereas a real planning instrument would need domain experts, peer review, sensitivity testing, and clear governance.
 
-## The important caveat
-
-ILI was explicitly a proof of concept, not a planning instrument. The source API was not available as a native raster service, so interpolating point queries reduced the resolution and certainty of the original data. The first model also gave variables equal weight where a real planning tool would require domain experts, transparent governance, peer review, and sensitivity testing.
-
-Making that limitation visible was part of the project. Data-driven planning is only trustworthy when people can inspect both the model and the assumptions behind it.
-
-## What I learned
-
-The Innovative Land Index was an early lesson in turning technically available data into something decision-makers can reason about. The difficult work was not drawing a map; it was choosing what the colours meant, showing how they were produced, and resisting the temptation to present a prototype with more authority than it had earned.
-
-That combination—public data, visible methodology, interactive explanation, and honest uncertainty—continues to shape how I think about technology used in public decisions.
+Working on it was a useful early lesson in public-interest data work. Drawing a coloured map is the easy part; the real work is explaining how those numbers were built and being upfront about what a prototype can and can't prove.

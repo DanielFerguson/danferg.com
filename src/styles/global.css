@@ -568,7 +568,7 @@ a:focus-visible {
 }
 
 .mermaid-diagram[data-mermaid-error] .mermaid-diagram__caption::after {
-  content: " — diagram preview unavailable";
+  content: " (diagram preview unavailable)";
   color: var(--ink-muted);
 }
 

@@ -2,8 +2,8 @@
 layout: ../../layouts/ArticleLayout.astro
 title: "Could a guitar pedal club work?"
 seoTitle: "Could a guitar pedal subscription club work?"
-description: "My dad’s pedal-trading habit led me to ask whether a subscription library could work—and whether buying and selling is part of the fun."
-summary: "Possibly, as a small owner-operated business rather than a passive subscription. An Australian service, The Pedal Library, already charges A$29–A$39 a month plus A$26 return freight, or A$84–A$104 per two-monthly swap. My rough model leaves about A$1 a month per member at A$29 including freight, but about A$24 at A$39 plus freight—enough to recover roughly A$275 of pedal inventory per member in about a year."
+description: "My dad’s pedal-trading habit led me to ask whether a subscription library could work, and whether buying and selling is part of the fun."
+summary: "Possibly, as a small owner-operated business rather than a passive subscription. An Australian service, The Pedal Library, already charges A$29–A$39 a month plus A$26 return freight, or A$84–A$104 per two-monthly swap. My rough model leaves about A$1 a month per member at A$29 including freight, but about A$24 at A$39 plus freight, enough to recover roughly A$275 of pedal inventory per member in about a year."
 date: "2026-08-24"
 tags: [startups, product, music]
 imageUrl: /images/og/articles/could-a-guitar-pedal-club-work-og.png
@@ -28,7 +28,7 @@ That made me wonder whether all of this buying and selling is an awkward substit
 
 What would happen if those guitarists paid A$29 a month to join a club? They could keep one pedal at a time, exchange it every couple of months and choose something different from a shared library. Instead of repeatedly buying, listing, negotiating and reselling, they would keep their pedalboard interesting through a membership.
 
-I’m not announcing a pedal business. I wanted to pressure-test the idea because my first attempt at the economics felt both obvious and discouraging. If a pedal costs about A$290 and the membership earns A$29 a month, surely it takes ten months just to recover the cost of serving one customer—before acquiring them, posting anything or making a profit.
+I’m not announcing a pedal business. I wanted to pressure-test the idea because my first attempt at the economics felt both obvious and discouraging. If a pedal costs about A$290 and the membership earns A$29 a month, surely it takes ten months just to recover the cost of serving one customer, before acquiring them, posting anything or making a profit.
 
 That reasoning turned out to be wrong in a useful way.
 
@@ -40,23 +40,23 @@ An Australian business called [The Pedal Library](https://thepedallibrary.com.au
 
 Members pay freight separately. Standard return shipping was A$26, and a member could keep a regular pedal for as long as their membership remained current.
 
-Finding another operator at almost exactly the price I had imagined was encouraging, but only in a narrow sense. It is evidence that someone else has noticed the same behaviour and built an offer around it. It tells me nothing about how many paying members the business has, how long they stay or whether the economics work.
+Finding another operator at almost exactly the price I had imagined was encouraging, but only in a narrow sense. It's evidence that someone else has noticed the same behaviour and built an offer around it. It tells me nothing about how many paying members the business has, how long they stay or whether the economics work.
 
 The more useful clue is the separate freight charge.
 
-A member on the A$29 plan who changes pedals every two months is not really spending A$29 a month. They are spending A$84 per rotation: A$58 in membership fees plus A$26 in freight. The A$39 plan becomes A$104 per rotation. In practice, the service costs A$42–A$52 a month at that pace.
+A member on the A$29 plan who changes pedals every two months isn't really spending A$29 a month. They're spending A$84 per rotation: A$58 in membership fees plus A$26 in freight. The A$39 plan becomes A$104 per rotation. In practice, the service costs A$42–A$52 a month at that pace.
 
-That could still be good value. A guitarist who regularly buys new or near-new pedals, discovers that they do not suit their rig and then accepts a meaningful loss to resell them may happily pay for a simpler way to experiment.
+That could still be good value. A guitarist who regularly buys new or near-new pedals, discovers that they don't suit their rig and then accepts a meaningful loss to resell them may happily pay for a simpler way to experiment.
 
-But a patient trader who buys used, negotiates well and sells locally may lose very little. They may also enjoy the search, the negotiation and the brief satisfaction of owning the pedal. A subscription that removes an inconvenience has value. A subscription that removes part of the hobby does not.
+But a patient trader who buys used, negotiates well and sells locally may lose very little. They may also enjoy the search, the negotiation and the brief satisfaction of owning the pedal. A subscription that removes an inconvenience has value. A subscription that removes part of the hobby doesn't.
 
-My dad may fit somewhere between those two people. I do not know yet, because I have never reconstructed what his last ten pedals actually cost him—or asked whether he would pay to avoid the process.
+My dad may fit somewhere between those two people. I don't know yet, because I've never reconstructed what his last ten pedals actually cost him, or asked whether he'd pay to avoid the process.
 
 ## A pedal is inventory, not a one-customer cost
 
 My original ten-month calculation treated the pedal as though it disappeared when the first customer received it.
 
-It does not. The pedal can return, move to another member and continue earning revenue. It can eventually be sold. The economic cost in any one month is not its entire purchase price; it is depreciation, handling, maintenance and the risk of damage or loss.
+It doesn't. The pedal can return, move to another member and continue earning revenue, and it can eventually be sold. The economic cost in any one month isn't its entire purchase price; it's depreciation, handling, maintenance and the risk of damage or loss.
 
 That separates two questions I had bundled together.
 
@@ -120,11 +120,11 @@ For each one, I would record the purchase price, sale price, time owned, postage
 
 Then I could replace a vague question like “Would you subscribe?” with something concrete:
 
-> Would you pay A$104 every two months to choose a pedal from this particular list, use it with your own rig, then send it back—with no ownership at the end?
+> Would you pay A$104 every two months to choose a pedal from this particular list, use it with your own rig, then send it back with no ownership at the end?
 
 If that still looked promising, the next step would be a paid six-month founding season for perhaps 20 people. At A$219 plus freight for three rotations, that would produce A$4,380 upfront. A sensibly bought used fleet of 25–30 pedals might cost roughly A$5,500–A$6,600, less any existing or consigned stock.
 
-The test would not be whether people said the idea sounded fun. It would be whether they paid, whether the available pedals matched the promise, how often they exchanged them, what handling and repairs really cost, and how many renewed after six months.
+Saying the idea sounds fun wouldn't prove much. The real test would be whether people paid, whether the available pedals matched the promise, how often they exchanged them, what handling and repairs actually cost, and how many renewed after six months.
 
 No custom software is required to learn those things.
 

@@ -34,7 +34,7 @@ const caseStudyLabel = frontmatter.caseStudyLabel || "Product release";
 const nextProject = getNextProject(frontmatter.canonicalUrl);
 const contactTitle = `Trying ${frontmatter.title} on your Mac, or curious how it was built?`;
 const contactDescription =
-  "Send a note if you run into a macOS quirk, want to compare local speech engines, or are curious about the architecture. I am full-time at Spatial Media now, though always glad to hear how the tool holds up in practice.";
+  "Send a note if you run into a macOS quirk, want to compare local speech engines, or are curious about how it works under the hood. I’m full-time at Spatial Media now, though I’m always glad to hear how the app holds up in practice.";
 const contactMailto = createContactMailto({
   subject: `Note on ${frontmatter.title} v${release?.version ?? "1.2.0"}`,
   body: `G'day Dan,\n\nI tried ${frontmatter.title} and wanted to share a quick note.\n\nMac model & macOS version:\n`,

@@ -7,7 +7,7 @@ import SiteSearch from "../components/SiteSearch.astro";
 const SEO: SEO = {
   title: "Page not found | Dan Ferg",
   description:
-    "That page could not be found. Explore Dan Ferg's projects, articles, and work instead.",
+    "That page couldn’t be found. Browse Dan Ferg's projects, articles, and talks instead.",
   imageUrl: "/images/og-default.png",
   robots: "noindex,follow",
   openGraph: { type: "website" },
@@ -22,16 +22,16 @@ const SEO: SEO = {
     <section aria-labelledby="not-found-title" data-motion-intro-group>
       <p class="not-found__eyebrow" data-motion-intro-item>ERROR_404 // PATH_NOT_FOUND</p>
       <p class="not-found__code" aria-hidden="true" data-motion-intro-item>404</p>
-      <h1 id="not-found-title" data-motion-intro-item>This path leads nowhere useful.</h1>
+      <h1 id="not-found-title" data-motion-intro-item>That page isn’t here.</h1>
       <p class="not-found__lede" data-motion-intro-item>
-        The page may have moved, the link may be old, or the URL may have taken a wrong turn.
-        The useful work is still here.
+        It might have moved, the link might be old, or there’s a typo in the address.
+        You can jump to the main sections below or search the site.
       </p>
       <nav class="not-found__actions" aria-label="Page not found options" data-motion-intro-item>
         <a class="not-found__primary" href="/" data-motion-interactive>Return home <span aria-hidden="true" data-motion-arrow>→</span></a>
-        <a href="/projects" data-motion-interactive>Explore projects <span aria-hidden="true" data-motion-arrow>→</span></a>
+        <a href="/projects" data-motion-interactive>Browse projects <span aria-hidden="true" data-motion-arrow>→</span></a>
         <a href="/articles" data-motion-interactive>Read articles <span aria-hidden="true" data-motion-arrow>→</span></a>
-        <a href="/consulting" data-motion-interactive>Work with me <span aria-hidden="true" data-motion-arrow>→</span></a>
+        <a href="/consulting" data-motion-interactive>Get in touch <span aria-hidden="true" data-motion-arrow>→</span></a>
       </nav>
       <div class="not-found__search" data-motion-intro-item>
         <SiteSearch label="Or search the site" placeholder="Search articles, case studies and newsletters…" />

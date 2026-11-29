@@ -14,9 +14,9 @@ export async function GET(context: { site: URL | undefined }) {
   );
 
   return rss({
-    title: "Dan Ferg — articles and dispatches",
+    title: "Dan Ferg | Articles and dispatches",
     description:
-      "Writing about product strategy, useful software, entrepreneurship, evidence, and the work behind Dan Ferg's projects.",
+      "Notes and articles on software, startups, AI, civic tech, and the work behind Dan Ferg's projects.",
     site: context.site || new URL("https://danferg.com"),
     items,
     customData: "<language>en-AU</language>",

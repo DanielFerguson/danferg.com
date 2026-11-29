@@ -20,9 +20,9 @@ canonicalUrl: /articles/i-went-looking-for-pydantic-in-rust
 
 For the past three years, most of the AI tooling, agent harnesses and platforms I have built have been written in PHP.
 
-PHP will always have a special place in my heart. But every time I spend time in a language with stronger static guarantees—Go or Rust—I fall in love all over again. No amount of Larastan, even at its strictest, gives me quite the same peace of mind as a compiler that simply refuses to let an entire class of mistakes through.
+PHP will always have a special place in my heart. But every time I spend time in a language with stronger static guarantees, like Go or Rust, I fall in love all over again. No amount of Larastan, even at its strictest, gives me quite the same peace of mind as a compiler that simply refuses to let an entire class of mistakes through.
 
-That is a large part of Rust's appeal to me. The idea—perhaps the sales pitch—that code I write today could still be compiling and running reliably a decade from now has a strong pull. There is comfort in a language designed to make change safer, especially when the software itself may need to outlive the fashions surrounding it.
+That is a large part of Rust's appeal to me. The idea (or perhaps the sales pitch) that code I write today could still be compiling and running reliably a decade from now has a strong pull. There is comfort in a language designed to make change safer, especially when the software itself may need to outlive the fashions surrounding it.
 
 Over those same years, I have watched the AI ecosystem fall in love with Python. The result has been a flood of frameworks and tools that caught my attention: LangChain and LangGraph, LlamaIndex, DSPy, AutoGen and Pydantic, among many others.
 
@@ -32,7 +32,7 @@ Of all of them, Pydantic was my early bet. It was aimed at a problem I cared abo
 
 Pydantic solves a useful problem in Python. You describe the shape of the data you expect using type annotations, then Pydantic handles the work of turning untrusted input into something the rest of your program can use with much more confidence. It can parse values, coerce compatible types, apply validation rules and return detailed errors when the input doesn't fit.
 
-But I kept wanting the same idea lower in the stack. I wanted something compiled, fast and safe by construction—not only a stronger runtime check around a dynamic language.
+But I kept wanting the same idea lower in the stack. I wanted something compiled, fast and safe by construction, not just a stronger runtime check around a dynamic language.
 
 That led me to a fairly literal question:
 
@@ -110,7 +110,7 @@ impl TryFrom<UserInput> for AdultUser {
 
 `UserInput` represents data that has the right technical shape. Converting it into `AdultUser` establishes the rule the domain actually cares about. If construction of `AdultUser` is kept behind that conversion, other parts of the application can accept an `AdultUser` without checking the age again.
 
-The validation has not disappeared. It has been concentrated at the point where uncertain external data becomes a trusted domain value.
+The validation hasn't disappeared. It's been concentrated at the point where uncertain external data becomes a trusted domain value.
 
 ## Types are not business rules
 
@@ -135,12 +135,12 @@ Pydantic bundles more of that experience together because Python needs a runtime
 
 I started by asking which Rust crate could replace Pydantic.
 
-The more useful question is: **where does uncertain data become trustworthy in a Rust program?**
+The more useful question is: where does uncertain data become trustworthy in a Rust program?
 
 Sometimes the answer will be Serde alone because shape is the only requirement. Sometimes it will be Serde followed by a validation crate. In domain-heavy software, it may be a deliberate conversion from a permissive input type into a much narrower type that makes an important invalid state impossible to express.
 
 Rust doesn't eliminate validation, and its compiler cannot prove that data from the outside world is honest, sensible or commercially valid. What it changes is how much of that uncertainty needs to survive after the boundary has been crossed.
 
-That is more interesting than finding a one-for-one Pydantic equivalent. The goal is not to keep asking whether every value is valid. It is to decide where that question must be answered, encode the answer in a type, and let the compiler help preserve it from there.
+That's more interesting than finding a one-for-one Pydantic equivalent. Rather than repeatedly asking whether every value is still valid, you decide where that question has to be answered, encode the answer in a type, and let the compiler help preserve it from there.
 
 One final caveat: I'm still a novice Rust user, and I wouldn't describe myself as a Python expert either, so take this with the appropriate grain of salt. This article reflects my practical understanding of both languages and how their core tools divide responsibility inside AI applications. There are undoubtedly nuances I have missed, and I expect this mental model to change as I build more with both.

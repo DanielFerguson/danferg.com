@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/ArticleLayout.astro
 title: "AI belongs in the learning loop."
-description: "A first-principles sketch of how AI might support durable learning, personalised practice and better teacher insight—without becoming an answer machine."
+description: "A first-principles sketch of how AI might support durable learning, personalised practice and better teacher insight, without becoming an answer machine."
 summary: "AI should protect the cognitive work of learning, not hand students answers. In one 2025 study, students using a general-purpose GPT did better in practice but scored 17 per cent worse in an unassisted exam. The model I'm sketching has students attempt, explain and later retrieve ideas, with AI giving hints, probing questions and spaced review while teachers own goals, relationships and judgement."
 date: "2026-07-17"
 tags: [ai, education, product]
@@ -17,15 +17,15 @@ imageType: image/png
 canonicalUrl: /articles/ai-belongs-in-the-learning-loop
 ---
 
-I keep coming back to a slightly uncomfortable question: **what if we're using artificial intelligence to make students better at completing schoolwork, but worse at learning?**
+I keep coming back to a slightly uncomfortable question: what if we're using artificial intelligence to make students better at completing schoolwork, but worse at learning?
 
-AI is very good at making an answer appear. Education has a different job: to change what a person can remember, explain, question and apply when the answer—and perhaps the AI—is no longer in front of them.
+AI is very good at making an answer appear. Education has a different job: changing what a person can remember, explain, question and apply when the answer (and perhaps the AI) is no longer in front of them.
 
 That distinction sounds obvious. I'm not sure our current products are designed around it.
 
 Most general-purpose AI tools are rewarded for being helpful as quickly as possible. Ask a question, receive a polished response, move on. That's useful when the objective is to finish a task. It can work against learning when the student needs to retrieve and apply the idea later without assistance.
 
-I've been thinking about what an alternative could look like: not an AI added to education as an answer machine, but AI deliberately built into the learning loop. Something that helps a student encounter an idea, attempt it, explain it, revisit it and gradually make it their own. Something that gives teachers better evidence of understanding while protecting the human relationship at the centre of education.
+I've been thinking about an alternative where AI sits inside the learning loop rather than acting as an answer machine. Instead of handing over finished responses, it would help a student encounter an idea, attempt it, explain it, revisit it and gradually make it their own, while giving teachers clearer evidence of understanding and leaving the human relationship at the centre of the classroom.
 
 What follows isn't a finished model. It's a first-principles sketch that I want to test and pull apart.
 
@@ -46,7 +46,7 @@ flowchart TB
 
 ## Performance is not the same as learning
 
-The most useful warning I've found comes from a 2025 study involving nearly 1,000 high-school mathematics students. Students with access to a general-purpose GPT interface performed much better while practising, but then scored 17 per cent worse than the control group in an unassisted exam. A more carefully constrained tutor, designed to provide safeguards and teacher-authored hints, largely removed that penalty—but did not produce a clear improvement in the unassisted exam either. The researchers' conclusion wasn't that AI has no place in education. It was that [generative AI without guardrails can improve immediate performance while inhibiting learning](https://doi.org/10.1073/pnas.2422633122).
+The most useful warning I've found comes from a 2025 study involving nearly 1,000 high-school mathematics students. Students with access to a general-purpose GPT interface performed much better while practising, but then scored 17 per cent worse than the control group in an unassisted exam. A more carefully constrained tutor, built with safeguards and teacher-authored hints, largely removed that penalty, though it didn't produce a clear improvement in the unassisted exam either. The researchers didn't conclude that AI has no place in education; they concluded that [generative AI without guardrails can improve immediate performance while inhibiting learning](https://doi.org/10.1073/pnas.2422633122).
 
 That gap between _doing well with the tool_ and _learning well enough to do without it_ feels like the heart of the problem.
 
@@ -56,13 +56,13 @@ The early evidence is mixed, which is exactly why I think this deserves serious 
 
 A [2026 review of causal evidence on AI in K–12 education](https://scale.stanford.edu/sites/default/files/The%20Evidence%20Base%20on%20AI%20in%20K-12%20Report.pdf) reaches the more honest position: some tools improve supported performance, some structured tutors show promise, and outcomes for independent reasoning and durable learning remain mixed. Design, context and the learner all matter.
 
-That uncertainty isn't a reason to wait for someone else to work it out. It's a reason to be precise about what we're trying to improve.
+That uncertainty doesn't mean we should wait for someone else to work it out. It just means we need to be precise about what we're trying to improve.
 
 ## Learning is not exposure
 
 One of the ideas that started this train of thought was that learning is less about exposure than recall.
 
-Reading a clear explanation can make a concept feel familiar. Recognition is comforting. It is also easy to mistake for understanding. The harder test is whether I can retrieve the idea later, explain it in my own words, connect it to what I already know and use it in a new situation.
+Reading a clear explanation can make a concept feel familiar. Recognition is comforting. It's also easy to mistake for understanding. The harder test is whether I can retrieve the idea later, explain it in my own words, connect it to what I already know and use it in a new situation.
 
 The evidence for retrieval practice is well established. Actively bringing knowledge back to mind can produce [stronger long-term retention and more flexible transfer than repeatedly studying the same material](https://pubmed.ncbi.nlm.nih.gov/20951630/). Spacing matters too: reviewing an idea over time, rather than compressing every encounter into one session, can improve retention, although the useful interval depends on when the knowledge will be needed and what is being learned. A large experiment following learners for up to a year found that [the best gap between practice sessions grew with the desired retention period](https://pubmed.ncbi.nlm.nih.gov/19076480/).
 
@@ -70,14 +70,14 @@ This doesn't mean education should become an endless flashcard deck. Recall is n
 
 The larger point is that durable learning requires the learner to do cognitive work. If AI removes all of that work, it may make the session feel successful while making the learning fragile.
 
-## See one, do one, teach one—and revisit it
+## See one, do one, teach one, then revisit it
 
-The rough model in my head began with an old phrase: **see one, do one, teach one**.
+The rough model in my head began with an old phrase: “see one, do one, teach one”.
 
 What if an AI-supported learning experience followed that sequence deliberately?
 
 1. **See one.** A student encounters a concept through teacher-selected material, a demonstration, a worked example, a discussion or an explanation adapted to their current understanding.
-2. **Do one.** The student attempts a problem or applies the idea. The AI can offer a graduated hint, ask a focusing question or show a partial example, but it should not immediately complete the work.
+2. **Do one.** The student attempts a problem or applies the idea. The AI can offer a graduated hint, ask a focusing question or show a partial example, but it shouldn't immediately complete the work.
 3. **Teach one.** The student explains the concept back. The AI becomes an examiner: asking “why?”, requesting another example, presenting a misconception or changing part of the problem to see whether the explanation still holds.
 4. **Revisit one.** The system returns to the idea days, weeks and months later, in a different context and without assuming that one correct answer meant mastery.
 
@@ -92,7 +92,7 @@ flowchart LR
   Revisit --> See
 ```
 
-I've been calling this an **Agentic Learning Loop**. Not because it needs a collection of chatbots with impressive job titles, but because the system should choose the next useful learning action. It should notice that an explanation is fluent but shallow, that a misconception has returned or that knowledge which looked secure a month ago is fading.
+I've been calling this an Agentic Learning Loop. I don't mean a collection of chatbots with impressive job titles; I mean a system that can choose the next useful learning action. It should notice that an explanation is fluent but shallow, that a misconception has returned or that knowledge which looked secure a month ago is fading.
 
 The “teach one” step is the part I find most interesting. Explaining something forces hidden gaps into the open. It asks the student to organise the idea rather than merely recognise it. But this, too, needs humility: research on learning by teaching finds benefits in some settings and null or negative effects in others. [How the explanation is prompted, supported and delivered matters](https://link.springer.com/article/10.1007/s10648-021-09643-4). A student delivering a polished but incorrect explanation to a passive chatbot isn't learning simply because we called the activity “teaching”.
 
@@ -104,7 +104,7 @@ When people remember their best teacher, they rarely begin with the mark they re
 
 Teachers are mentors, experts, motivators and builders of culture. They read a room. They understand context that is not captured in a chat history. They know when a student needs a different explanation and when they need encouragement, safety, challenge or simply another day.
 
-Those aren't inconveniently human parts of education. They're the point.
+Those human judgements are the whole point of a classroom, not friction to design around.
 
 What teachers can't realistically provide is unlimited one-to-one time for every student. A teacher responsible for a room of students can't continuously tailor every explanation, remember every misconception, generate endless practice at exactly the right difficulty and revisit every concept at a personalised interval.
 
@@ -118,15 +118,15 @@ The division of labour I'm imagining is straightforward:
 - The AI provides individual practice, alternative explanations, probing questions and continuity at a scale a teacher cannot sustain alone.
 - The student remains responsible for the thinking.
 
-The goal isn't to give each student a synthetic relationship. It's to give each student more appropriate support—and give teachers more time and evidence for the relationships only they can build.
+I'm not interested in giving students a synthetic relationship. The goal is to give each student better-timed support, and give teachers more time and evidence for the relationships only they can build.
 
-## A living model of understanding—not another grade
+## A living model of understanding
 
-Today, assessment often has to compress a complicated human being into a mark. It is understandable. Schools need comparable measures, teachers have limited time and institutions need to make decisions.
+Today, assessment often has to compress a complicated human being into a mark. That's understandable. Schools need comparable measures, teachers have limited time and institutions need to make decisions.
 
 AI may create the possibility of something more continuous.
 
-Imagine a system that doesn't simply record that a student answered question 14 correctly. It records the explanation they gave, the hint they needed, the misconception they corrected, whether they could transfer the concept to a different problem and whether they could still retrieve it six weeks later. Over time, that becomes a living model of what the student appears to understand—and what evidence supports that view.
+Imagine a system that doesn't simply record that a student answered question 14 correctly. It records the explanation they gave, the hint they needed, the misconception they corrected, whether they could transfer the concept to a different problem and whether they could still retrieve it six weeks later. Over time, that becomes a living model of what the student appears to understand, along with the evidence behind that view.
 
 This shouldn't become an opaque score that follows a child around. The model would need to show its working, express uncertainty and remain open to correction by the student and teacher. It shouldn't infer intelligence, personality or potential from chat logs. It should help decide what to practise next, not place a ceiling on what someone is believed capable of learning.
 
@@ -152,9 +152,9 @@ The second is compatibility with the education system we actually have:
 - Does the approach strengthen rather than weaken teacher–student relationships?
 - Does it improve access to personalised support without widening gaps elsewhere?
 
-Time in the app, messages sent and questions completed are useful operational signals. They are not the outcome. Even an impressive practice score is not enough if the knowledge disappears once the support is removed.
+Time in the app, messages sent and questions completed are useful operational signals, not the outcome. Even an impressive practice score isn't enough if the knowledge disappears once the support is removed.
 
-The outcome I care about is **durable, transferable understanding**.
+The outcome I care about is durable, transferable understanding.
 
 ```mermaid
 flowchart LR
@@ -201,6 +201,6 @@ This is why I want to approach the idea as a research collaboration before appro
 
 The next work is to challenge the assumptions, build a more serious review of the science of learning, turn this rough theory of change into testable claims and design a pilot with the people who would actually live with it.
 
-The question I want to put to teachers, students, school leaders, parents and researchers is specific: **where does this model break when it meets a real classroom?** If the idea has merit, it should survive contact with evidence, practice and disagreement.
+The question I want to put to teachers, students, school leaders, parents and researchers is specific: where does this model break when it meets a real classroom? If the idea has merit, it should survive contact with evidence, practice and disagreement.
 
 [Tell me what I'm missing.](mailto:gday@danferg.com?subject=AI%20in%20the%20learning%20loop)

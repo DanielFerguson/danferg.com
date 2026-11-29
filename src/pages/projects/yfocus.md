@@ -19,32 +19,30 @@ publishedDate: "2022-08-31"
 updatedDate: "2026-07-10"
 ---
 
-## The problem before the product
+## Why the idea came up
 
-I generate more ideas than I can responsibly build. For years I moved them between notebooks, Apple Notes, Evernote, OneNote, and Notion. Those tools could capture a thought, but capture was not the real problem. The difficult part was deciding which ideas described something worth solving and what I would need to learn before committing months of work.
+I come up with far more product ideas than I can realistically build. For years I shuffled them between notebooks, Apple Notes, Evernote, OneNote, and Notion. Writing an idea down was never the hard part. The real bottleneck was sorting out which ideas pointed to a problem worth solving, and what I needed to test before sinking months into code.
 
-yFocus was an [early product concept](/newsletters/2022-05-16-lets-start-the-week-off-right) for that gap. Its purpose was not conventional task management or personal productivity. It was intended to help a maker refine an idea faster and validate it before the idea quietly turned into a roadmap.
+yFocus was an [early product concept](/newsletters/2022-05-16-lets-start-the-week-off-right) aimed at that gap. Rather than acting as another task manager or note app, it was meant to walk a builder through refining and testing an idea before enthusiasm quietly turned it into a full roadmap.
 
-## The intended workflow
+## The workflow it tested
 
-The product direction separated enthusiasm from evidence. A useful path through yFocus would move a concept through a small number of questions:
+The concept tried to separate excitement from evidence by guiding a rough idea through five straightforward questions:
 
-1. What human problem do I think I have noticed?
-2. Who experiences it, and what do they do today?
-3. Which assumptions must be true for this idea to work?
-4. What is the smallest interview, prototype, or experiment that could challenge those assumptions?
+1. What human problem do I think I've noticed?
+2. Who actually runs into it, and how do they handle it today?
+3. Which assumptions have to hold up for this idea to work?
+4. What's the smallest interview, prototype, or experiment that can test those assumptions?
 5. What did I learn, and should I continue, change direction, or stop?
 
-The point was not to produce a polished pitch. It was to create enough structure that a founder could distinguish a genuinely useful opportunity from an idea that was merely enjoyable to imagine.
+The goal was giving a solo builder just enough structure to tell a useful opportunity apart from an idea that was simply fun to sketch.
 
-## Why it stayed a concept
+## Why it stopped at a prototype
 
-yFocus reached the prototyping and proposition stage, but not a public product. The holding page invited people interested in refining ideas faster to get in touch while the wider workflow was still being shaped.
+yFocus reached the prototyping and holding-page stage, inviting anyone interested in refining ideas faster to get in touch while the workflow was still taking shape, and never went further into a public build.
 
-That status is part of the case study rather than something to hide. A product about validation should be allowed to validate itself before becoming another large build. At the same time, I was working on [Observer](/projects/observer), [Airproxy](/projects/airproxy), and other experiments; yFocus had to compete for attention under the same constraints it was meant to help clarify.
+Leaving it there felt honest rather than unfinished. A tool about validating ideas should pass its own filter before turning into a big build. Around the same time I was actively working on [Observer](/projects/observer), [Airproxy](/projects/airproxy), and other experiments, so yFocus had to compete for time under the exact trade-offs it was designed to surface.
 
-## The useful outcome
+## What carried forward
 
-The project sharpened how I approach new products even without becoming one itself. I now separate an [idea repository](/newsletters/2022-05-23-ideas-ideas-ideas) from an evidence process. Notes are useful for remembering possibilities; validation requires contact with the people, constraints, and behaviour surrounding the problem.
-
-yFocus also reinforced that deciding **not yet** is a legitimate product decision. The cost of a weak idea is rarely the afternoon spent sketching it. It is the momentum, infrastructure, and identity that accumulate after building begins and make an honest change of direction harder.
+Even as an unbuilt concept, yFocus changed how I work. I now keep an [idea repository](/newsletters/2022-05-23-ideas-ideas-ideas) strictly separate from validation: notes hold possibilities, while validation happens in real conversations with the people and constraints around a problem. It also made deciding "not yet" feel like a genuine win, since the real cost of a weak idea shows up months later once code, infrastructure, and sunk momentum make changing course much harder.

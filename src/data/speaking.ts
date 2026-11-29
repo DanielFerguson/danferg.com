@@ -63,7 +63,7 @@ export const podcastAppearances: PodcastAppearance[] = [
     show: "For the Love of Community Engagement",
     date: "2026-05-31",
     description:
-      "Becky Hirst, Mel Hagedorn and I ask whether community engagement has lost its boldness—and what it would take to move beyond surveys, data collection, and engagement theatre.",
+      "Becky Hirst, Mel Hagedorn and I ask whether community engagement has lost its boldness, and what it would take to move beyond surveys, data collection, and engagement theatre.",
     spotifyUrl:
       "https://open.spotify.com/episode/6eafw9nAQEj3K2oWslj9Kb?si=3ba49661f2d146d2",
     spotifyId: "6eafw9nAQEj3K2oWslj9Kb",

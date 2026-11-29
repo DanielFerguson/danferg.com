@@ -31,7 +31,7 @@ This year has been the wildest, most productive, most humbling year of my life t
 
 It all started with roughly 400 lines of PHP code, meant to reach (hopefully) 100; with the goal in mind that if I could just help one person, then it would be successful. That idea was quickly thrown out the window as I was hurled into supporting, developing and doing media for one of the top 3 emergency accommodation platforms during the worst bushfire season Australia has ever seen. Thankfully, I had my parents, Rob and Chris, and my beautiful fiancé Tahlia to help me manage all of this.
 
-Now — as incredible as all of this was, it was no easy feat. To do all of this, and work my part time job as a software engineer, I was working through lunch breaks, going home to continue working well into the morning, waking up early… you get the picture. It got to the point that I started to feel more and more like, I was a machine. In some respects, it was handy. I was able to do more than I ever thought I could possibly. Driven by the stereotypical combination for social entrepreneurs of caffeine and passion, I felt like nothing could stop me.
+Now, as incredible as all of this was, it was no easy feat. To do all of this, and work my part time job as a software engineer, I was working through lunch breaks, going home to continue working well into the morning, waking up early… you get the picture. It got to the point that I started to feel more and more like, I was a machine. In some respects, it was handy. I was able to do more than I ever thought I could possibly. Driven by the stereotypical combination for social entrepreneurs of caffeine and passion, I felt like nothing could stop me.
 
 ### Recognising my burnout
 
@@ -43,7 +43,7 @@ For the first time in my life, I truly understood what burnout feels like.
 
 ### The (better) road ahead
 
-Coming into 2021, the management team of the [HelpingGroup](/projects/helping-group), a social innovation startup that now boasts more than 30 incredible members, have come together to discuss what we will focus on moving forward. 2020 was the year of growth, of ideas, people and partnerships — and while that most likely won't slow down, for 2021 we have dedicated ourselves to the maturing of the organisation.
+Coming into 2021, the management team of the [HelpingGroup](/projects/helping-group), a social innovation startup that now boasts more than 30 incredible members, have come together to discuss what we will focus on moving forward. 2020 was the year of growth, of ideas, people and partnerships, and while that most likely won't slow down, for 2021 we have dedicated ourselves to the maturing of the organisation.
 
 We will be looking inwards, making sure we are creating measurable, large scale impact in communities that need us, ensuring that our leadership team are enabling our incredible volunteers professional development opportunities, investing time into our internship programs. However, I strongly believe that this culture needs to start within us; and I feel it my duty to take the first step.
 
@@ -53,6 +53,6 @@ Burnout has been my Achilles Heel this year, due to my blind commitment intentio
 - Bettering my personal mental health awareness, and
 - Spending time with those close to me, outside of the work environment.
 
-My goal is that these combined will give me space to ensure that I can enjoy life beyond the walls of HelpingGroup, take more frequent advantage of the privileges that I am afforded in life — reading, writing and learning, and spending more quality time with friends and family; especially my beautiful fiancé.
+My goal is that these combined will give me space to ensure that I can enjoy life beyond the walls of HelpingGroup, take more frequent advantage of the privileges that I am afforded in life: reading, writing and learning, and spending more quality time with friends and family, especially my beautiful fiancé.
 
-> **Later reflection — September 2026:** The follow-up promised in the preface was never written. I returned to burnout in [When doing nothing starts to feel wrong](/articles/when-doing-nothing-starts-to-feel-wrong), which looks at what happens after the work stops.
+> **Later reflection (September 2026):** The follow-up promised in the preface was never written. I returned to burnout in [When doing nothing starts to feel wrong](/articles/when-doing-nothing-starts-to-feel-wrong), which looks at what happens after the work stops.

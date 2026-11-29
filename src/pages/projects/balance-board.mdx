@@ -53,29 +53,27 @@ export const designFacts = [
   },
 ];
 
-## The project that taught me to think in systems
+## The Year 12 brief
 
-In 2016, for my Year 12 VCE Systems Engineering project, I designed and built the Balance Board: a pressure-sensing platform intended to explore how changes in standing weight distribution could be made visible.
+In 2016, for my Year 12 VCE Systems Engineering project, I designed and built the Balance Board: a pressure-sensing platform exploring how changes in standing weight distribution could be measured and displayed in real time.
 
-The original brief began with balance impairment following conditions such as stroke and acquired brain injury. I wanted to investigate whether a compact system could measure pressure beneath each foot and turn it into information that might help a practitioner observe change over time.
+The brief started with balance impairment after stroke and acquired brain injury. I wanted to see whether a compact board could measure pressure under each foot and turn it into readings that might help a practitioner track change over time.
 
-This was an ambitious school prototype, not a medical device or clinical study. Its achievement was proving the complete engineering idea: sense force, condition and convert eight analogue signals, interpret them in software, and package everything into something a person could stand on.
+It was an ambitious school prototype, never a medical device or clinical study. The real goal was proving the whole engineering chain end to end: sense force, condition and convert eight analogue signals, interpret them in software, and package the lot into something a person could stand on.
 
-## Research before construction
+## Research before cutting anything
 
-I began by examining how existing systems approached different parts of the problem.
+I started by pulling apart how existing hardware tackled pieces of the problem. The Xbox Kinect tracked whole-body movement without measuring pressure directly under the feet, while the Wii Balance Board showed how four load sensors could turn weight shift into interactive feedback. I also bought a bathroom scale and took it apart to see how its strain gauges, rubber feet, calibration behaviour, and compact electronics fit together.
 
-The Xbox Kinect could observe whole-body movement but did not directly measure pressure beneath the feet. The Wii Balance Board showed how four load sensors could turn weight distribution into interactive feedback. I also bought and disassembled a bathroom scale to understand how its strain gauges, rubber feet, calibration behaviour, and compact electronics worked together.
+Rehabilitation literature suggested pressure-based feedback was worth exploring. That didn't validate my design, though it gave me a practical checklist: keep the platform portable, low-profile, stable, repairable, easy to store, and capable of live output.
 
-The rehabilitation research I read suggested that pressure-based feedback was worth exploring. It did not validate my design, but it helped establish useful requirements: keep the platform portable, low-profile, stable, repairable, practical to store, and capable of presenting its readings in real time.
+After comparing three physical layouts, I dropped the idea of a built-in screen in favour of an external HDMI display. That kept the board smaller and lighter and let the readings sit on whatever monitor suited the room. Rounded corners, carrying handles, rubber feet, and a bolted layered chassis covered handling, stability, and servicing.
 
-I compared three physical layouts. The selected option removed an integrated screen and used an external HDMI display instead. That kept the board smaller and lighter while allowing the output to appear on a screen appropriate to the setting. Rounded corners, carrying handles, rubber feet, and a bolted layered enclosure addressed handling, stability, and future repair.
-
-<CaseStudyDataBand label="2016 — design brief" items={designFacts} />
+<CaseStudyDataBand label="2016: design brief" items={designFacts} />
 
 <CaseStudyFigure
   number="02"
-  label="System architecture — layered acrylic chassis"
+  label="System architecture: layered acrylic chassis"
   items={[
     {
       src: explodedDesign,
@@ -87,17 +85,17 @@ I compared three physical layouts. The selected option removed an integrated scr
   ]}
 />
 
-## Prototype before committing to acrylic
+## Prototyping cheaply before committing to acrylic
 
-The enclosure started as a set of Fusion 360 sketches and became two deliberately inexpensive prototypes.
+The chassis began as Fusion 360 sketches and went through two inexpensive physical prototypes before I ordered acrylic.
 
-Version one used foam board so I could check the overall footprint, component clearances, and laser-cut geometry quickly. Version two used MDF in the same 5 mm and 10 mm thicknesses planned for the final acrylic. That made the height, foot-platform travel, sensor pockets, wire channels, handles, fastener positions, and Raspberry Pi access testable before I committed to the expensive material.
+Version one was foam board so I could check the overall footprint, clearances, and laser-cut geometry fast. Version two moved to MDF in the exact 5 mm and 10 mm thicknesses planned for the final acrylic, letting me test total height, foot-platform travel, sensor pockets, wire channels, handles, bolt positions, and Raspberry Pi access before spending money on acrylic sheets.
 
-The prototypes changed the design in practical ways. Square edges became rounded, the Raspberry Pi rotated so power and HDMI remained accessible, duplicated wire channels were removed, and the Pi was mounted rather than left loose inside the enclosure. Bolts replaced permanent adhesive so the finished board could be opened without destroying it.
+Those early builds changed plenty of details. Square edges became rounded, the Raspberry Pi rotated so power and HDMI stayed reachable, duplicate wire channels disappeared, and the Pi was mounted properly instead of sitting loose in its bay. Bolts replaced permanent glue so the finished board could be opened up without wrecking it.
 
 <CaseStudyFigure
   number="03"
-  label="Prototyping — from MDF to final assembly"
+  label="Prototyping: from MDF to final assembly"
   layout="two-up"
   items={[
     {
@@ -119,31 +117,25 @@ The prototypes changed the design in practical ways. Square edges became rounded
 
 ## When the preferred sensor failed
 
-I compared strain gauges, force-sensitive resistors, and Quantum Tunnelling Composite, or QTC. An early decision matrix favoured QTC because of its small footprint, apparent repeatability, and low component cost.
+Early on I compared strain gauges, force-sensitive resistors, and Quantum Tunnelling Composite (QTC). On paper, my decision matrix favoured QTC for its tiny footprint, apparent repeatability, and low component cost.
 
-The physical test told a different story.
+Physical testing quickly broke that assumption. I designed and milled small copper carrier boards for the QTC pills, wired them through an MCP3008 analogue-to-digital converter, and loaded the rig. Past a surprisingly small load, the readings just flattened out. Digging further showed a ceiling around 100 newtons (roughly 10 kilograms), well below the prototype's intended weight range.
 
-I designed and milled small copper carrier boards for the QTC pills, connected them through an MCP3008 analogue-to-digital converter, and loaded the prototype. The response stopped changing beyond a relatively small force. Further investigation identified a maximum force around 100 newtons—roughly 10 kilograms—far below the prototype's intended design range.
+Because the decision matrix had rested on a bad assumption, I changed course and went back to force-sensitive resistors, which I'd already bench-tested with operational-amplifier circuits. Switching meant cutting new sensor pockets and stripping out the QTC-specific channels, though the parametric CAD model and layered stack kept the damage contained. Seeing the physical rig overrule the spreadsheet ended up being one of the most useful moments in the project.
 
-The comparison had been built on an incorrect assumption, so I changed the design. I returned to force-sensitive resistors, which I had already tested with operational-amplifier circuits. The switch required new sensor pockets and the removal of channels designed specifically for QTC, but the CAD model and layered construction kept the change contained.
+## Putting the full signal chain together
 
-That pivot remains one of the most important parts of the project. The test invalidated the preferred component, and the evidence mattered more than defending the original choice.
+The finished prototype linked mechanical fabrication, analogue electronics, embedded computing, and Python software into one pipeline:
 
-## One system, from force to feedback
+`force → eight FSR sensors → MCP6004 operational amplifiers → MCP3008 ADC → SPI → Raspberry Pi 3 → Python visualisation`
 
-The finished prototype brought mechanical design, analogue electronics, embedded computing, and software into one chain:
+Four sensors sat under each foot platform, with small acrylic pucks focusing load onto them while the layered chassis routed wires into the central bay.
 
-**force → eight FSR sensors → MCP6004 operational amplifiers → MCP3008 ADC → SPI → Raspberry Pi 3 → Python visualisation**
-
-Four sensors sat beneath each foot platform. Small acrylic pucks focused pressure onto them, while the layered chassis routed their wiring into the central electronics bay.
-
-The Raspberry Pi 3 was selected after comparisons with the BeagleBone Black, Arduino Uno, and Intel Edison. It provided the processing, networking, and HDMI output needed in one board. Because it had no analogue inputs, the MCP3008 converted the eight conditioned sensor signals into 10-bit digital readings and sent them to the Pi over SPI.
-
-I built a custom stripboard interface joining the ADC, two quad operational amplifiers, and the sensor connections. Python read the channels and drove graphs representing overall, horizontal, and vertical pressure distribution on an external display.
+I chose a Raspberry Pi 3 after weighing it against the BeagleBone Black, Arduino Uno, and Intel Edison, mainly because it bundled enough compute, networking, and HDMI output onto one board. Since the Pi has no analogue inputs, an MCP3008 converted the eight conditioned sensor signals into 10-bit digital values over SPI. I soldered a custom stripboard interface holding the ADC, two quad MCP6004 operational amplifiers, and the sensor headers, then wrote a Python program to read all eight channels and plot overall, horizontal, and vertical pressure distribution on an external screen.
 
 <CaseStudyFigure
   number="04"
-  label="Electronics and software — input to output"
+  label="Electronics and software: input to output"
   layout="two-up"
   items={[
     {
@@ -165,28 +157,20 @@ I built a custom stripboard interface joining the ADC, two quad operational ampl
 
 ## What the diagnostics showed
 
-I separated testing into board, sensor, and program diagnostics.
+I split testing into board, sensor, and program checks. The Raspberry Pi booted cleanly, accepted a keyboard and mouse, ran SSH and VNC, and survived a power cycle without errors. With no load on the board, all eight sensor channels read zero.
 
-The Raspberry Pi booted successfully, accepted its keyboard and mouse, supported SSH and VNC access, and completed a power cycle without an error. With no load, all eight sensor channels returned zero.
+Standing centred on the platform returned `90, 91, 92, 92, 90, 91, 93, 90`, a spread of three ADC counts. Shifting weight left and right moved the matching channels up and down, and stepping off dropped everything back to zero. The graphs tracked the same shifts and paused once applied force fell below threshold.
 
-During a centred standing test, the channels read `90, 91, 92, 92, 90, 91, 93, 90`—a spread of three ADC counts. Moving weight to the left and right changed the corresponding channels, while stepping off returned them to zero. The visualisation reacted to the same changes and stopped when the applied force fell below its threshold.
-
-These were functional engineering diagnostics, not clinical validation. They showed that the input-to-output loop worked; they did not establish medical accuracy, safety, repeatability across users, or any rehabilitation outcome.
+Those checks confirmed the end-to-end engineering loop worked. They didn't establish medical accuracy, safety, repeatability across different people, or any rehabilitation benefit.
 
 ## Where the prototype stopped
 
-The folio was honest about what another version would need.
+The 2016 folio was straightforward about what a serious next version would need. Acrylic was easy to laser-cut cleanly, though it could crack if dropped repeatedly. The hand-built stripboard wiring wasn't suitable for servicing while powered, external power and HDMI cables were clunky in practice, and the one-off bill of materials came to $453.31.
 
-Acrylic was accessible and precise to fabricate, but could crack if repeatedly dropped. The hand-built stripboard interface left wiring that would be inappropriate to service while powered. External power and HDMI cables introduced practical trade-offs, and the one-off parts cost reached $453.31.
+More importantly, I only tested the board myself rather than against a calibrated reference instrument, with clinicians, or with a participant group. Its 20–140 kg target was a design criterion in the folio, never a certified load rating. Taking it further would require calibrated sensing, repeatability testing, a fabricated PCB, a tougher enclosure, formal safety work, and properly governed user evaluation.
 
-Most importantly, I tested the prototype myself rather than against a calibrated reference instrument, with clinicians, or with a participant group. Its 20–140 kg design target was a design criterion, not a certified load rating. A credible next iteration would need calibrated sensing, repeatability testing, a professionally fabricated PCB, a tougher enclosure, formal safety work, and appropriately governed user evaluation.
+## What stuck with me
 
-## Why I am still proud of it
+I still keep the Balance Board here because, for a Year 12 build, it pulled so many disciplines into one working object: problem research, tearing down existing hardware, architecture trade-offs, cheap prototypes, analogue circuits, software, diagnostics, and writing down where it fell short.
 
-The Balance Board is not here because it was ready for a clinic. It is here because, as a Year 12 project, it was an unusually complete expression of systems engineering.
-
-I moved from a human problem into literature and product research, dismantled an existing device, compared architectures, modelled and fabricated multiple prototypes, designed analogue electronics, wrote software, diagnosed the completed system, and documented where it fell short.
-
-The most valuable lesson was not that every early decision was right. It was learning to build in a way that made being wrong survivable.
-
-That combination—caring about the problem, following evidence across disciplines, and changing course when the prototype disagrees—is still how I want to make things, including the [plant monitor](/articles/your-houseplants-dont-need-wifi) that is taking me back into electronics.
+The habit that stayed with me was designing so a wrong early choice is recoverable when real hardware pushes back. It's still the way I like to build things, including the [plant monitor](/articles/your-houseplants-dont-need-wifi) that's pulling me back into electronics now.

@@ -31,11 +31,11 @@ audio:
 
 I was talking with a group of people about survey fatigue when two competing explanations emerged.
 
-One view was that people are tired of surveys because we keep giving them the same blunt instrument. If organisations offered more ways to participate—conversations, workshops, SMS, voice, deliberation, digital diaries—people would be more willing to engage.
+One view was that people are tired of surveys because we keep giving them the same blunt instrument. If organisations offered more ways to participate (conversations, workshops, SMS, voice, deliberation, digital diaries), people would be more willing to engage.
 
 My instinct was different. I wondered whether people were less tired of surveys than they were tired of the silence that followed them.
 
-You receive an invitation. You give an organisation some of your time—sometimes a few minutes, sometimes much longer. You recall an experience, offer an idea or explain why a decision matters to you. You press submit.
+You receive an invitation. You give an organisation some of your time, sometimes a few minutes, sometimes much longer. You recall an experience, offer an idea or explain why a decision matters to you. You press submit.
 
 Then: nothing.
 
@@ -146,4 +146,4 @@ So yes: reduce the burden. Coordinate the requests. Ask fewer and better questio
 
 A new tool will not repair a broken relationship by itself.
 
-Democracy does not need another disconnected survey. It needs institutions prepared to complete the sentence they begin every time they say: **we want to hear from you.**
+Democracy does not need another disconnected survey. It needs institutions prepared to complete the sentence they begin every time they say, “we want to hear from you.”

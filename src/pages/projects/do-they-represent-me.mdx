@@ -93,26 +93,23 @@ With permission from the Parliament of Victoria to reuse its records, I set out 
 
 The votes come from the Legislative Assembly's *Votes and Proceedings* and the Legislative Council's *Minutes of the Proceedings*. I considered Hansard as the vote source and set it aside: it splits each sitting day into around a hundred pages, while one proceedings document covers a whole sitting week. Hansard is still where the research goes for what members said in debate.
 
-A Laravel pipeline finds each document through the Parliament's own search, downloads the Word version where there is one and falls back to the PDF, and keeps the original with a checksum so everything can be re-parsed offline. The parser reads the printed wording rather than trusting formatting. It finds where "the House divided", takes the question from the nearest "That…" paragraph, and reads the ayes, noes and tellers.
+A Laravel pipeline finds each document through the Parliament's own search, downloads the Word version where there's one and falls back to the PDF, and keeps the original with a checksum so everything can be re-parsed offline. The parser reads the printed wording rather than trusting formatting. It finds where "the House divided", takes the question from the nearest "That…" paragraph, and reads the ayes, noes and tellers.
 
 Names are the hard part. Each printed name is matched to the member who held a seat in that house on that date, and each vote records the party that member belonged to on the day, so a later defection doesn't rewrite an earlier vote. Before anything is published, an audit checks that every division's names add up to its printed totals and that no name is left unresolved.
 
-<CaseStudyDataBand label="60th Parliament — division record" items={divisionRecord} />
+<CaseStudyDataBand label="60th Parliament: division record" items={divisionRecord} />
 
 ## Taking my own politics out of the questions
 
 A tool like this is only useful if people of any persuasion can trust it, and I have a political leaning. So I deliberately stepped back from choosing and wording the questions.
 
-Instead, I used AI (Anthropic's Claude) to do the research and drafting against a written brief designed to keep it neutral:
+Instead, I used Anthropic's Claude to handle research and drafting against a written neutrality brief. The candidate pool came mechanically from the bills and motions Parliament actually divided on, with the exclusion rules recorded, rather than from issues I personally thought mattered. Balance targets required Labor, the Coalition, and the Greens to each land on the "agree" side of between 35% and 65% of questions, mixing questions about changing policy with questions about keeping things as they are. Every draft had to rely strictly on primary sources (bill pages, explanatory memoranda, and debate speeches saved locally), with every quote verified word for word against the saved copy.
 
-- **Rules before issues.** The candidate pool was built mechanically from the bills and motions Parliament actually divided on, with the exclusion rules recorded, rather than from topics I thought mattered.
-- **Balance targets.** Labor, the Coalition and the Greens each had to land on the "agree" side of between 35% and 65% of questions, with a mix of questions about changing things and keeping them as they are.
-- **Primary sources only.** Bill pages, explanatory memoranda and debate speeches, saved locally, with every quote checked word for word against the saved copy.
-- **Adversarial review.** Separate AI reviewers read every question as a Labor, Coalition, Greens or crossbench supporter, and as a plain-language voter with no political knowledge. Their claims were checked against the sources too. Objections fell from 54 in the first round to none in the fourth.
+To stress-test each draft, separate AI reviewers read every question from the perspective of a Labor, Coalition, Greens, or crossbench supporter, plus a plain-language voter with no political background, and their objections were checked against the primary sources too. Across four rounds, reviewer objections dropped from 54 down to zero.
 
-None of that makes a question publishable. The final step belongs to people: human reviewers of different political leanings check every question, and only the ones they approve appear in the quiz. That review happens before launch, which is why the live site still carries a prototype notice.
+None of that makes a question publishable on its own. The final sign-off belongs to people: human reviewers of different political leanings check every question, and only the ones they approve appear in the quiz. That review happens before launch, which is why the live site still carries a prototype notice.
 
-<CaseStudyDataBand label="Question research — neutrality checks" items={questionResearch} />
+<CaseStudyDataBand label="Question research: neutrality checks" items={questionResearch} />
 
 ## Scoring that says when it doesn't know
 

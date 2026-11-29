@@ -17,59 +17,30 @@ canonicalUrl: /projects/studlist
 publishedDate: "2026-07-11"
 ---
 
-## A marketplace we wanted to exist
+## Why we built it
 
-StudList began with a simple observation my wife and I shared: the people who breed cattle, produce hay, supply genetics, make equipment, or offer specialist services should not need a large marketing budget just to be discoverable.
+StudList grew out of a straightforward frustration my wife and I kept running into: cattle breeders, hay producers, genetics suppliers, equipment makers, and rural service providers shouldn't need a big marketing budget just to be found.
 
-The cattle industry has established sales channels, but many online platforms are built around listing fees, transaction costs, or packages better suited to larger operations. Those economics can make sense for a major sale. They are a much harder fit for a small stud, an independent service provider, or someone with one useful item sitting in the shed.
+The Australian cattle industry already has established sales channels, though many online platforms charge listing fees, transaction cuts, or campaign packages geared toward large operations and major sales. Those numbers can stack up for a big annual bull sale. They make much less sense for a small stud with a couple of animals, a local fitter or photographer, or someone with a piece of gear sitting idle in the shed.
 
-We created StudList as a practical alternative—an Australian marketplace where people can advertise what they have, buyers can find it, and every listing category is free to publish.
+We built StudList as a practical alternative: a free Australian marketplace where sellers can list across every category without paying a fee, and buyers can reach them directly.
 
-## Making participation the product
+## Six categories tailored to cattle
 
-Removing the listing fee was not a promotional offer added after the marketplace was built. It shaped the product from the beginning.
+Keeping listings free shaped the whole product from the start. A seller creates an account, enters the details buyers actually look for, publishes straight away, and handles enquiries directly. StudList behaves closer to a well-organised noticeboard than a broker or auction house.
 
-A seller can create an account, add the information buyers need, publish immediately, and receive enquiries directly. StudList does not need to insert itself into the conversation or make a simple listing feel like a formal auction campaign. Its job is to make the connection possible.
+Cattle-related ads carry details that general classifieds sites miss. Buyers want to know about breed, colour, age, sire, dam, registration, location, storage, condition, or how stock has been prepared, without forcing sellers through an endless form. We structured StudList around six connected categories: steers for commercial cattle and direct sales; stud stock with breeding, identification, and registration details; genetics, including semen and where it's stored; equipment used for showing and cattle work; industry services like fitters, photographers, and livestock transporters; and hay with the agricultural details a standard listing form wouldn't capture.
 
-That changes who can reasonably participate. A breeder can present an individual animal or genetics package. A fitter, photographer, livestock transporter, or other specialist can make a service visible. Equipment and hay that might otherwise circulate only through local word of mouth can reach people further away.
+Each category gets its own tailored listing form, while public search pulls everything back together with filters for type, breed, location, price, and recency. Browsing doesn't require an account, and the layouts are built for phones because plenty of listings start with a quick photo taken in the paddock. Clear specs and visible contact details let buyers decide whether to pick up the phone, without StudList pretending to guarantee a deal it isn't part of.
 
-Free listings lower the risk of trying the platform, but the larger idea is access: useful supply should not remain invisible because promoting it costs too much.
+## How it's built
 
-## Built around the industry, not a generic classifieds form
+My wife and I worked through the proposition, categories, and community angle together, and I handled the architecture, listing flows, search, user accounts, admin tools, responsive design, and deployment.
 
-Cattle listings carry details that a general marketplace does not understand. A buyer may care about breed, colour, age, sire, dam, registration, location, storage, condition, or the way something has been prepared. A useful agricultural marketplace needs to preserve that context without making the seller complete an exhausting form.
+Under the hood, it's a conventional Laravel and Tailwind CSS application with server-rendered public pages so browsing stays fast and direct. It includes category-specific create and edit flows, image uploads, authentication, seller dashboards, policy-based ownership controls, searchable listings, and a Filament admin panel for managing the site. Choosing a familiar stack kept the focus on getting the domain details right instead of wrestling with tooling.
 
-StudList supports six connected categories:
+## The harder part of a marketplace
 
-- **Steers** for commercial cattle and direct sale information.
-- **Stud stock** with breeding, identification, and registration details.
-- **Genetics** including semen and its storage location.
-- **Equipment** used around showing and cattle operations.
-- **Services** from the people and businesses that support the industry.
-- **Hay** with agricultural details that go beyond an ordinary product listing.
+Getting the software live is only the start with a marketplace. Making listings free removes the cost barrier, though it doesn't solve marketplace gravity on its own: sellers want to know buyers are looking before they spend time listing, and buyers need enough relevant stock and gear on the site to make checking back a habit.
 
-Each category has its own structured workflow, while search brings the marketplace back together through filters such as type, breed, location, price, and recency. The data model respects the differences without turning StudList into six separate products.
-
-## Designed for a direct connection
-
-StudList is intentionally closer to a noticeboard than a broker. Listings combine photographs, practical specifications, seller information, and location so a buyer can decide whether to start a conversation. From there, the parties deal directly.
-
-That simplicity matters in a rural context. People may be publishing from a phone, taking photographs in the paddock, or checking listings between other jobs. The public marketplace is responsive, browsing does not require an account, and the path from discovery to contact stays short.
-
-Trust comes from legibility rather than ceremony. Clear categories, relevant details, visible contact information, and consistent listing pages help a buyer understand what is being offered without StudList pretending to guarantee a transaction it does not control.
-
-## What we built together
-
-StudList grew from a shared idea into a working marketplace. Together, my wife and I shaped the proposition, the categories, and the experience we wanted the cattle community to have. My work focused on turning that into the product: architecture, listing workflows, search, accounts, administration, responsive interface design, and the infrastructure needed to operate it.
-
-The application is built with Laravel and Tailwind CSS, with server-rendered public pages that keep the browsing experience direct. It includes category-specific creation and editing flows, image uploads, authentication, seller dashboards, policy-based ownership controls, searchable public listings, and a Filament administration panel for overseeing the marketplace.
-
-The technology is conventional by design. The hard part of a marketplace is rarely choosing an exotic stack; it is expressing the domain clearly, removing friction for one side, and giving the other side enough useful supply to return.
-
-## Learning about marketplace gravity
-
-StudList reinforced that a marketplace cannot be judged by the number of forms it contains. Its real product is the possibility of a connection that would not otherwise happen.
-
-That makes growth a human problem as much as a software one. Sellers need a reason to list before a large audience exists, while buyers need enough relevant supply before browsing becomes a habit. Making participation free removes one barrier, but it does not remove the work of earning trust, attracting quality listings, and staying useful to a specialised community.
-
-Building StudList with my wife has made the project especially meaningful. It combines our ideas about fairness and practical access with a product rooted in a real Australian industry. Its ambition is deliberately straightforward: help good cattle, useful equipment, quality feed, genetics, and skilled people become easier to find.
+Building StudList with my wife has been rewarding because it sits squarely inside an industry we're part of ourselves. The work now is the steady, unglamorous job of earning trust, bringing in solid listings, and making good cattle, feed, genetics, equipment, and skilled people easier to find.

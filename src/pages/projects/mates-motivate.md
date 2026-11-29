@@ -21,44 +21,26 @@ publishedDate: "2022-08-31"
 updatedDate: "2026-07-10"
 ---
 
-## Motivation is easier to borrow
+## Why I built it
 
-Most goal products focus on the individual: choose a target, track a streak, and rely on a notification to keep going. My own experience was different. Fitness goals, creative projects, and the challenge of building twelve startups in twelve months all became easier when I had told someone I trusted what I intended to do.
+Most goal trackers assume you're doing it solo: pick a target, watch a streak counter, and hope push notifications keep you moving. In my own experience, fitness goals, creative projects, and the challenge of building twelve startups in twelve months all got noticeably easier once I'd told someone I trusted what I planned to do.
 
-Mates Motivate explored that relationship directly. It was built around a simple hypothesis: **accountability works better when it comes from a person who cares about you than from an app that wants your attention.**
+Mates Motivate tested a straightforward idea: accountability works better when it comes from a friend who cares about you than from an app nagging for attention.
 
-## The core loop
+## Keeping the loop small
 
-The MVP reduced the product to a small number of actions:
+I kept the MVP down to the bare minimum. You wrote down the behaviour or outcome you wanted to stick to, picked a daily, weekly, fortnightly, or monthly check-in cadence and duration, and invited one or more mates to share responsibility for it. Each time you completed the work, you ticked off a check-in marker to build a visible track record, while your mates could encourage you when momentum dipped and celebrate when you hit the finish.
 
-1. Write down the behaviour or outcome you want to achieve.
-2. Choose how often you will check in and how long the commitment will run.
-3. Invite one or more mates to share responsibility for the goal.
-4. Mark the days you complete the work and build a visible track record.
-5. Let your mates encourage you when momentum slips and celebrate when you finish.
+The trickiest design balance was deciding how much a mate should see and do. Too little involvement and the social side turns decorative; too much and encouragement starts feeling like surveillance. Invited mates could view the goal, check the progress record, and send encouragement, while the owner stayed in full control and could add or remove anyone. Finishing a check-in triggered a small burst of celebration rather than a public leaderboard, keeping the app focused on support and follow-through.
 
-Goals supported daily, weekly, fortnightly, and monthly cadences. The interface turned each commitment into a simple run of check-in markers, making progress legible without building a complicated productivity system around it.
+## How the MVP was built
 
-## Designing the relationship
+Before spending time on visual polish, I mocked up a [deliberately plain prototype](/newsletters/2022-05-30-observer-mates-motivate-and-a-bit-of-burnout) so the UI and domain model evolved together. That surfaced the core relationships early: users own goals, mates share responsibility, check-ins build the history, and each piece of encouragement ties to a specific person, goal, and day.
 
-The most interesting design work was deciding what a mate should be able to do. Too little involvement and the social layer becomes decorative; too much and encouragement starts to feel like surveillance.
+The working app used Laravel for the backend and domain model, React and Inertia for the frontend, Tailwind for styling, and Laravel Socialite for the initial Twitter-based login and invite flow. It covered goal creation and editing, configurable streaks, friend invitations, check-ins, encouragement, progress history, and completion feedback.
 
-Mates could see the goals they had been invited into, view the check-in record, and send encouragement. The owner stayed in control of the goal and could add or remove people. A completed check-in triggered a small moment of celebration rather than another leaderboard or public performance.
+## Where it ended up
 
-That kept the product centred on support:
+Mates Motivate is now an archived MVP. Keeping scope tiny made it easy to test the real question: whether bringing an existing friendship into a goal actually improved follow-through, rather than polishing streaks and confetti for their own sake.
 
-- **Encourage** someone when the work is difficult.
-- **Motivate** them through a commitment they chose themselves.
-- **Celebrate** the outcome together.
-
-## What I built
-
-I moved from user stories to a [deliberately plain prototype](/newsletters/2022-05-30-observer-mates-motivate-and-a-bit-of-burnout) before investing in polish. Mocking up the data model and experience together helped expose the relationships the backend would need: users own goals, mates share responsibility, check-ins form the history, and encouragement belongs to a particular person, goal, and day.
-
-The working MVP used Laravel for the application and domain model, React and Inertia for the interface, Tailwind for styling, and Laravel Socialite for the original Twitter-based identity and invitation flow. It included goal creation and editing, configurable streaks, friend invitations, check-ins, encouragement, progress history, and completion feedback.
-
-## What I learned
-
-Mates Motivate was a useful exercise in building the smallest version of an idea that could test its real assumption. The question was never whether people liked streaks or confetti. It was whether bringing an existing relationship into the product changed the likelihood of following through.
-
-The project also showed the risk of tying a social product too closely to another platform's identity system. Twitter handles made the first invitation flow fast to build, but they also made the product dependent on a network it did not control. The durable idea was the accountability relationship—not the provider used to find a mate.
+It also highlighted the risk of tying a social product too tightly to someone else's platform. Leaning on Twitter handles made inviting friends quick to ship, yet it left a core workflow dependent on a network I didn't control. The durable piece was the accountability relationship itself, regardless of which provider helped invite a mate.

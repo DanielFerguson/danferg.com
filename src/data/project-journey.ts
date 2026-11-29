@@ -9,103 +9,103 @@ const projectJourney: Record<string, ProjectJourneyDestination> = {
     title: "Cadence",
     href: "/projects/cadence",
     description:
-      "See how a local-first MacBook notch teleprompter pairs on-device voice tracking with a Notes-style workspace.",
+      "A free, local-first MacBook notch teleprompter with on-device voice tracking and a Notes-style workspace.",
   },
   "/projects/cadence": {
     title: "Cadence iOS",
     href: "/projects/cadence-ios",
     description:
-      "See how Cadence extends to iPhone with a lens-hugging 4K camera studio, Smart Contrast, and two-way Mac sync.",
+      "The companion iPhone camera teleprompter, with Smart Contrast and two-way Mac sync.",
   },
   "/projects/cadence-ios": {
     title: "Judgement Required",
     href: "/projects/judgement-required",
     description:
-      "See how building AI tools at scale became practical courses in judging what to rely on.",
+      "Practical AI courses for people deciding what they can rely on from Copilot, ChatGPT, or Claude at work.",
   },
   "/projects/judgement-required": {
     title: "Do They Represent Me?",
     href: "/projects/do-they-represent-me",
     description:
-      "See how Victoria's parliamentary record became a voting-record quiz built to stay neutral.",
+      "A Victorian election quiz matching your views against how parties and local MPs actually voted.",
   },
   "/projects/do-they-represent-me": {
     title: "Slipspire",
     href: "/projects/slipspire",
     description:
-      "See how a creative reset became an original mobile ice-sliding puzzle game.",
+      "An original mobile ice-sliding puzzle game built as a creative reset.",
   },
   "/projects/slipspire": {
     title: "Helping Group",
     href: "/projects/helping-group",
     description:
-      "See how a bushfire-era service grew into practical community infrastructure.",
+      "The charity founded during the 2020 bushfires to build digital tools for communities in emergencies.",
   },
   "/projects/helping-group": {
     title: "Guardian",
     href: "/projects/guardian",
     description:
-      "See how local-first architecture protected sensitive location data during a crisis.",
+      "A local-first COVID exposure-warning prototype that kept location history on-device.",
   },
   "/projects/guardian": {
     title: "Land Index",
     href: "/projects/land-index",
     description:
-      "See how open geospatial data made agricultural planning trade-offs inspectable.",
+      "A GovHack geospatial prototype combining soil, rainfall, and water data to map agricultural land value.",
   },
   "/projects/land-index": {
     title: "Murray Grey Aus",
     href: "/projects/murray-grey-association-australia",
     description:
-      "See how a fragile WordPress estate became a field-ready digital herd book.",
+      "A custom website and searchable herd book replacing a fragile WordPress setup.",
   },
   "/projects/murray-grey-association-australia": {
     title: "StudList",
     href: "/projects/studlist",
     description:
-      "See how a free rural marketplace was shaped around industry-specific workflows.",
+      "A free Australian cattle marketplace for livestock, genetics, equipment, hay, and rural services.",
   },
   "/projects/studlist": {
     title: "Ferguson Livestock",
     href: "/projects/ferguson-livestock",
     description:
-      "See how decision support, brand, commerce, and farm operations became one venture.",
+      "Our family Murray Grey cattle stud and farm-direct beef business in Snake Valley, Victoria.",
   },
   "/projects/ferguson-livestock": {
     title: "AutoFarm",
     href: "/projects/autofarm",
     description:
-      "See how manual work and earned automation shape a Rust farming game.",
+      "An unreleased Rust and Bevy farming game where you learn the work by hand before automating it.",
   },
   "/projects/autofarm": {
     title: "WaitAMinute",
     href: "/projects/waitaminute",
     description:
-      "See how a browser extension creates a deliberate pause before distraction.",
+      "A Chrome extension that adds a deliberate pause before opening distracting websites.",
   },
   "/projects/waitaminute": {
     title: "TellTail",
     href: "/projects/telltail",
     description:
-      "See how evidence and safety gates shape an early pet well-being product.",
+      "An early pet well-being concept built around clear evidence and safety checks for dog owners.",
   },
   "/projects/telltail": {
     title: "Airproxy",
     href: "/projects/airproxy",
     description:
-      "See how edge infrastructure made Airtable safer to use in production.",
+      "An edge cache and proxy built to make Airtable safer and faster as a production backend.",
   },
   "/projects/airproxy": {
     title: "Balance Board",
     href: "/projects/balance-board",
     description:
-      "See how a Year 12 prototype joined physical design, analogue electronics, and software.",
+      "A Year 12 systems-engineering prototype pairing force sensors, custom electronics, and Raspberry Pi software.",
   },
   "/projects/balance-board": {
     title: "Communiti Labs",
     href: "/projects/communitilabs",
     description:
-      "See how community contributions become defensible evidence and better decisions.",
+      "Three years building community-feedback analysis tools for councils, and why we eventually wound the company down.",
   },
 };
 
@@ -113,7 +113,7 @@ const fallbackDestination: ProjectJourneyDestination = {
   title: "Communiti Labs",
   href: "/projects/communitilabs",
   description:
-    "See how community contributions become defensible evidence and better decisions.",
+    "Three years building community-feedback analysis tools for councils, and why we eventually wound the company down.",
 };
 
 export function getNextProject(

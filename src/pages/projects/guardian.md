@@ -20,44 +20,38 @@ publishedDate: "2022-08-31"
 updatedDate: "2026-07-10"
 ---
 
-## The problem
+## Why I built it
 
-During the COVID-19 pandemic, exposure-site lists could change faster than people could reasonably monitor them. The official process relied on a person remembering where they had been, repeatedly checking public announcements, and recognising that one of hundreds of places and times matched their own movements.
+During the COVID-19 pandemic in 2021, exposure-site lists in Victoria were changing faster than anyone could realistically keep up with. The official process expected you to remember where you'd been, keep checking public announcements, and spot whether one of hundreds of venues and time windows overlapped with your own movements.
 
-Speed mattered, but so did trust. A conventional contact-tracing service could make matching easier by sending location history to a central database; it could also create a highly sensitive record of where people had been. Guardian explored a different trade-off: **could the matching happen without collecting that history centrally?**
+Uploading everyone's location history to a central server would've made matching straightforward, though it would also have created a deeply sensitive database of where people went. Guardian started from a simple question: could the matching happen on the phone instead, without ever collecting that history centrally?
 
-## A local-first approach
+## Keeping location history on the phone
 
-Guardian was designed as a cross-platform mobile app that recorded location history on the person's phone. The server distributed public exposure-site information, while the private comparison happened on the device.
+Guardian split the public facts from private movements. The backend broadcast public exposure-site updates, while the comparison ran locally on each person's device:
 
-The intended flow was deliberately straightforward:
-
-1. Guardian recorded relevant location history locally, with the user's permission.
+1. With the user's permission, the app logged relevant location history locally on the phone.
 2. A Laravel service checked Victoria's public exposure-site feed every five minutes and normalised new locations.
-3. Firebase messaging notified installed apps when the public dataset changed.
-4. Each phone compared the new site and time against its own local history.
-5. If a possible overlap appeared, Guardian prompted the person to check official advice, test, and isolate as appropriate.
+3. Firebase messaging pinged installed apps whenever the public list changed.
+4. Each phone checked the new venue and time window against its own local history.
+5. If there was a possible overlap, Guardian prompted the person to check official advice, get tested, and isolate as needed.
 
-The server needed to know that an exposure site existed. It did not need to know whether a particular person had visited it.
+The server had to know that an exposure site existed. It didn't need to know whether any particular person had been there.
 
-## What I built
+## What the prototype covered
 
-Guardian was more than a landing-page concept. The prototype covered the three parts needed to test the idea end to end:
+I built all three parts needed to test the architecture end to end: a Flutter app for iOS and Android covering location permissions, background tracking, local history, exposure warnings, and controls to wipe recorded data; a Laravel API to ingest, cache, geocode, and publish public exposure sites; and a Next.js site explaining the privacy model and testing the idea with individuals, businesses, and government audiences.
 
-- A Flutter mobile application for iOS and Android, including location permissions, background tracking, local history, exposure warnings, and controls for deleting recorded data.
-- A Laravel API that ingested and cached public exposure sites, geocoded locations, and published updates.
-- A Next.js website that explained the privacy model and tested the proposition with individuals, businesses, and government audiences.
+I deliberately kept the app interface calm. Contact tracing was already stressful and cognitively heavy, so the screens focused on explaining permissions plainly, showing whether an overlap had been found, and making the next step clear without adding more panic.
 
-The interface kept the product intentionally calm. Contact tracing was already frightening and cognitively heavy; the app needed to explain permissions, show whether an exposure had been detected, and make the next step obvious without creating another source of alarm.
+## Privacy as architecture, and where the limits sat
 
-## Privacy as an architecture decision
+The core bet was putting privacy into the system architecture rather than burying it in a policy page. Location history stayed on the phone, users could inspect or delete it themselves, and the backend only ever pushed public data.
 
-Guardian's strongest idea was that privacy should be visible in how the system works, not left to a policy page. Location history stayed on the phone. Users could inspect and erase it. The backend distributed public facts rather than collecting private movements.
+That design came with real practical constraints. Background location permissions are tough to handle cleanly, iOS and Android behave differently under the hood, and public exposure datasets weren't always structured reliably for automated ingestion. As an independent prototype, Guardian also had to be explicit about its boundary: it wasn't an official health service and couldn't replace government advice.
 
-That approach also imposed real constraints. Background location permissions are difficult, mobile operating systems behave differently, and public datasets are not always shaped for automated use. The prototype had to make those limitations explicit: Guardian was not an official health service and could not replace government advice.
+## Where it ended up
 
-## What I learned
+Guardian remained an archived 2021 prototype rather than a shipped public-health tool, with the source left up on GitHub.
 
-Guardian reinforced that trustworthy products often begin by deciding what data **not** to collect. Centralising information can make an engineering problem easier while making the human problem much worse.
-
-It also showed how quickly a civic product can move from software into questions of consent, accessibility, public communication, and institutional responsibility. The most valuable outcome was not a claim that an app could solve contact tracing. It was a working demonstration that speed and privacy did not have to be treated as opposites.
+Building it reinforced a habit I still carry into civic software: trustworthy products often start by deciding what data you refuse to collect. Centralising data makes the engineering easier while making the human problem much harder. It also showed how fast a technical prototype runs into questions of consent, accessibility, public communication, and institutional responsibility, even after proving you don't have to trade privacy away just to get fast exposure alerts.

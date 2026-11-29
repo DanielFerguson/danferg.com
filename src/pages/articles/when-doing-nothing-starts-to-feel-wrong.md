@@ -82,7 +82,7 @@ While that explanation is comforting, it's also incomplete.
 
 ## Ninety minutes with no problem to solve
 
-Last week, I attended a conference for the team I will be joining in a couple of months—exciting news coming. There was a 90-minute gap between sessions, so I went back to my room, lay on the bed and watched some YouTube to pass the time.
+Last week, I attended a conference for the team I will be joining in a couple of months (exciting news coming). There was a 90-minute gap between sessions, so I went back to my room, lay on the bed and watched some YouTube to pass the time.
 
 There was nothing wrong. Nobody needed anything from me. I had permission to do absolutely nothing.
 
@@ -94,7 +94,7 @@ That experience was very different from running Communiti Labs. The stress of le
 
 Pressure could become action. Action could become progress. Progress brought relief.
 
-That is an extremely effective way to deal with discomfort—until there is nothing to act upon.
+That is an extremely effective way to deal with discomfort, until there is nothing to act upon.
 
 One possibility I am sitting with is that years of operating this way trained me to depend on agency. Being useful gave me competence, control and a clear role. When there was no problem to solve, I did not experience the gap as rest. I experienced it as helplessness.
 
@@ -112,7 +112,7 @@ The first is a preference.
 
 The second can become a cage.
 
-My relationship with fiction makes that distinction particularly clear. The last novel I read for leisure was _Project Hail Mary_. If you haven't read it yet, what are you waiting for? Before that, I think it may have been high school. I have come to think that reading fiction is a waste of my time—not anyone else's time, specifically mine.
+My relationship with fiction makes that distinction particularly clear. The last novel I read for leisure was _Project Hail Mary_. If you haven't read it yet, what are you waiting for? Before that, I think it may have been high school. I have come to think that reading fiction is a waste of my time (not anyone else's time, specifically mine).
 
 I know how strange that is. Some of the greatest writing ever produced is fiction, and I recognise that I am depriving myself of it. Yet when I imagine sitting down with a novel, a part of my brain asks what I will have to show for those hours.
 
@@ -154,7 +154,7 @@ The harder experiment may be to allow small amounts of leisure that I cannot jus
 
 Not hours of RuneScape. I doubt forcing myself through that would prove anything. Perhaps it is 30 minutes with a novel because I am curious about what happens next. Perhaps it is sitting somewhere beautiful without filling the silence with a podcast. Perhaps it is playing a game without caring whether I am progressing efficiently.
 
-When the thought arrives that this is a waste of time, I do not necessarily need to prove it wrong. I could answer: **correct, I am not trying to achieve anything right now.**
+When the thought arrives that this is a waste of time, I do not necessarily need to prove it wrong. I could answer, “correct, I am not trying to achieve anything right now.”
 
 The point would not be to discover the hidden return on investment of rest. It would be to practise being okay without one.
 
@@ -170,7 +170,7 @@ I now think there may be another skill on the other side of that door.
 
 It is the ability to act intensely when action is required, and to be still when it is not. Those are not opposites. One does not diminish the other.
 
-If I had an entire day tomorrow with genuinely nothing useful to accomplish—and nobody would ever know how I spent it—what would I want to do?
+If I had an entire day tomorrow with genuinely nothing useful to accomplish, and nobody would ever know how I spent it, what would I want to do?
 
 At the moment, I am not sure I know.
 

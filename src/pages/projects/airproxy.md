@@ -18,42 +18,32 @@ publishedDate: "2022-12-13"
 updatedDate: "2026-07-10"
 ---
 
-## The tension inside Airtable
+## Where Airtable broke down in production
 
-Airtable is excellent at one side of the content problem. Non-technical teams can model information, update records, and work in an interface that feels more like a spreadsheet than a traditional CMS. The difficulty starts when that same data has to power a customer-facing product.
+Airtable is hard to beat on the editing side. Non-technical teams can model records and update content in an interface that feels like a friendly spreadsheet rather than a clunky CMS. The trouble starts when you try to serve customer-facing traffic straight from it.
 
-The API was limited to five requests per second, attachment behaviour was changing, and serving every request directly from Airtable created a fragile dependency at exactly the point a product needed reliability. Teams either introduced another CMS or built an internal caching layer—both of which undermined the simplicity that made Airtable attractive in the first place.
+At the time, the API capped requests at five per second, attachment URLs were changing, and hitting Airtable live meant putting a fragile external dependency in the middle of production. Most teams ended up migrating to a traditional CMS or hacking together an internal cache, which gave up much of the simplicity that drew them to Airtable in the first place.
 
-I encountered that problem while serving as CTO at Imperial Wealth. A small development team supported five largely independent business units, each with its own customers, content, and release schedule. Airtable helped subject-matter experts contribute directly, but the infrastructure between Airtable and the products became an operational burden.
+I ran straight into this while working as CTO at Imperial Wealth. Our small dev team supported five fairly independent business units, each with its own customers, content, and release cadence. Airtable let subject-matter experts update information directly, yet keeping the glue between Airtable and our customer apps standing up became a constant maintenance headache.
 
-## The prototype that proved the need
+## The internal workaround that hit its limits
 
-The first solution was a pragmatic Laravel proxy running on AWS. It cached Airtable responses and kept customer applications moving without requiring a wholesale change to the content workflow.
+My first fix was a pragmatic Laravel proxy running on AWS. It cached Airtable responses so our apps stayed up without asking content teams to change how they worked.
 
-It worked—until demand made its limitations visible. Saturday traffic peaks could put roughly 90% of the user base online while internal experts were changing the underlying records. Cache invalidations, bursts of requests, and a single server combined into the kind of failure that demanded a manual restart at exactly the wrong time.
+It held together right up until traffic spikes exposed its weak spots. On Saturdays, roughly 90% of our users could be online at the same time while internal staff were editing records underneath them. Cache invalidations, sudden request bursts, and a single server combined into the sort of outage that needed a manual restart at the worst possible time.
 
-That experience turned an internal workaround into a clearer product question: **could the useful parts of Airtable remain, while the production risk disappeared?**
+That pushed a straightforward question: could we keep everything teams loved about editing in Airtable while removing the production risk altogether?
 
-## What I built
+## Turning the fix into a product
 
-Airproxy was the productised answer: a cloud-native layer between Airtable and the applications consuming its data.
+Airproxy was our productised answer, built with a co-founder and [launched in early 2023](/articles/launching-airproxy). It sat as an edge caching layer between Airtable and client apps so teams didn't have to migrate data, retrain staff, or switch tools.
 
-- Requests could be cached close to the user instead of repeatedly travelling back to Airtable.
-- Traffic spikes could be absorbed by edge infrastructure rather than a single long-running server.
-- Files and other static assets could be delivered independently of Airtable's attachment constraints.
-- API credentials and the underlying base structure stayed behind the proxy instead of leaking into client applications.
-- Product teams retained the editing experience their non-technical colleagues already understood.
+Requests were cached at the edge close to users instead of repeatedly hitting Airtable's rate-limited API, absorbing traffic spikes across distributed infrastructure rather than a single box. Static files and attachments were delivered independently of Airtable's attachment limits, and API credentials plus the underlying base schema stayed hidden behind the proxy instead of leaking into client apps.
 
-The architecture used Cloudflare Workers, KV, and Durable Objects for the edge and caching layer; Node and Upstash QStash for background work; and Next.js, Tailwind, and Vercel for the customer-facing product. I [launched it in early 2023](/articles/launching-airproxy) with a co-founder, taking it from an operational lesson to a public developer product.
+We built the edge and caching layer on Cloudflare Workers, KV, and Durable Objects, used Node and Upstash QStash for background jobs, and built the customer-facing product with Next.js, Tailwind, and Vercel.
 
-## The product judgement
+## Where it landed
 
-The most important decision was not technical. Airproxy did not ask teams to migrate their data, retrain their colleagues, or adopt a larger platform. It made an existing workflow more dependable.
+Airproxy is now archived, though taking it from an internal patch to a public developer tool was worth the build. Code written to rescue your own team can get away with tribal knowledge, rough edges, and the occasional manual prod. Once you hand it to people who weren't in the room when you built it, you have to replace those shortcuts with safe defaults, clear failure modes, and a clean onboarding path.
 
-That constraint kept the value proposition sharp: use Airtable for what it is unusually good at, and use Airproxy for the production responsibilities Airtable was never designed to carry.
-
-## What I learned
-
-Airproxy taught me the difference between solving a problem once and turning that solution into a product. The code that rescues one team can tolerate assumptions, manual intervention, and institutional knowledge. A product has to replace those assumptions with safe defaults, understandable failure modes, and an onboarding path for people who were not in the room when it was designed.
-
-It also reinforced a principle that has followed me into later work: the best infrastructure products do not create more work to justify their existence. They quietly remove a source of anxiety and let the team return to the thing its customers actually value.
+It also sharpened my taste in developer tooling: the most useful infrastructure gets out of the way, removes an ongoing source of production stress, and lets teams keep using the editing workflows that already work for them.

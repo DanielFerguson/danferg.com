@@ -20,83 +20,40 @@ canonicalUrl: /projects/autofarm
 publishedDate: "2026-07-11"
 ---
 
-## A game I have wanted to make
+## Why I started making it
 
-AutoFarm brings together several parts of my life that do not usually meet in the same project: a love of farming games, a background in software, firsthand experience building a [real agricultural business](/projects/ferguson-livestock), and a fascination with drones and autonomous equipment.
+AutoFarm pulls together a few parts of my life that rarely sit in the same repo: a long-standing love of farming games, software engineering, running a [real agricultural business](/projects/ferguson-livestock), and an ongoing fascination with drones and autonomous farm gear.
 
-It is an unreleased top-down farming game built in Rust with the Bevy engine. The player is a software engineer who has spent their savings taking over their parents' small Australian property. The farm needs to earn before ambitious technology can be funded, so the opening is deliberately grounded: inspect the workshop, prepare soil, plant wheat, water it, manage the crop, harvest, sell the produce, and slowly repair what has been left behind.
+It's an unreleased top-down pixel-art farming game built in Rust with the Bevy engine. You play a software engineer who has put their savings into taking over their parents' small Australian property. Before you can afford any clever gear, the farm has to earn money, so the opening starts on the ground: inspect the workshop, prep the soil, plant wheat, water it, manage weeds, harvest, sell the crop, and gradually repair what's been run down.
 
-The fantasy is not escaping the farm work. It is understanding that work well enough to automate it.
+## Learning the work before automating it
 
-## Manual first, automation second
+Plenty of automation games hand you machines straight away. I wanted AutoFarm to earn them. The core loop starts with doing a job by hand until expanding your paddocks makes watering, weeding, and checking crops noticeably tedious. Once you've felt that load yourself, you automate the task with a machine and a clear assignment, keep the equipment running when straightforward problems come up, improve the setup through research and upgrades, and use the freed-up time to expand into bigger fields, new crops, or contracts.
 
-AutoFarm is built around one progression promise:
+Doing the manual slice first means the first time a drone flies out and waters a dry crop tile, you recognise immediately what it just saved you from. Every working machine needs to genuinely give time back rather than swapping one repetitive chore for an equally annoying maintenance chore.
 
-1. **Learn** a task by doing it manually.
-2. **Feel the pressure** as the same work expands beyond a comfortable scale.
-3. **Automate** the task with a machine and a clear assignment.
-4. **Care** for the equipment when understandable problems appear.
-5. **Improve** the system through research, upgrades, and better decisions.
-6. **Expand** into a larger field, crop, contract, or technical challenge.
+In the current build, that manual farming loop and the story through to the workshop and laptop are playable end to end. Wheat moves through eight visible growth stages from seed to withered crop, needs water at three clear checkpoints, builds water stress when neglected, develops light or heavy weeds, and yields between one and five units depending on care and harvest timing. Early rules are deliberately forgiving: neglected wheat loses yield instead of vanishing overnight, and a late crop can still be harvested, so the first paddock teaches observation rather than punishing mistakes.
 
-That sequence prevents automation from becoming decoration. The player should know exactly what a machine has saved them from because they have already done the job themselves. When a drone waters a crop tile for the first time, the satisfaction comes from recognising the state change and knowing that the assignment caused it.
+## Shifting from in-game coding to a farm laptop
 
-## Making the farm work matter
+Early on, I pictured players writing code inside the game to control machines. As I built it out, it became clear that approachable visual automation was a much better fit for the core game than turning it into an IDE exercise.
 
-The current build contains the complete manual crop and story-to-laptop slice. The player moves through a small pixel-art property, follows a visible objective, learns the core tools progressively, and works toward the money needed to repair the workshop.
+Instead, you open a portable laptop that detaches the camera into an aerial planning view while your character stays put. It's designed like a calm farm tool: an equipment list, job selector, map tools, assignment summary, battery and status readouts, and explicit run and pause controls.
 
-Wheat moves through eight visible stages from seed to withered crop. It needs water at three readable checkpoints, accumulates water stress when neglected, develops light or heavy weeds, and produces between one and five units depending on care and harvest timing. A well-tended crop therefore creates more than a prettier field: it creates the income that funds the next part of the farm.
+The first real job is deliberately tight. You select a homemade quadcopter, pick `Water once`, paint a freeform work region on the map, mark any avoidance areas, review validation, and hit run. The drone waters every eligible crop tile, flies back to its pad, and reports what happened in plain English. Coding might still return much later as an optional mastery layer, though nobody will need it to play or enjoy the farm.
 
-The early rules are intentionally forgiving. Neglected wheat loses yield rather than disappearing completely, and a late crop remains harvestable. The systems are there to teach observation and make consistency valuable, not to turn the first paddock into punishment.
+## How it's built in Rust and Bevy
 
-## Automation should earn freedom
+Half the draw of AutoFarm is the game itself; the other half is learning game development properly in Rust 2024 and Bevy's entity-component-system architecture.
 
-Many automation games begin with the machine. AutoFarm begins with the reason the machine matters.
+The codebase favours small, explicit systems covering movement, farming, crop lifecycles, interaction, economy, progression, workshop state, the laptop, and local save/load. Ground state, moisture, crops, weeds, yield, objects, and progression live as clean logical state, and the visible tile world derives from that state. Keeping the simulation decoupled matters directly for automation: manual tools, quadcopters, and future ground bots all act on the exact same farm rules, so a watered wheat tile behaves identically whether you or a drone watered it.
 
-The player can manage the starter crop by hand, but larger plots make watering, weeds, timing, and visual inspection increasingly difficult. That growing inconvenience is part of the design. Automation becomes a response to a problem the player has felt rather than an abstract upgrade purchased from a menu.
+Visually, it aims for crisp, warm pixel art at a readable tile scale on a small Australian property rather than a sterile endless grid.
 
-The aim is for every successful machine to permanently remove enough repeated labour that the player gains real capacity. That time can be spent expanding the farm, improving equipment, researching a better system, helping a neighbour, or learning a new part of the simulation. Maintenance and failure should create decisions, but they should not quietly add the old chore back under a different name.
+## Where the build stands now
 
-## A laptop, not an IDE
+The v0.5 milestone is complete and packaged as a macOS build. It covers the opening story, manual farming economy, workshop repair goal, portable laptop and aerial planning shell, animated water, collisions, dialogue, crop inspection, variable yields, selling, and local save/load.
 
-The original idea leaned heavily toward programming machines inside the game. As the project developed, the more interesting direction became clear: the core experience should be approachable visual automation, not a coding exercise.
+Right now, I'm working on v0.6: the first working drone. The bar is concrete and simple: assign a watering job without writing a line of code, then watch at least one dry crop tile visibly turn watered because of that plan. Live drone flight, battery recovery, the daily rhythm, and a friend-ready vertical slice are still in progress.
 
-The portable laptop detaches the camera into an aerial planning view while leaving the player in place. It is designed as a calm farm tool with an equipment list, job selection, map tools, assignment summary, battery and status information, and explicit run and pause controls.
-
-The first useful assignment will be deliberately narrow. The player selects a homemade quadcopter, chooses `Water once`, paints a freeform work region, marks any avoidance areas, reviews validation, and runs the job. The drone should water every eligible crop tile, return to its pad, and report what happened in plain language.
-
-Coding may return much later as an optional mastery layer. It is not required to understand or enjoy the farm.
-
-## What exists today
-
-The completed v0.5 build establishes the story, manual farming economy, workshop goal, portable laptop, and aerial planning shell. It also includes a tile-based world, animated water, collisions, interaction and dialogue, crop inspection, variable yield, selling, local save/load, and a packaged macOS build.
-
-The current v0.6 milestone is the first useful drone. Its success criterion is simple and important: a player should be able to assign watering without writing code, then watch at least one dry crop tile visibly become watered because of that decision.
-
-AutoFarm remains unreleased. The laptop currently communicates the shape of the automation system, while live drone work, battery care, the daily rhythm, and the friend-ready vertical slice are still being built.
-
-## Building a game with Rust and Bevy
-
-Part of AutoFarm is the game itself; part of it is my way of learning game development through a language and engineering style I enjoy.
-
-The project uses Rust 2024 and Bevy's entity-component-system model. The code favours small, explicit systems for movement, farming, crop lifecycles, interaction, economy, progression, workshop state, the laptop, and saving. The simulation keeps ground, moisture, crops, weeds, yield, objects, and progression as logical state, then derives the visible world from it.
-
-That separation matters for the automation roadmap. Manual tools, drones, and future ground bots should all act on the same farm rules. A crop should not behave differently because a machine watered it instead of the player.
-
-The visual direction uses crisp, warm pixel art at a readable tile scale, with a small Australian property rather than a generic endless field. The intention is closer to a grown-up rural adventure than an industrial dashboard: welcoming on the surface, with deeper systems revealed as the farm becomes more capable.
-
-## What building it is teaching me
-
-Software products can often hide complexity behind a cleaner interface. Games have to do something harder: make the complexity understandable, then make interacting with it feel worthwhile.
-
-AutoFarm has pushed me to think about motivation, pacing, feedback, consequence, and emotional payoff alongside architecture. A technically working drone is not enough. The player needs to understand why it matters, see the change it creates, and feel that they earned the moment.
-
-It has also reinforced the value of building the smallest complete promise. The project does not need dozens of crops, machines, or research trees before it can feel like AutoFarm. It needs one manual task, one visible source of pressure, and one well-configured machine that genuinely gives time back.
-
-## The broader ambition
-
-The longer-term direction includes battery recovery, research and machine upgrades, heat and Australian weather, ground bots, neighbour contracts, and broad Farming, Engineering, and Automation masteries.
-
-Those systems should deepen the same central loop rather than compete with it: understand the work, build a capable system, respond when reality interferes, and use the capacity you create to attempt something more ambitious.
-
-The north star is a calm farming game about agency. The farm should become more automated over time, but it should always feel like a place the player understands and a system they shaped themselves.
+Building a game has been a useful stretch compared to regular software work. In product apps you try to hide complexity; in a game you have to make the underlying systems legible and satisfying to interact with. Longer term, I'd like to add battery care, machine upgrades, Australian heat and weather, ground bots, neighbour contracts, and Farming, Engineering, and Automation masteries. First, though, it has to nail one manual chore, one real bottleneck, and one drone that clearly earns its keep.

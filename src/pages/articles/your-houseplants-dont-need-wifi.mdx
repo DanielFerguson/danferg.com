@@ -31,7 +31,7 @@ I first learnt systems engineering and electronics in high school. My Year 12 [B
 
 The plant monitor is a way back in. It is small enough to build at home, broad enough to push me into embedded programming, power management, wireless communication, PCB design and industrial design, and useful enough that I genuinely want the finished object in my house.
 
-There is a broader hypothesis behind it too. As producing software becomes increasingly commoditised—accelerated by large language models—I suspect more businesses will find their moat in electronics and in the difficult translation between software and hardware. Software shaped much of the past 30 years. I think hardware may shape more of the next ten.
+There's a broader hypothesis behind it too. As producing software becomes increasingly commoditised, accelerated by large language models, I suspect more businesses will find their moat in electronics and in the difficult translation between software and hardware. Software shaped much of the past 30 years. I think hardware may shape more of the next ten.
 
 That prediction might be wrong. It isn't the reason I need to build the project. Electronics is a wonderfully large world, I like finding things I don't yet know how to do, and I also just want this thing for myself.
 
@@ -67,7 +67,7 @@ That distinction changes almost everything.
 
 A houseplant is a wonderfully undramatic data source.
 
-Its soil moisture doesn't need to stream 60 times per second. Light exposure is more useful as a trend across hours and days. Temperature and humidity move slowly. Even a “water me soon” notification can usually arrive minutes—or hours—after a reading without consequence.
+Its soil moisture doesn't need to stream 60 times per second. Light exposure is more useful as a trend across hours and days. Temperature and humidity move slowly. Even a “water me soon” notification can usually arrive minutes or hours after a reading without consequence.
 
 The workload looks something like this:
 
@@ -101,17 +101,9 @@ The base station is always powered, so it can afford to do the expensive work. I
 
 It can also provide the physical interface I originally imagined: a small e-ink display on my desk showing which plants are happy, which are drying normally and which genuinely need attention. I don't want another dashboard demanding to be checked. I want a calm object that can answer the question at a glance and reserve a push notification for the moments when I should actually do something.
 
-This pattern has several advantages.
+The practical upsides add up quickly. Because the probes spend nearly all of their lives asleep and only wake for a brief advertisement rather than a full network session, a single battery could last months or even years depending on the hardware, sampling rate and sensor power draw. Setup gets simpler too: adding a probe shouldn't mean entering a Wi-Fi password into a device with no keyboard or screen. The base can discover a new identifier and let you assign it to “office peace lily” or “kitchen herbs”.
 
-**Battery life.** The probes can spend nearly all of their lives asleep. Radio activity becomes a brief advertisement rather than a full network session. That creates the possibility of months or years between battery changes, depending on the hardware, sampling rate and sensor power draw.
-
-**Provisioning.** Adding a probe shouldn't mean entering a Wi-Fi password into a device with no keyboard or screen. The base can discover a new identifier and let the person assign it to “office peace lily” or “kitchen herbs”.
-
-**Resilience.** The plants can continue reporting when the internet is unavailable. If the local network changes, only the base station needs to be reconfigured. The probes remain concerned with the small physical world they inhabit.
-
-**Privacy.** There is little sensitive about today's soil-moisture reading, but local-first architecture establishes a useful default. Data leaves the house because a feature requires it, not because every object was born as a cloud client.
-
-**Replaceability.** The base can evolve without replacing every sensor. Today it might post to a Laravel API. Tomorrow it might write directly to Home Assistant, use a different radio adapter or run the insight engine locally. The small, stable packet from each probe can remain the same.
+It also keeps the system resilient and easy to evolve. The plants keep reporting when the internet drops out, and if your local network changes, only the base station needs reconfiguring. There isn't much sensitive about today's soil-moisture reading, but a local-first default means data leaves the house only when a feature needs it rather than because every object was born as a cloud client. And because the small, stable packet from each probe stays the same, the base can change without replacing a single sensor: posting to a Laravel API today, writing directly to Home Assistant tomorrow, or swapping in a different radio adapter or local insight engine later on.
 
 ## “Smart” is not the same as connected
 
@@ -119,7 +111,7 @@ There is a larger product mistake hiding inside the networking question.
 
 A moisture sensor can tell me that a raw capacitance value has changed. That doesn't mean it knows whether a plant needs water.
 
-Even a reading such as “47 per cent moisture” risks suggesting more certainty than the hardware has earned. Volumetric water content is a real measurement—the volume of water relative to the volume of soil—but it still doesn't tell the whole story. [Plant-available water depends on the soil, the plant's roots, how easily water moves through the soil and the surrounding conditions](https://www.ars.usda.gov/research/publications/publication/?seqNo115=126528). A [USDA comparison of capacitance-based probes](https://www.ars.usda.gov/research/publications/publication/?seqNo115=142394) found that the tested instruments followed relative changes reasonably well while their estimates of absolute water content could differ substantially from the measured values.
+Even a reading such as “47 per cent moisture” risks suggesting more certainty than the hardware has earned. Volumetric water content is a real measurement (the volume of water relative to the volume of soil), but it still doesn't tell the whole story. [Plant-available water depends on the soil, the plant's roots, how easily water moves through the soil and the surrounding conditions](https://www.ars.usda.gov/research/publications/publication/?seqNo115=126528). A [USDA comparison of capacitance-based probes](https://www.ars.usda.gov/research/publications/publication/?seqNo115=142394) found that the tested instruments followed relative changes reasonably well while their estimates of absolute water content could differ substantially from the measured values.
 
 For a cheap probe in a houseplant, consistency may be more useful than scientific-looking precision. I can calibrate it against this pot, this potting mix and the point at which I would normally water this plant. Over time, the shape of the reading matters more than whether the interface calls it 42 or 47 per cent.
 
@@ -129,10 +121,10 @@ So I wouldn't put the intelligence inside a universal threshold burned into the 
 
 I would separate the system into four parts:
 
-1. **Probe** — observes raw physical conditions.
-2. **Plant instance** — describes this plant, pot, location, calibration and assigned probe.
-3. **Plant profile** — describes the broad conditions a type of plant tends to prefer.
-4. **Insight engine** — combines readings, history and profile to suggest a useful state.
+- A probe that observes raw physical conditions.
+- A plant instance describing this plant, pot, location, calibration and assigned probe.
+- A plant profile describing the broad conditions a type of plant tends to prefer.
+- An insight engine combining readings, history and profile to suggest a useful state.
 
 The same moisture reading could then become:
 
@@ -175,7 +167,7 @@ The more interesting questions live over time:
 - Did a move to a different room change its environment?
 - Is a sensor drifting or losing contact with the soil?
 
-A useful monitor should learn the rhythm of an individual plant before it becomes loud. The aim isn't to create another source of red badges. It's to make care easier and help the owner notice a change that is otherwise difficult to see.
+A useful monitor should learn the rhythm of an individual plant before it becomes loud. I don't want another source of red badges; I want something that makes care easier and helps you notice a change that's otherwise hard to spot.
 
 This is another reason to keep the probe simple. Historical interpretation belongs in the part of the system that can be updated, inspected and corrected.
 
@@ -193,7 +185,7 @@ For the first low-power version, BLE advertising still makes the most sense to m
 
 [Matter](https://csa-iot.org/all-solutions/matter/matter-faq/) is not another radio competing with those three. It defines a common, IP-based way for compatible devices to describe themselves and communicate over networks such as Thread, Wi-Fi and Ethernet. BLE can help with setup. Thread gives packets a route through a low-power mesh; Matter gives devices a common language.
 
-The timing is particularly interesting. [Matter 1.5 added support for soil sensors](https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/), including moisture and optional temperature readings for indoor plants, gardens and lawns. That doesn't make Matter the obvious choice for my first prototype, and a specification isn't the same thing as seamless products. But the broad industry collaboration behind it, plus an explicit plant-care use case, makes the Thread and Matter path worth keeping open. I want to learn what those standards feel like in actual firmware, not just read about their promises.
+The timing is particularly interesting. [Matter 1.5 added support for soil sensors](https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/), including moisture and optional temperature readings for indoor plants, gardens and lawns. That doesn't make Matter the obvious choice for my first prototype, and a specification isn't the same thing as reliable products. But the broad industry collaboration behind it, plus an explicit plant-care use case, makes the Thread and Matter path worth keeping open. I want to learn what those standards feel like in actual firmware, not just read about their promises.
 
 Different environments will still justify different protocols. LoRa may make sense for water troughs or greenhouse sensors spread across a property. A wired sensor may be the most reliable choice in a fixed installation. Sometimes a mains-powered Wi-Fi device is exactly right.
 
@@ -214,11 +206,11 @@ The protocol should follow those answers.
 
 ## The hardware is the lesson
 
-As a software developer, I'm naturally tempted to race toward the API and dashboard. They're the parts I already know how to build.
+As a software developer, I'm naturally tempted to race towards the API and dashboard. They're the parts I already know how to build.
 
 But the value of this project is everything I can't abstract away.
 
-Soil is inconsistent. Cheap capacitive sensors drift. Water and electronics are awkward neighbours. A light sensor can be shaded by a leaf or the enclosure. Battery estimates depend on real sleep current, regulator losses, wake time and temperature—not the optimistic number in my head. Radio range changes with walls, floors, antenna placement and the material surrounding the device.
+Soil is inconsistent. Cheap capacitive sensors drift. Water and electronics are awkward neighbours. A light sensor can be shaded by a leaf or the enclosure. Battery estimates depend on real sleep current, regulator losses, wake time and temperature, not the optimistic number in my head. Radio range changes with walls, floors, antenna placement and the material surrounding the device.
 
 The project only becomes systems engineering when those physical facts are allowed to change the software architecture.
 
@@ -230,7 +222,7 @@ That's why I'm approaching it in stages:
 4. **Make it better.** Improve networking, calibration, reliability and the quality of the insights.
 5. **Make it beautiful.** Design an enclosure and experience that belong near a living thing rather than on an engineering bench.
 
-The plant monitor is the vehicle. The real project is learning to make decisions across electronics, firmware, radio, backend systems and product design—and to understand the trade-offs well enough to explain them.
+The plant monitor is the vehicle, but the real project is learning to make decisions across electronics, firmware, radio, backend systems and product design, and understanding the trade-offs well enough to explain them.
 
 ## A small platform hiding in a pot
 

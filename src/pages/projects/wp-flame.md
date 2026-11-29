@@ -2,7 +2,7 @@
 layout: ../../layouts/ProjectLayout.astro
 title: WP Flame
 seoTitle: "WP Flame: a WordPress performance flight recorder"
-description: A self-hosted performance flight recorder for dynamic WordPress, turning bounded request traces into explainable evidence—and a focused commercial software business.
+description: A self-hosted performance flight recorder for dynamic WordPress that turns bounded request traces into clear evidence for fixing slow sites.
 tags:
   - Developer tools
   - Performance engineering
@@ -20,58 +20,40 @@ canonicalUrl: /projects/wp-flame
 publishedDate: "2026-07-11"
 ---
 
-## Building around a real frustration
+## Why I'm building WP Flame
 
-WordPress performance problems often arrive as a vague report: checkout occasionally stalls, the editor feels slow, or an update seems to have made the site worse. Browser-facing speed tests can confirm the symptom, but dynamic requests still execute plugins, themes, queries, hooks, and external API calls on the server. Finding the useful next step can mean hours of reproducing the problem, disabling components, reading logs, or asking a host to investigate.
+WordPress performance complaints usually arrive vague: checkout stalls occasionally, the editor feels sluggish, or an update seems to have slowed the whole site down. Front-end speed tests confirm the symptom, yet every dynamic request is still running plugins, themes, database queries, hooks, and external API calls on the server. Pinning down what actually caused the delay often burns hours reproducing the issue, toggling plugins off one by one, digging through logs, or waiting on a host.
 
-WP Flame is my attempt to make that work more direct. It is a self-hosted WordPress performance monitoring and diagnosis plugin that records a bounded request, shows where the supported observed time went, and helps an operator decide what to investigate next.
+WP Flame is my attempt to shorten that loop. It's a self-hosted WordPress performance monitoring and diagnosis plugin that records a bounded request, lays out where observed time went, and helps a developer or site operator pick the right next step.
 
-The product is still in development. I am building it in public through a paid design-partner programme, using real slow workflows to test whether the evidence is understandable, whether it changes the next action, and whether the result saves enough expert time to become a product people will pay for.
+It's still in development, built in public alongside a paid design-partner programme. Real slow workflows are the test: is the trace easy to read, does it change what someone investigates next, and does it save enough expert time to earn recurring revenue?
 
-## A flight recorder for WordPress
+## A flight recorder instead of an optimiser
 
-The product is deliberately positioned as a performance flight recorder rather than an automatic speed-optimisation plugin. WP Flame does not promise to cache a page, rewrite code, or make a score turn green. It is being built to make dynamic WordPress execution visible.
+WP Flame is deliberately built as a performance flight recorder, not an automatic caching or speed-optimisation plugin. It won't rewrite code, cache pages, or promise a green score; its job is making dynamic WordPress execution visible.
 
-An administrator can capture a real request and inspect it as an interactive timeline. Supported lifecycle phases, compatible database work, WordPress HTTP API calls, and focused hook callbacks become spans whose width represents observed time. Attribution connects that work back to the best supported WordPress owner—core, a plugin, a theme, or another known source—so a technical graph can become a defensible handoff.
+An administrator captures a real slow route or workflow and inspects it as an interactive timeline. Supported lifecycle phases, compatible database queries, WordPress HTTP API calls, and focused hook callbacks appear as spans sized by observed time. Attribution maps that work back to the best supported WordPress owner (core, a plugin, a theme, or another known source) so a developer can hand off a clear finding instead of a hunch. After making a targeted change, you repeat a compatible capture to verify whether the workflow actually got faster, stayed flat, or remains inconclusive.
 
-The intended workflow is simple:
+## Honest instrumentation boundaries
 
-1. **Capture** a bounded instance of the slow route or workflow.
-2. **Understand** what was observed, what was unavailable, and which measured contributor deserves attention.
-3. **Act and verify** by repeating compatible captures after a focused change.
+Performance tools carry an awkward responsibility: observing a live site without pretending measurement is free or omniscient. WordPress makes that trickier because hosts, caching layers, database drop-ins, plugin combinations, and request types all affect what a plugin can reliably observe.
 
-That last step matters. A convincing diagnosis should lead to evidence that the same workflow improved, stayed the same, or remains inconclusive.
+To handle that cleanly, WP Flame uses three instrumentation modes. Conservative mode sticks to lower-risk lifecycle and HTTP activity; standard capture adds compatible database spans; and a time-boxed deep mode inspects supported WordPress callbacks when you need finer detail. Sampling, bounded span counts, retention limits, redaction, and compatibility-aware fallbacks are built straight into the core product.
 
-## Instrumentation with honest boundaries
+Just as important, every trace has to state what it couldn't see. Missing telemetry is marked as unknown, never zero. An unavailable counter shouldn't quietly inflate a score, and the widest measured span isn't presented as a guaranteed root cause without supporting evidence. Designing around that honesty takes more effort, though it's what makes the output trustworthy when you're diagnosing a live site.
 
-Performance tooling has an unusual responsibility: it must observe a system without pretending that its own measurement is invisible. WordPress adds another layer of complexity because hosts, caching, database drop-ins, plugin stacks, and request types can all change what is available to capture.
+## How it's built and packaged
 
-WP Flame therefore uses multiple instrumentation modes. A conservative mode focuses on lower-risk supported lifecycle and HTTP activity; standard capture adds compatible database spans; a time-boxed deep mode can inspect supported WordPress callbacks when more detail is needed. Sampling, bounded span counts, retention controls, redaction, and compatibility-aware fallbacks are part of the product rather than deployment notes.
+I'm building the full plugin and surrounding product: instrumentation architecture, trace and span model, local storage, privacy defaults, performance findings, interactive admin UI, CLI tools, release process, and compatibility testing. To keep runtime overhead low, PHP handles the WordPress-native instrumentation and storage while the admin interface uses focused JavaScript and CSS rather than a heavy framework bundle.
 
-Just as importantly, a trace is meant to state its limitations. Missing telemetry is unknown, not zero. An unavailable counter should never quietly produce an excellent score, and the largest measured contributor should not be presented as a definitive root cause without supporting evidence.
+On the marketing site, an illustrative trace sits upfront before anyone has to install a plugin, alongside plain language about measurement boundaries and specific headaches like slow WooCommerce checkouts, `wp-admin` delays, sluggish external APIs, cron bottlenecks, and post-update regressions. Roadmap items and sample traces stay clearly labelled so the site doesn't promise capabilities the current build hasn't earned yet.
 
-That honesty makes the interface more demanding to design, but it is also the product's point of difference. WP Flame should help a professional make a better decision, not give a false sense of certainty.
+## Testing a small commercial software model
 
-## Building the whole product
+WP Flame is also a commercial experiment: can I build a focused tool once, support it properly, grow it through practical content and eventually paid acquisition, and earn recurring revenue without turning every customer into bespoke consulting?
 
-My work spans the plugin's instrumentation architecture, trace and span model, local storage, privacy defaults, performance findings, interactive admin interface, command-line tools, release process, and compatibility strategy. The production plugin avoids a heavy runtime stack: PHP does the WordPress-native work, while the administration experience uses focused JavaScript and CSS.
+The plan is a Community edition capable of diagnosing a real incident on its own, paired with a future Pro edition for ongoing workflows: longer trace history, controlled monitoring, before-and-after comparisons, professional reporting, and support. Before putting heavy work into licensing infrastructure or paid ads, I'm testing time to value, willingness to pay, support load, and repeat usage directly with founder-led design partners.
 
-I am also building the commercial surface around it. The marketing site demonstrates an illustrative trace before asking someone to install anything, explains the product's measurement boundary, and speaks to specific high-intent problems such as slow WooCommerce checkout, wp-admin delays, external APIs, cron work, and regressions after an update.
+## Where it stands
 
-That separation between education and promise is deliberate. The website must not turn a roadmap item, synthetic example, or unverified compatibility target into a claim about the current product. Trust is easier to preserve when the limitations appear near the decision rather than deep in documentation.
-
-## A deliberately small software business
-
-WP Flame is also a commercial experiment: can I build a genuinely useful product once, support it well, reach customers through focused content and paid acquisition, and create recurring income without turning every sale into a new consulting project?
-
-The working model gives a Community edition enough value to diagnose a real incident. A future Pro product can earn its place through recurring workflows: longer history, controlled monitoring, before-and-after comparisons, professional reporting, and support. The free product should establish trust; the paid product should create continuing confidence rather than withhold the basic answer.
-
-I am testing that model before investing heavily in licensing or a larger service. Founder-led design partners provide the first evidence about time to value, willingness to pay, support effort, and which capabilities create repeat use. Paid advertising comes later, once the product proof and conversion path deserve traffic.
-
-The ambition is leverage, not neglect. Performance software will always require compatibility work, documentation, and thoughtful support. The opportunity is to make that work compound across customers instead of starting from zero each time.
-
-## What I am learning
-
-WP Flame sits at the intersection of performance engineering, product truth, and commercial discipline. It is teaching me that a trustworthy developer tool is defined as much by what it refuses to claim as by what it can measure.
-
-It is also a practical test of a different kind of company-building: smaller in scope, close to a painful job, capable of earning revenue early, and designed to remain useful without needing to become a venture-scale platform. If WP Flame succeeds, it will be because it helps someone replace a frustrating guess with evidence—and because the business around that moment is focused enough to last.
+WP Flame is still pre-release with design partners. So far, building it has confirmed two things: a developer tool earns trust as much from what it refuses to overclaim as from what it measures, and keeping the business scope tightly tied to one painful job is the best way to make the work compound across customers.

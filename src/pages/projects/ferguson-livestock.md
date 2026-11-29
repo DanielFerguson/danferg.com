@@ -2,7 +2,7 @@
 layout: ../../layouts/ProjectLayout.astro
 title: Ferguson Livestock
 seoTitle: "Ferguson Livestock: Murray Grey stud and beef boxes"
-description: A Murray Grey cattle stud and farm-direct beef venture built in Snake Valley, combining farm operations, decision-support software, brand, commerce, and fulfilment.
+description: A Murray Grey cattle stud and farm-direct beef business in Snake Valley, combining farm operations, decision-support software, brand, ecommerce, and delivery.
 tags:
   - Agribusiness
   - Decision support
@@ -21,74 +21,52 @@ publishedDate: "2026-07-11"
 updatedDate: "2026-07-16"
 ---
 
-## Why we started it
+## Starting in Snake Valley
 
-Ferguson Livestock is the commercial cattle operation and Murray Grey breeding stud that my wife, Tahlia, and I are building on our property in Snake Valley, Victoria. It began with a practical ambition: create something of our own in agriculture that could grow with us, carry our name, and connect the work happening in our paddocks directly with the people who value it.
+Ferguson Livestock is the commercial cattle operation and Murray Grey breeding stud that my wife, Tahlia, and I are building on our property in Snake Valley, Victoria. We started it because we wanted something of our own in agriculture that could carry our name, grow alongside us, and connect what happens in our paddocks directly with the people buying the beef.
 
-The breeding and commercial sides of the business reinforce each other. The stud gives us a long-term focus on the quality, temperament, structure, and reputation of our cattle. The farm-direct beef business creates a much shorter relationship between producer and customer. Together they turn a property and a herd into a company with its own operations, identity, customers, and future.
+The stud and the commercial side support each other. Breeding Murray Greys keeps our long-term focus on temperament, structure, quality, and reputation. Selling farm-direct beef gives us a direct relationship with local customers rather than sending every animal into an anonymous supply chain.
 
-## Building a company from the paddock up
+## Getting beef from the paddock to a customer's freezer
 
-The website is the visible part of Ferguson Livestock, but the work began well before a customer reached a checkout. We had to build and improve physical infrastructure, establish routines for managing the herd and property, form relationships with processors and suppliers, and understand how each stage would work from the farm through to a customer's freezer.
+The website is the visible part of the business, though most of the work happened long before anyone reached a checkout. Before we could sell a single box, we had to improve infrastructure on the property, build routines for managing the herd, and form reliable relationships with processors and suppliers.
 
-Selling meat directly also introduced a new set of responsibilities. We needed to understand the requirements around licensed processing, professional packaging, labelling, cold-chain handling, storage, transport, delivery, and farm pickup. Each decision had to work both on paper and on delivery day: the right product, kept at the right temperature, packed properly, matched to the right order, and handed to the right customer.
+Selling meat direct to the public also brought a steep learning curve around compliance and logistics. We had to work through licensed processing, professional packaging, labelling, cold-chain handling, storage, transport, home delivery, and farm pickup. Every choice had to hold up on delivery day: the right cuts, held at the right temperature, packed cleanly, matched to the right order, and handed directly to the customer. There was no neat manual for how livestock, compliance, suppliers, packaging, logistics, customer communication, and cash flow fit together, so we built the operating routine as we went.
 
-That made Ferguson Livestock a genuine zero-to-one company-building project. There was no single operating manual. We were learning how livestock, compliance, suppliers, packaging, logistics, customer communication, and cash flow fit together while building the system that joined them.
+We decided early to sell through periodic beef drops instead of pretending a small farm has year-round stock. Each drop offers 5kg and 10kg Murray Grey beef boxes alongside whatever individual cuts are available from that batch, with personal delivery across the Ballarat region or farm pickup by arrangement in Snake Valley.
 
-## Designing the direct-to-consumer model
+That meant reconciling two very different timetables. Cattle finish on an agricultural schedule, while customers expect a straightforward online checkout. We needed a way to announce upcoming drops, explain what goes into a mixed box, release a fixed batch without overselling, take payment, coordinate deliveries, and still give people something useful to do once the boxes sell out. That's why the business runs on a wait list, limited drops, live stock counts, separate sold-out states for boxes and individual cuts, and personal follow-up around delivery. The limited stock is simply what a small herd produces.
 
-We chose to sell through periodic beef drops rather than pretend a small farming operation has unlimited inventory. Customers can choose a 5kg or 10kg Murray Grey beef box, add any individual cuts available from the current batch, and select personal delivery across the Ballarat region or farm pickup by arrangement in Snake Valley.
+## Running the drops through the website
 
-The model sounds simple, but it has to reconcile two very different systems. Livestock becomes ready on an agricultural timetable; customers expect the clarity and speed of modern ecommerce. We need to communicate when a drop is coming, explain what a mixed box contains, release a finite amount of stock, prevent overselling, collect payment, coordinate fulfilment, and stay useful after the main boxes have sold out.
+I designed and built [fergusonlivestock.com.au](https://www.fergusonlivestock.com.au) to run those drops cleanly rather than sit around as a static brochure. It uses Astro and TypeScript, with Stripe Checkout for payments and Upstash Redis tracking live stock and reservations.
 
-Designing around that reality led to a wait list, limited releases, live availability, separate sold-out states for boxes and additional cuts, and personal communication around delivery. Scarcity is not a marketing invention here. It is an honest reflection of the care, time, and finite supply behind each drop.
+When stock is tight, the ordering flow reserves inventory atomically so two people can't buy the last box at the same time. If someone cancels checkout or lets a session expire, the stock returns automatically, and the payment lifecycle restores it whenever needed. The public site follows those exact states on its own: when a drop opens, orders go live; if the boxes sell out while individual cuts remain, those cuts stay available; once everything is gone, the page switches back to the wait list for the next release. That saves us from manually editing pages in the middle of a busy packing and delivery window.
 
-## The website as operating infrastructure
+The brand grew out of the same practical mindset. We wanted it to feel like us: serious about quality without getting precious about it. Two lines kept our decisions grounded: "premium without pretence" and "Raised here. Delivered by us." Customers see our property in Snake Valley, the cattle, our Murray Grey breeding programme and show activity, and the two people who will answer their questions and often deliver their order. I've handled the identity, positioning, photography, website, checkout flow, release messaging, wait list, and practical delivery updates, trying to make every step feel consistent from the first post announcing availability to the box arriving at a customer's door.
 
-I designed and built [fergusonlivestock.com.au](https://www.fergusonlivestock.com.au) as more than a brochure. It is the connective tissue between the brand, the current inventory, payment, and the work we need to complete after an order arrives.
+## Modelling the steer-buying decision
 
-The site is built with Astro and TypeScript, with Stripe Checkout handling payment and Upstash Redis maintaining live stock and reservations. The ordering flow reserves limited inventory atomically so two customers cannot buy the same final box. It releases stock when a checkout is cancelled or expires, restores it when the payment lifecycle requires it, and changes the customer experience as boxes, individual cuts, or the entire drop sell out.
+The storefront helps us sell finished beef, while an internal [beef profitability calculator](https://github.com/DanielFerguson/beef-profitability) helps with a harder call much earlier in the cycle: which steers to buy in the first place.
 
-The public experience responds to those same operating states. When a drop is open, customers can order. When boxes are gone but other cuts remain, the site keeps those products available. When everything has sold, it returns to the wait list and prepares the audience for the next release. The website therefore shows the truth of the operation rather than requiring us to manually rewrite pages during a busy fulfilment window.
+It compares two buying options side by side. We can buy lighter yearling steers and carry them through to finish, or pay more upfront for heavier grown steers that are closer to target weight. Neither wins every time. A cheaper steer can end up costing more once you count extra days on the place, extra feed, slower weight gain, and capital tied up for longer. A heavier animal shortens that window, though a high purchase price leaves very little margin for error.
 
-## Making the buying strategy inspectable
+In the tool, we can adjust head count, starting and target weights, purchase price, average daily gain, minimum holding period, mortality, transport and processing costs, dressing percentage, boxed-beef yield, and sale price. On the feed side, it models hay price, intake, and wastage alongside our barley and lupin mix. Everything recalculates live to show days on the property, total feed needed, cost per kilogram gained, boxed-beef yield, profit per head, margin, and break-even boxed-beef price for both options.
 
-The customer-facing site helps us sell the finished product. I also built an internal [beef profitability calculator](https://github.com/DanielFerguson/beef-profitability) to improve one of the decisions that happens much earlier: which steers we should buy in the first place.
+Because single-point forecasts can flatter a weak assumption, the calculator also runs base, conservative, and optimistic scenarios together, plus sensitivity tables for boxed-beef price, daily gain, grain prices, and target finish weight. Validation warnings flag inputs that look suspicious before a tidy profit number hides them.
 
-The calculator compares two strategies side by side. We can buy lighter yearling steers and carry them while they grow and finish, or pay more upfront for grown steers that are already closer to the target weight. Neither option is automatically better. A lower purchase price can be offset by more days on the property, more feed, slower-than-expected weight gain, and capital being tied up for longer. A heavier animal can shorten that window but leave less room for error in the purchase price.
+That's become more useful as rainfall around us has grown less predictable. A dry stretch changes pasture growth, supplementary feed bills, how long we can comfortably carry cattle, and what it costs to finish them. The calculator can't predict the weather or replace paddock judgement, though it lets us stress-test a drier or pricier season before committing the money.
 
-The model makes those trade-offs explicit. We can change the number of cattle, starting and target weights, purchase price, average daily gain, minimum holding period, mortality, transport and processing costs, dressing percentage, boxed-beef yield and sale price. Feed assumptions include hay price, intake and wastage, along with the barley and lupin mix. The results update immediately to show days on the property, feed required, cost per kilogram gained, boxed-beef yield, profit per head, margin, and the break-even boxed-beef price for each strategy.
+That financial discipline feeds directly into our longer-term farm work. Tahlia and I are putting real investment into soil health on ground that has seen little deliberate improvement for roughly 50 years. Soil testing tells us what's missing and how to address it, and protecting our margin on cattle purchases is what helps pay for those soil and pasture improvements. I built the calculator as a plain static browser tool in HTML, CSS, and JavaScript, paired with a generated spreadsheet version for offline use, specifically so every assumption stays open to challenge before it turns into an expensive mistake.
 
-It also lets us move beyond a single optimistic estimate. Base, conservative, and optimistic cases show what happens when weight gain, yield, revenue, or feed costs shift together. Sensitivity tables then isolate changes in boxed-beef price, daily gain, grain prices, and target finish weight. Validation warnings surface assumptions that need another look rather than allowing a neat result to hide a weak input.
+## How the drops have gone so far
 
-That matters more as our seasonal conditions become less predictable. Rainfall around our area directly affects pasture growth, supplementary feeding, the time cattle can be carried comfortably, and the cost of reaching a finish weight. The calculator does not try to predict the weather or replace judgement. It gives us a fast way to ask what a drier or more expensive season would do to a buying decision before we commit the capital.
+Our most recent beef-box drop sold out in four minutes. For a young operation, that was strong confirmation that the offer, the audience we've built, and the drop process are working together.
 
-The same discipline supports our longer-term work on the property. Tahlia and I are making a serious investment in soil health on ground that has seen little deliberate improvement for roughly 50 years. Soil sampling can show us the constraints and the available rectification pathways, but those improvements still have to be funded. Protecting the return on our cattle-buying decisions gives us more capacity to invest in the soil, pasture, and resilience that the operation will depend on over time.
+What customers have said after cooking the beef has mattered just as much. The feedback on both the meat and the delivery experience has turned early curiosity into repeat interest. We'll only publish attributed testimonials once customers approve them; right now, quick sell-outs and returning buyers are the clearest signal we have.
 
-I kept the calculator deliberately transparent: it is a static browser tool built with HTML, CSS, and JavaScript, with a generated spreadsheet version for working through the same model away from the browser. The aim is not to manufacture certainty. It is to put the assumptions in view, compare like with like, and make a consequential farm decision easier to challenge before it becomes an expensive lesson.
+## Where it stands
 
-## Building the Ferguson Livestock brand
+Building Ferguson Livestock has made "running a business" very literal. Software makes buying decisions clearer, checkouts calm, and stock counts dependable, yet it can't fix soil, mend a fence, prepare cattle, handle processing compliance, pack a box, hold a cold chain, or drive an order into town. Trust only lasts if the physical work and the digital experience keep the same promise.
 
-The brand needed to feel like us: ambitious about quality without becoming polished beyond recognition. We settled on **premium without pretence** and the line **Raised here. Delivered by us.** as two useful tests for the decisions underneath it.
-
-That direction puts Tahlia and me in the story. Customers see the Snake Valley property, the cattle, the beef, and the people who will answer their questions and often deliver their order. Our cattle-show activity and Murray Grey breeding program provide real evidence of the standards we are working toward, while the farm-direct model keeps the promise personal and local.
-
-My work has spanned the identity, positioning, photography, website, commerce experience, release messaging, wait-list journey, and the practical communication surrounding each drop. The strongest marketing has not been a slogan on its own. It has been making the entire experience—from a post announcing availability to the box arriving at a customer's door—feel recognisably Ferguson Livestock.
-
-## Evidence of demand
-
-Our most recent beef-box drop sold out within four minutes. For a young operation, that result was a powerful signal that the audience, offer, release process, and trust we had been building were working together.
-
-The response after delivery mattered just as much. Customers have been enthusiastic about both the beef and the experience around it, giving us the kind of feedback that turns a one-off purchase into confidence about the next drop. We will publish attributed testimonials only where the customer has approved them; for now, the demand and repeat interest are the clearest evidence.
-
-## What zero to one taught me
-
-Ferguson Livestock has made the phrase "building a business" feel much more literal. Software can make a buying decision clearer, ordering calm, and inventory dependable, but it cannot improve soil, repair a fence, prepare cattle, satisfy processing requirements, pack a box, maintain a cold chain, or drive an order to someone's home. The value comes from making all of those parts work as one system.
-
-It has also reinforced that trust is operational. Customers believe the story because they can see the farm and the people behind it, but that belief lasts only when the product, communication, payment, packaging, and delivery all honour the same promise.
-
-## The broader ambition
-
-We want to grow Ferguson Livestock carefully: strengthen the herd, build the reputation of the stud, improve each farm-direct release, and create a business that remains close to its customers as it becomes more capable.
-
-The goal is not to imitate a supermarket or turn the farm into a faceless ecommerce operation. It is to build a durable agricultural company around good cattle, honest value, and personal service—one herd, one drop, and one customer relationship at a time.
+From here, we're growing deliberately: improving the soil and herd, building the reputation of the stud, smoothing out each farm-direct drop, and keeping the operation personal as it gets more capable.

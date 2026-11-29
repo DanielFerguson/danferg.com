@@ -2,7 +2,7 @@
 layout: ../../layouts/ProjectLayout.astro
 title: Observer
 seoTitle: "Observer: service monitoring for small teams"
-description: A service-monitoring prototype that warned small teams before customers did, tracked recovery, and turned infrastructure anxiety into an operational signal.
+description: A service-monitoring prototype that warned small teams before customers noticed, confirmed recovery, and kept uptime reporting straightforward.
 tags:
   - Developer tools
   - Service monitoring
@@ -19,45 +19,24 @@ publishedDate: "2022-08-31"
 updatedDate: "2026-07-10"
 ---
 
-## The call no technical leader wants
+## The call you never want
 
-Before Observer, an outage at Imperial Wealth often became visible through a director receiving worried questions from customers. By the time the problem reached the development team, people had already missed opportunities and the response had inherited someone else's urgency.
+Before I built Observer, we often found out about an outage at Imperial Wealth when a director started getting worried messages from customers. By the time the report reached the dev team, customers had already missed out and we were scrambling on someone else's clock.
 
-[One Saturday morning](/newsletters/2022-05-16-lets-start-the-week-off-right), the flow changed. Observer sent me a text message when a production service failed. I was able to open AWS, inspect the logs, restart the service, and ship a fix before customers realised what had happened. A second message confirmed that the service was healthy again.
+[One Saturday morning](/newsletters/2022-05-16-lets-start-the-week-off-right), that flipped. Observer sent me a text the moment a production service went down. I opened AWS, checked the logs, restarted the service, and shipped a fix before customers realised anything had broken. A second text followed to confirm the service was healthy again. That morning summed up the whole product: the team running a service should hear about a failure before the people relying on it.
 
-That experience captured the product in one sentence: **the team responsible for a service should learn about a failure before the people depending on it.**
+## Designing around the full incident loop
 
-## More than a red status light
+Running a basic uptime ping is easy. Turning a failed check into something a small team can act on quickly is harder. Observer continuously checked websites, APIs, and critical services, alerted the right person when something failed, showed how long it had been down, and sent a recovery confirmation so you weren't left guessing whether your fix actually worked. It also kept a plain incident history so repeat reliability issues stood out, and let teams share monitors instead of trapping operational knowledge with one developer.
 
-Basic uptime checks are easy to describe. The harder problem is turning a failed check into information that helps a small team act.
+Because Observer started on services I was already responsible for, early priorities stayed grounded: fast alerts, a usable mobile view, and recovery notices mattered straight away. From there, I opened a [private beta with friends and colleagues](/newsletters/2022-05-30-observer-mates-motivate-and-a-bit-of-burnout) running it against their own sites and infrastructure. Watching real users hit edge cases expanded the roadmap to include teams, a cleaner mobile dashboard, and better reporting, with Recharts powering compact, restrained charts.
 
-Observer was designed around the full incident loop:
+Running a beta also forced me to build the unglamorous pieces founders tend to leave for later: explaining clearly what the product did, smoothing out onboarding, giving testers an easy feedback path, and sharpening the positioning. A monitoring engine can work reliably under the hood and still fall flat if people aren't sure what to connect or what happens when an alert fires.
 
-- Continuously monitor websites, APIs, and critical services.
-- Alert the right person when a check starts failing.
-- Show how long the service has been unavailable.
-- Confirm recovery instead of leaving an operator wondering whether the fix worked.
-- Keep a simple history so recurring reliability problems become visible.
-- Share monitors with a team rather than attaching operational knowledge to one person.
+## Keeping scope deliberately tight
 
-The dashboard presented recent performance and incident data without trying to become a full enterprise observability suite. The product was for founders and small teams who needed confidence, not another system that required its own operator.
+The monitoring market already has plenty of mature tools. I wasn't trying to rebuild every metric, log, trace, and integration in an enterprise observability suite. Observer was aimed at founders and stretched technical leads looking after several products who needed immediate warnings and a clean dashboard without another system that needed its own dedicated operator. If a chart didn't help someone make a decision, I left it out.
 
-## Building from a real operating environment
+## Where it landed
 
-Observer began with services I was already responsible for. That made the early prioritisation unusually concrete: alerts had to arrive quickly, the mobile experience mattered, and a recovery notification was as important as the outage notification.
-
-I then moved the product into a [private beta with friends and colleagues](/newsletters/2022-05-30-observer-mates-motivate-and-a-bit-of-burnout), using their real websites and infrastructure to test where my assumptions broke. The roadmap expanded to include teams, a more useful mobile dashboard, and clearer reporting. Recharts powered the small, deliberately restrained data visualisations.
-
-The beta also forced me to work on the parts founders often postpone: the public explanation, onboarding, feedback path, and product positioning. A monitoring engine could be technically correct and still fail as a product if people did not know what to connect or what they would receive when something went wrong.
-
-## Product restraint
-
-The service-monitoring market is full of mature tools. Observer was not an attempt to recreate every metric, log, trace, and integration they offered. Its edge was the experience of a stretched technical leader: someone looking after several products who needed the essential warning to be immediate and the interface to stay out of the way.
-
-That led to a simple product principle: every screen and alert should reduce uncertainty. If a chart did not change a decision, it did not deserve space merely because the data existed.
-
-## What I learned
-
-Observer taught me that reliability tools sell peace of mind but earn trust through precision. A missed incident is dangerous; a flood of noisy alerts is only a slower way of making the tool irrelevant.
-
-It also reinforced the value of using a product in the environment that created it. The strongest feature decisions did not come from a competitive matrix. They came from the moment between receiving an alert, diagnosing the issue, making a change, and seeing the service return.
+Observer stayed a private-beta prototype, though building it inside the real environment that sparked it proved how much precision matters in reliability tools. Missing an outage breaks trust immediately, while firing noisy alerts is just a slower way of getting ignored. Every useful decision came straight out of the real gap between receiving an alert, diagnosing the fault, pushing a fix, and watching the service come back online.

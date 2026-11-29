@@ -21,38 +21,24 @@ publishedDate: "2022-08-31"
 updatedDate: "2026-07-10"
 ---
 
-## A home for leadership outside the org chart
+## How it started
 
-Swin Lead—originally the Swinburne Leadership Hub—started with a coffee and a shared observation. Swinburne was full of students creating clubs, social initiatives, apps, events, and ambitious projects, but their work was scattered across courses and organisations. There was no obvious home where those leaders could find one another, share what they were learning, or invite somebody into an idea.
+Swin Lead (originally the Swinburne Leadership Hub) began with a coffee after Chris Dilger heard about my work on [Helping Homes](/projects/helping-group). Swinburne was full of students starting clubs, social initiatives, apps, events, and ambitious side projects, yet all of that work sat scattered across different courses and groups. There wasn't one obvious place where student builders could find each other, compare notes, or bring collaborators into an idea.
 
-The initial conversation followed Chris Dilger hearing about my work on [Helping Homes](/projects/helping-group). Rather than treating one initiative as an isolated success story, we asked what would happen if student leaders had an ongoing place to experiment, learn, and grow together.
+Instead of treating one project as a one-off story, we wanted to see what happened if student leaders had an ongoing place to experiment, share progress, and learn together.
 
-## What the Hub became
+## What the community grew into
 
-The website acted as the front door, not the community itself. It made leadership work visible and connected students to several ways of participating:
+The website served as the front door rather than the whole community. It surfaced stories about student projects and the people behind them, listed initiatives looking for collaborators, pulled together events, workshops, resources, and development opportunities, and opened a space where members could share progress and ask for help. The framing stayed deliberately broad, welcoming students building things outside formal titles, committees, and structured programmes.
 
-- stories about student projects and the people behind them;
-- a directory of initiatives looking for attention or collaborators;
-- events, workshops, resources, and development opportunities;
-- a community space where members could share progress and ask for help; and
-- a more inclusive view of leadership than titles, committees, and formal programs alone.
+Alongside the site, the Hub built its own recurring rituals. *Beans with Leadership*, a short podcast series, gave students and staff space to talk honestly about failure, growth, and the moments that shaped them. In 2021, the Leadathon brought strangers together for a 24-hour leadership hackathon, pairing them with mentors and peers to take a thorny problem from first discussion to a pitched response.
 
-The Hub also created its own community rituals. **Beans with Leadership**, a short podcast series, let students and staff talk honestly about failure, growth, and the experiences that shaped them. The 2021 Leadathon brought strangers together for a 24-hour leadership hackathon, moving from a difficult problem to a pitched response with mentors and peers around them.
+## My role and the web platform
 
-## My contribution
+Early on, I helped shape the initial proposition, community model, language, and activities so the Hub felt welcoming enough to bring students in and useful enough to keep them coming back. I also shared my own experience in [workshops](/speaking), helped highlight student projects, and stayed involved in building the website as it evolved beyond version one.
 
-I helped shape the original proposition, early community model, and product experience. My contribution sat between technology and culture: making the platform useful enough to bring people in while helping establish the language and activities that gave them a reason to stay.
+The later public site ran on an Astro frontend deployed via Vercel, backed by WordPress on AWS Lightsail for content editing. Because student communities turn over constantly as people graduate, we treated handover as part of the engineering: a documented Git workflow, preview deployments for non-technical reviewers, a changelog, and contribution guides so future teams could own the codebase instead of inheriting one developer's black box.
 
-That included sharing my own leadership experience in [workshops](/speaking), helping student projects become visible, and contributing to the web platform as the Hub evolved beyond its first version.
+## What stuck with me
 
-## Building a platform others could own
-
-The later public implementation used an Astro frontend deployed through Vercel with WordPress on AWS Lightsail as the content backend. The repository documented a collaborative Git workflow, preview deployments for non-technical feedback, a changelog, and contribution guidance so the site could remain a team project rather than one developer's codebase.
-
-Those choices reflected the product's purpose. A student community changes as people graduate. Its systems need to make handover, contribution, and shared ownership normal rather than exceptional.
-
-## What I learned
-
-Swin Lead taught me that communities are not built by launching a website. They are built through repeated invitations: tell us what you are making, join this workshop, meet this person, share what failed, help with this project.
-
-The technology matters when it makes those invitations easier to discover and act on. The real product was a stronger network between students who might otherwise have completed remarkable work without ever meeting one another.
+Swin Lead made it clear that launching a site doesn't create a community on its own. What brings people together is repeated, concrete invitations: show us what you're making, come to this workshop, meet someone tackling a similar problem, talk openly about what didn't work. Software helps when it makes those invitations easy to spot and act on; the real value was connecting students who might otherwise have finished great work without ever crossing paths.
