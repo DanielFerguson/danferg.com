@@ -10,6 +10,7 @@ import communitiLabsScreenshot from "../assets/projects/communitilabs/screenshot
 import doTheyRepresentMeScreenshot from "../assets/projects/do-they-represent-me/screenshot.webp";
 import fergusonLivestockScreenshot from "../assets/projects/ferguson-livestock/screenshot.webp";
 import guardianScreenshot from "../assets/projects/guardian/screenshot.webp";
+import hakeaFireScreenshot from "../assets/projects/hakea-fire/homestead-active-light.webp";
 import helpingGroupScreenshot from "../assets/projects/helping-group/screenshot.webp";
 import judgementRequiredScreenshot from "../assets/projects/judgement-required/screenshot.webp";
 import landIndexScreenshot from "../assets/projects/land-index/screenshot.webp";
@@ -36,6 +37,7 @@ export const projectScreenshots = {
   "do-they-represent-me": doTheyRepresentMeScreenshot,
   "ferguson-livestock": fergusonLivestockScreenshot,
   guardian: guardianScreenshot,
+  "hakea-fire": hakeaFireScreenshot,
   "helping-group": helpingGroupScreenshot,
   "judgement-required": judgementRequiredScreenshot,
   "land-index": landIndexScreenshot,

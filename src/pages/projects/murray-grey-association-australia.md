@@ -7,7 +7,7 @@ tags:
   - Agricultural technology
   - Digital infrastructure
   - Software
-featured: true
+featured: false
 period: "2026"
 status: Live client platform
 role: Product design / full-stack engineering

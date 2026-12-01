@@ -27,7 +27,7 @@ const projectJourney: Record<string, ProjectJourneyDestination> = {
     title: "Do They Represent Me?",
     href: "/projects/do-they-represent-me",
     description:
-      "A Victorian election quiz matching your views against how parties and local MPs actually voted.",
+      "A 2026 Victorian state election quiz used by hundreds of voters to compare their views with how parties and local MPs actually voted.",
   },
   "/projects/do-they-represent-me": {
     title: "Slipspire",
@@ -36,6 +36,12 @@ const projectJourney: Record<string, ProjectJourneyDestination> = {
       "An original mobile ice-sliding puzzle game built as a creative reset.",
   },
   "/projects/slipspire": {
+    title: "Hakea Fire",
+    href: "/projects/hakea-fire",
+    description:
+      "An off-grid 12V bushfire sprinkler controller in R&D in Snake Valley, retrofitting existing rural tanks and fire pumps.",
+  },
+  "/projects/hakea-fire": {
     title: "Helping Group",
     href: "/projects/helping-group",
     description:

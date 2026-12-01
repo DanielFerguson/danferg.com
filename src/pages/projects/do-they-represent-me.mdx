@@ -2,23 +2,24 @@
 layout: ../../layouts/ProjectLayout.astro
 title: Do They Represent Me?
 seoTitle: "Do They Represent Me: a Victorian voting-record quiz"
-description: A quiz for the 2026 Victorian election that compares your views with how every party and your local MPs actually voted in the Parliament of Victoria.
+description: A voting-record quiz for the 2026 Victorian state election, used by hundreds of voters to compare their views with how parties and local MPs actually voted.
 tags:
   - Civic technology
   - Open data
   - Laravel
 featured: true
-period: 2025–present
-status: Live preview / launching for the 2026 election
+period: 2025 to present
+status: Live / 2026 Victorian state election
 role: Creator / product / data pipeline / engineering
 externalUrl: https://dotheyrepresentme.com/
-externalLabel: Try the preview
+externalLabel: Try the quiz
 imageKey: do-they-represent-me
-imageAlt: "Do They Represent Me? home page asking “How do Victoria's parties actually vote?”, with a Start the quiz button, a prototype notice, and three steps explaining how it works."
+imageAlt: "Do They Represent Me? Victoria 2026 quiz page asking “How do Victoria's parties actually vote?”, showing the first of 22 voting-record questions with Yes, No, Unsure and Skip controls beside a three-step How it works guide."
 caseStudyLabel: Case study
-visualLabel: PREVIEW / HOME
+visualLabel: LIVE_SITE / HOME
 canonicalUrl: /projects/do-they-represent-me
 publishedDate: "2026-09-30"
+updatedDate: "2026-12-01"
 ---
 
 import CaseStudyDataBand from "../../components/CaseStudyDataBand.astro";
@@ -54,8 +55,8 @@ export const questionResearch = [
   },
   {
     value: "24",
-    title: "Draft questions",
-    detail: "Each linked to the divisions it rests on, and still awaiting human review.",
+    title: "Drafted questions",
+    detail: "Each linked to the divisions it rests on, prepared for human review before launch.",
   },
   {
     value: "591",
@@ -107,7 +108,7 @@ Instead, I used Anthropic's Claude to handle research and drafting against a wri
 
 To stress-test each draft, separate AI reviewers read every question from the perspective of a Labor, Coalition, Greens, or crossbench supporter, plus a plain-language voter with no political background, and their objections were checked against the primary sources too. Across four rounds, reviewer objections dropped from 54 down to zero.
 
-None of that makes a question publishable on its own. The final sign-off belongs to people: human reviewers of different political leanings check every question, and only the ones they approve appear in the quiz. That review happens before launch, which is why the live site still carries a prototype notice.
+None of that makes a question publishable on its own. The final sign-off belongs to people: human reviewers of different political leanings check every question, and only the ones they approve appear in the quiz.
 
 <CaseStudyDataBand label="Question research: neutrality checks" items={questionResearch} />
 
@@ -123,7 +124,7 @@ Results are described in plain bands, from "Consistently for" through "Mixed" to
 
 The biggest change fixes the original flaw. Everyone answers the same questions, so every party with a voting record can be compared on the same ground, and your results rank each one with enough shared votes to compare.
 
-The build now in review goes further. A suburb and postcode finder, built from ABS geography, shows your district's MLA and your region's five MLCs, and links to the Victorian Electoral Commission to check an exact address. Every question has its own evidence page: the background, what each side said, how the parties voted, and links to the divisions and sources behind it.
+The Victorian build goes further. A suburb and postcode finder, built from ABS geography, shows your district's MLA and your region's five MLCs, and links to the Victorian Electoral Commission to check an exact address. Every question has its own evidence page: the background, what each side said, how the parties voted, and links to the divisions and sources behind it.
 
 ## No cookies, no tracking
 
@@ -131,7 +132,7 @@ The first version used product analytics. This one doesn't. Public pages set no 
 
 ## Where it stands
 
-[Do They Represent Me](https://dotheyrepresentme.com/) is live as a public preview with draft questions. Human review comes next, ahead of early voting from 18 November and election day on 28 November 2026.
+[Do They Represent Me](https://dotheyrepresentme.com/) went live ahead of the 28 November 2026 Victorian state election and was used by hundreds of voters in the lead-up to polling day.
 
 It has limits worth stating plainly. MPs mostly vote with their party, so individual records often look like their party's. Free votes aren't detected automatically. Some committee-stage votes appear only in Hansard, not in the proceedings, so they can't be linked to questions yet.
 

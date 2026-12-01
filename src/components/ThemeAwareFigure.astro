@@ -8,13 +8,35 @@ export interface Props {
   alt: string;
   label: string;
   caption: string;
+  aspectRatio?: string;
+  fit?: "cover" | "contain";
+  priority?: boolean;
+  lead?: boolean;
 }
 
-const { light, dark, alt, label, caption } = Astro.props;
+const {
+  light,
+  dark,
+  alt,
+  label,
+  caption,
+  aspectRatio = "3 / 2",
+  fit = "cover",
+  priority = false,
+  lead = false,
+} = Astro.props;
+
+const resolvedAspectRatio =
+  aspectRatio === "natural" ? `${light.width} / ${light.height}` : aspectRatio;
 ---
 
-<figure class="theme-aware-figure">
-  <div class="theme-aware-figure__media">
+<figure
+  class:list={["theme-aware-figure", { "theme-aware-figure--lead": lead }]}
+>
+  <div
+    class="theme-aware-figure__media"
+    style={`--figure-aspect-ratio: ${resolvedAspectRatio}; --figure-fit: ${fit};`}
+  >
     <div
       class="theme-aware-figure__image theme-aware-figure__image--light"
     >
@@ -22,10 +44,11 @@ const { light, dark, alt, label, caption } = Astro.props;
         src={light}
         formats={["avif", "webp"]}
         fallbackFormat="webp"
-        widths={[480, 720, 960, 1152]}
+        widths={[480, 720, 960, 1280]}
         sizes="(min-width: 1280px) 1150px, calc(100vw - 40px)"
         alt={alt}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : undefined}
         decoding="async"
       />
     </div>
@@ -36,10 +59,11 @@ const { light, dark, alt, label, caption } = Astro.props;
         src={dark}
         formats={["avif", "webp"]}
         fallbackFormat="webp"
-        widths={[480, 720, 960, 1152]}
+        widths={[480, 720, 960, 1280]}
         sizes="(min-width: 1280px) 1150px, calc(100vw - 40px)"
         alt={alt}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : undefined}
         decoding="async"
       />
     </div>
@@ -68,9 +92,13 @@ const { light, dark, alt, label, caption } = Astro.props;
     transform: translateX(-50%);
   }
 
+  .theme-aware-figure--lead {
+    margin-top: 0;
+  }
+
   .theme-aware-figure__media {
     position: relative;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: var(--figure-aspect-ratio, 3 / 2);
     overflow: hidden;
     background: var(--paper-subtle);
   }
@@ -101,7 +129,7 @@ const { light, dark, alt, label, caption } = Astro.props;
 
   .theme-aware-figure__image :global(img) {
     border: 0;
-    object-fit: cover;
+    object-fit: var(--figure-fit, cover);
   }
 
   .theme-aware-figure__caption {

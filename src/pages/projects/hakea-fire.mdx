@@ -1,0 +1,161 @@
+---
+layout: ../../layouts/ProjectLayout.astro
+title: Hakea Fire
+seoTitle: "Hakea Fire: off-grid bushfire sprinkler controller"
+description: An off-grid 12V bushfire sprinkler controller I'm developing in Snake Valley for rural rainwater tanks and fire pumps, starting with our own place.
+tags:
+  - Hardware R&D
+  - Bushfire resilience
+  - Embedded systems
+featured: true
+period: 2026 to present
+status: In R&D / prototyping this summer
+role: Founder / product, hardware & research
+externalUrl: https://hakeafire.com/
+externalLabel: Visit Hakea Fire
+caseStudyLabel: Project in R&D
+imageKey: hakea-fire
+hideScreenshot: true
+imageAlt: "Design render of an Australian rural homestead with a corrugated rainwater tank, 12V fire pump, Safety Yellow Hakea solar controller, and four active roof sprinkler zones during a post-front ember storm."
+canonicalUrl: /projects/hakea-fire
+publishedDate: "2026-12-01"
+---
+
+import CaseStudyDataBand from "../../components/CaseStudyDataBand.astro";
+import ThemeAwareFigure from "../../components/ThemeAwareFigure.astro";
+import homesteadActiveLight from "../../assets/projects/hakea-fire/homestead-active-light.webp";
+import homesteadActiveDark from "../../assets/projects/hakea-fire/homestead-active-dark.webp";
+import manifoldBreachLight from "../../assets/projects/hakea-fire/manifold-breach-light.webp";
+import manifoldBreachDark from "../../assets/projects/hakea-fire/manifold-breach-dark.webp";
+import offgridKitLight from "../../assets/projects/hakea-fire/offgrid-kit-light.webp";
+import offgridKitDark from "../../assets/projects/hakea-fire/offgrid-kit-dark.webp";
+
+export const designSnapshot = [
+  {
+    value: ">85%",
+    title: "Ember-linked home losses",
+    detail:
+      "Destroyed Australian bushfire dwellings where CSIRO surveys found windborne ember attack played a role.",
+  },
+  {
+    value: "4+ hrs",
+    title: "Target tank runtime (up to)",
+    detail:
+      "Modelled 4-zone rotational pulse-wetting from 20,000 L, depending on pump curve, nozzles, wind, and usable reserve.",
+  },
+  {
+    value: "12V DC",
+    title: "Off-grid retrofit boundary",
+    detail:
+      "30W solar and an isolated 20Ah LiFePO4 pack built to retrofit existing rainwater tanks and electric-start fire pumps.",
+  },
+  {
+    value: "17",
+    title: "Open research notes",
+    detail:
+      "Primary-source engineering briefs and 12 system comparisons published alongside hardware R&D at hakeafire.com.",
+  },
+];
+
+<ThemeAwareFigure
+  light={homesteadActiveLight}
+  dark={homesteadActiveDark}
+  alt="Design render of an Australian rural homestead with a corrugated rainwater tank, 12V fire pump, Safety Yellow Hakea solar controller, and four active roof sprinkler zones during post-front ember attack."
+  label="Design render"
+  caption="Target system layout for Hakea Fire: a 12V solar controller retrofitted onto a rural property's existing rainwater tank, electric-start pump, and non-combustible roof lines. Hardware is in development."
+  aspectRatio="natural"
+  fit="contain"
+  priority={true}
+  lead={true}
+/>
+
+## Where the idea started
+
+Hakea Fire is a new project I'm working on in Snake Valley, Victoria, initially for myself and my family as we head into summer. Right now it sits in research, architecture, and design, with the aim of prototyping and trialling a first setup on our own property over this summer before building units for anyone else.
+
+The interest didn't come out of nowhere. During Australia's 2019 to 2020 Black Summer fires, I built Helping Homes in a rush to match people evacuating fire zones with Australians offering spare rooms and paddock space for animals. That grew into [Helping Group](/projects/helping-group), a registered charity I still lead. Helping Homes sits on standby between emergencies, and building it left me with a lasting focus on practical tools for disaster resilience.
+
+Since then, the risk has felt a lot closer to home. My wife, Tahlia, and I live in Snake Valley and run [Ferguson Livestock](/projects/ferguson-livestock) in Victoria's Pyrenees District. We've been evacuated from this area more than once, and friends in our community have lived through what a bushfire leaves behind. Between February 2024 and January 2026 alone, major fires burned around Pomonal, through Beaufort and Bayindeen (25 to 30 km north-west of us), across the Grampians, and down the Streatham and Skipton corridor about 21 km south-west.
+
+With summers getting hotter, drier, and longer, waiting until after the damage is done feels less and less tenable. Helping Homes is about responding once people are already on the road. Hakea Fire is an attempt to get on the front foot.
+
+## The gap after you leave early
+
+The safety rule is clear and non-negotiable: on Extreme or Catastrophic Fire Danger Rating days, you leave early. Both the 2009 and 2020 Royal Commissions reached the same conclusion, and coronial data backs it up. Late evacuation and defending at the last minute kill people.
+
+Yet leaving early creates a brutal trade-off for rural households. Around 30% of at-risk residents in south-eastern Australia still plan to "wait and see", often because they want to protect their home, sheds, and livelihood. CSIRO's post-bushfire surveys show why that tension is so hard to ignore. Windborne ember attack played a primary or contributing role in more than 85% of destroyed Australian dwellings, and those embers often keep arriving for hours after a 5 to 15 minute flame front passes. In historical CSIRO house-loss records, unattended homes faced roughly a 77% loss probability, compared with about 13% where small spot ignitions were put out early.
+
+At the same time, the financial safety net underneath rural properties is getting thinner. Across all weather perils, Australian home insurance premiums climbed more than 46% over three years, and 15% of households spent more than four weeks of gross income on home cover in the year to March 2024. APRA estimates one in four rural homes already face severe affordability barriers across weather perils, and projects that gap past 40% across rural Australia by 2050. Declared bushfire claims since 2019 average $114,888, higher than any other peril, while post-2020 construction inflation and current AS 3959 BAL rebuild requirements leave many older rural homes badly underinsured.
+
+Since July 2026, roughly half of Australia's home insurance market offers 5% to 21% discounts for certified passive building upgrades through the Resilient Building Council scheme, yet standalone active sprinklers and rural sheds still receive no credit. Insurers have a fair objection: they have no way to verify whether a sprinkler system sitting in a shed for eleven months still starts, holds pressure, or has water behind it when a fire arrives.
+
+<CaseStudyDataBand
+  label="Hakea Fire: problem evidence and Founding Batch 01 design targets"
+  items={designSnapshot}
+/>
+
+## Starting with the gear people already own
+
+Most rural landholders across regional Victoria, New South Wales, and South Australia already own the heavy parts of a bushfire water setup: a static rainwater tank and a petrol or diesel fire pump. Once you drive your family out the gate on an Extreme or Catastrophic Fire Danger Rating day, that tank and pump sit silent while embers settle into gutters, eaves, decks, and machinery sheds.
+
+Turnkey commercial bushfire sprinkler packages exist, though many replace infrastructure people already paid for or depend on mains power, home Wi-Fi, or mobile coverage. So I drew a deliberate retrofit boundary for Hakea Fire: leave the static rainwater tank, the 12V electric-start fire pump, the non-combustible copper or steel roofline pipework, and the brass zone valves on site, because every house and shed layout is different. Put the intelligence into one rugged, extra-low-voltage 12V DC controller that bolts onto what is already there.
+
+Keeping the entire controller kit strictly extra-low-voltage 12V DC means zero 240V mains wiring, so installing the controller itself doesn't need a licensed electrician callout (fixed metallic plumbing and roof work still follow state plumbing and safety rules). The controller interface is being designed to work alongside Standards Australia AS 5414-2012 bushfire spray principles as a controller component, not as a certified complete spray system.
+
+The name comes from the country the hardware is meant to sit in. More than 150 *Hakea* species are native to Australia, including needlewoods across regional Victoria. After flowering, a *Hakea* shrub locks its seeds inside a thick woody capsule that stays sealed through years of frost, UV, and 45°C summer afternoons, splitting open only after real bushfire heat passes. I borrowed the timing rather than the mechanism: the enclosure stays bolted shut, and what responds to real fire heat is the sprinkler system.
+
+## Four ways ordinary bushfire setups fail
+
+When I started mapping out what a controller for our own property would actually need to survive, four failure modes kept turning up in post-fire inquiries and hydraulic calculations.
+
+Water disappears faster than most people expect. A typical 450 to 500 L/min firefighter pump feeding open roof sprinklers drains a 20,000-litre rainwater tank in roughly 40 to 44 minutes, right when post-front ember attack can keep running for hours. Hakea's design splits a property into four independent 25 mm 12V DC brass latching solenoid zones and rotates them at a 25% pulse-wetting duty cycle. In the hydraulic model, that stretches a 20,000-litre tank to up to 4+ hours of intermittent wetting, though real runtime always depends on pump curve, nozzle flow, crosswind evaporation, and usable tank reserve. Latching brass valves draw zero holding current once open and tolerate radiant heat far better than plastic irrigation valves.
+
+A single damaged line can defeat even a carefully paced tank. If a falling limb or radiant heat breaches one downstream branch, pressure collapses across the manifold and dumps the remaining reserve straight onto the ground. A 0 to 1,200 kPa stainless manifold pressure transducer watches for sudden downstream drops (for example, 480 kPa plunging to 95 kPa on a single zone), latches that zone shut within seconds, and preserves pressure for the remaining healthy lines. Upstream pipe bursts and slow drips still depend on sound metallic plumbing, and a submersible hydrostatic depth sensor pairs with pressure monitoring to shut the engine off before a dry tank burns out the pump seal.
+
+<ThemeAwareFigure
+  light={manifoldBreachLight}
+  dark={manifoldBreachDark}
+  alt="Design render of a four-zone matte-black manifold with stainless pressure transducer and 25 mm brass latching valves, showing Zone 3 isolated after a downstream pipe breach while the other three zones keep spraying."
+  label="Design render: manifold breach isolation"
+  caption="Pressure sensing on the manifold is designed to detect a sudden downstream branch collapse, latch the damaged zone shut, and preserve tank pressure for the healthy zones."
+  aspectRatio="natural"
+  fit="contain"
+/>
+
+Regional infrastructure also tends to drop out before embers peak. After Black Summer, ACMA audited 1,406 affected telecommunications facilities and found roughly 88% of outages came from mains power loss rather than direct fire damage, with an average outage of 3.5 days. On 13 February 2024, the same afternoon Pomonal burned, wind downed transmission towers near Anakie and cut power to more than 531,000 Victorians and roughly 1,100 carrier sites. Town water pressure drops on the same clock. Any fire controller relying on 240V power, home Wi-Fi, Starlink, or mobile coverage passes a sunny-day demo and fails during a real fire.
+
+So Hakea runs on its own 30W solar panel and an electrically isolated 12V 20Ah LiFePO4 battery pack, separated from the pump's 12V starter battery so heavy engine cranking surges never brown out the controller. Two shaded mineral-insulated radiant-heat probes sit outside the IP66 die-cast aluminium enclosure and are designed to separate sharp fire-front heat spikes from slow 45°C summer afternoons, though no outdoor sensing system can guarantee zero false triggers. Under the hood, a dedicated hardware watchdog sits alongside a thermally shielded, hardwired 65°C mechanical backup switch that can trigger pump start with zero software in the loop, assuming intact 12V power, wiring, relays, fuel, and water.
+
+<ThemeAwareFigure
+  light={offgridKitLight}
+  dark={offgridKitDark}
+  alt="Design render of the off-grid Hakea Fire kit showing a tilted 30W solar panel, isolated 12V LiFePO4 battery pack, Safety Yellow IP66 controller with dual external antennas, and narrowband direct-to-satellite link."
+  label="Design render: off-grid power and satellite telemetry"
+  caption="Dedicated 30W solar power, isolated 12V lithium storage, and dual-mode 4G LTE-M with narrowband direct-to-satellite fallback attempts where clear sky view allows."
+  aspectRatio="natural"
+  fit="contain"
+/>
+
+Then there is the quiet problem of eleven months of shed neglect. After Black Saturday, 26% of residents who planned to stay and had to leave mid-fire cited utility or firefighting equipment failure. Pumps sit untouched all winter, starter batteries sulfate, carburettors gum up, valves scale, and tank levels quietly drop. Hakea's design runs an automated local self-test on the first of every month: load-testing its lithium battery, briefly exercising all four brass valves to help reduce dormancy seizure (alongside an upstream strainer and seasonal inspection), checking pump starter continuity, and reading tank depth without burning petrol or flooding gutters. That monthly check also creates a timestamped readiness record, which is the missing evidence insurers would eventually need before pricing active systems.
+
+## Local autonomy first, optional cloud second
+
+A safety-adjacent device sitting on a rural block should never turn into a brick because a credit card expired or a company folded. All fire-day routines in Hakea Fire are designed to run locally inside the controller for the operational life of the hardware, subject to routine maintenance and consumable replacement (such as batteries, fuel, strainers, and valves), with no required subscription.
+
+Alongside that, I'm designing an optional Hakea Cloud plan for landholders who want connectivity: year-round 4G LTE-M cellular telemetry with automatic fallback attempts to narrowband direct-to-satellite where clear sky view allows (explicitly not a Triple Zero or official emergency warning service), phone alerts, monthly readiness reports, remote pre-wetting, and an opt-in valley alert layer. Privacy matters on country blocks, so any shared sector alert is designed around coarse compass octants and wide distance bands with anonymised thresholds rather than exposing exact property coordinates, tank levels, or whether anyone is home.
+
+## Doing the research in public
+
+Before cutting PCBs or asking anyone to back an early batch, I wanted to test my own assumptions against primary sources and put the working in public. Alongside the CAD models and hardware architecture, I built [hakeafire.com](https://hakeafire.com/) as an open research library.
+
+It currently holds 17 engineering and evidence notes across four tracks, covering ember ignition physics, tank hydraulics, droplet drift in 60 km/h crosswinds, where poly tanks and fittings actually melt, direct-to-satellite radio energy budgets, radiant-heat sensing, insurer underwriting gaps, and AS 3959's 6-metre detached-shed exemption (in Victoria's January 2026 fires, 1,110 outbuildings burned alongside 451 homes). It also includes 12 side-by-side comparisons against existing Australian controllers, turnkey sprinkler systems, and DIY relay builds, spelling out plainly where passive hardening or another product is a better fit, and noting that Hakea Fire has not shipped yet.
+
+Working through the legal and compliance side early has shaped the design just as much as the electronics: Australian RCM and EMC certification, Smart Devices Rules 2025 security obligations, strict Australian Consumer Law disclosures, and keeping a hard line around what active sprinklers can and cannot promise.
+
+## Where it stands
+
+Hakea Fire is strictly in research and development. Nothing is in stock, and the specifications on this page and on [hakeafire.com](https://hakeafire.com/) are design targets that may change as real hardware pushes back.
+
+The next milestone is personal and practical: prototyping and trialling an early rig on our own Snake Valley property over this summer to test power budgets, sensing behaviour, valve cycling, and pump interfacing in real conditions. Beyond our own place, I'm planning a Founding Batch 01 capped at 50 properties across regional Victoria, New South Wales, and South Australia, targeting Spring 2027 dispatch ahead of the 2027 to 2028 fire season once field validation, compliance work, and basic 12V electrical interface checks are complete. Current pilot details, compatibility checks, and the free waitlist live at [hakeafire.com](https://hakeafire.com/).
+
+One boundary belongs at the end as much as the beginning: Hakea Fire is a property ember-defence and readiness telemetry controller. It is not a life-safety device, it does not guarantee a building will survive a bushfire, and it is never a substitute for a bushfire survival plan or leaving early on Extreme or Catastrophic Fire Danger Rating days.
