@@ -15,9 +15,9 @@ role: Creator / design / Rust & React engineering
 caseStudyLabel: Product release
 imageKey: mochi
 appIconKey: mochi
-imageAlt: Mochi running on macOS in Obsidian Dark mode, showing the frosted two-pane sidebar with Favourites and Cmd+1 to Cmd+4 quick-switch badges, coloured tag pills, an amber callout with eight-colour picker, a three-state checklist with an In progress badge, and a live theme-aware Mermaid architecture diagram.
-heroCaptionLabel: Obsidian Dark workspace
-heroCaption: Mochi's two-pane macOS workspace in Obsidian Dark, pairing a frosted sidebar and Cmd+1 to Cmd+9 quick switching with three-state checklists, coloured callouts, and inline theme-aware Mermaid diagrams.
+imageAlt: Mochi two-pane macOS workspace showing the frosted sidebar with Favourites and Cmd+1 to Cmd+4 quick-switch badges, coloured tag pills, an amber callout with eight-colour picker, a three-state checklist with an In progress badge, and a live theme-aware Mermaid architecture diagram.
+heroCaptionLabel: Two-pane macOS workspace
+heroCaption: Mochi's Warm Paper and Obsidian Dark appearances, pairing a frosted sidebar and Cmd+1 to Cmd+9 quick switching with three-state checklists, coloured callouts, and inline theme-aware Mermaid diagrams. Toggle this site's theme to preview both.
 canonicalUrl: /projects/mochi
 publishedDate: "2026-12-03"
 release:
@@ -44,8 +44,6 @@ import MochiInstallGuide from "../../components/mochi/MochiInstallGuide.astro";
 import MochiShortcutsAndSyntax from "../../components/mochi/MochiShortcutsAndSyntax.astro";
 import MochiReleaseNotes from "../../components/mochi/MochiReleaseNotes.astro";
 import { mochiAtAGlance } from "../../data/mochi-release";
-import workspaceDark from "../../assets/projects/mochi/workspace-dark.webp";
-import workspaceLight from "../../assets/projects/mochi/workspace-light.webp";
 import themeStudio from "../../assets/projects/mochi/theme-studio.webp";
 import quickSwitcher from "../../assets/projects/mochi/quick-switcher.webp";
 
@@ -71,15 +69,6 @@ A lot of the feel came down to small interactions that are easy to skip in cross
 Navigation leans heavily on the keyboard. `⌘1` to `⌘9` jumps straight to your Favourites first and then fills the remaining slots from the top visible sidebar notes, with quiet `⌘1` to `⌘9` badges right in the tree. You can sort notes manually with pointer drag-to-reorder (persisted in SQLite `sort_order`) or by alphabetical order, last edited, or created date, and pick full-Unicode emoji icons with skin tones (`emojibase-data`) for both notes and folders.
 
 Real use also caught an async bug that looked invisible in casual testing. Clicking rapidly between notes raced Tauri IPC reads against editor unmounts, occasionally flashing stale note content or dropping the last edit. Fixing it meant adding monotonic selection sequence guards, an in-memory note cache, and explicit unmount save flushing inside `useWorkspace`.
-
-<MochiGalleryFigure
-  label="Two-pane macOS workspace in Warm Paper and Obsidian Dark"
-  layout="theme-pair"
-  light={workspaceLight}
-  dark={workspaceDark}
-  alt="Mochi two-pane macOS workspace showing the frosted sidebar with Quick Actions, Drafts, Favourites with Cmd+1 and Cmd+2 badges, collapsible folders, and a note containing coloured tag pills, an amber callout with eight-colour picker, a three-state checklist, and a live theme-aware Mermaid diagram."
-  caption="Obsidian Dark and Warm Paper appearances with matching Mermaid diagram theming, three-state checklists, coloured callouts, and sidebar quick-switch shortcuts. Toggle this site's theme to preview both."
-/>
 
 ## Lossless Markdown, three-state checklists, and live Mermaid
 

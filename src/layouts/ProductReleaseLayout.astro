@@ -7,6 +7,7 @@ import ConversionEndcap from "@components/ConversionEndcap.astro";
 import {
   getProjectAppIcon,
   getProjectScreenshot,
+  getProjectThemedScreenshots,
 } from "../utils/project-assets";
 import { getNextProject } from "../data/project-journey";
 import { createContactMailto } from "../utils/contact-links";
@@ -15,6 +16,7 @@ import { pageTitle } from "../utils/seo";
 const { frontmatter } = Astro.props;
 const release = frontmatter.release;
 const projectScreenshot = getProjectScreenshot(frontmatter.imageKey);
+const themedScreenshots = getProjectThemedScreenshots(frontmatter.imageKey);
 const appIcon = frontmatter.appIconKey
   ? getProjectAppIcon(frontmatter.appIconKey)
   : null;
@@ -227,18 +229,56 @@ const SEO: SEO & {
           data-motion-reveal
           data-motion-scale
         >
-          <div class="release-stage__media">
-            <Picture
-              src={projectScreenshot}
-              formats={["avif", "webp"]}
-              fallbackFormat="webp"
-              alt={screenshotAlt}
-              widths={[640, 960, 1280, 1920]}
-              sizes="(min-width: 1280px) 1080px, calc(100vw - 40px)"
-              loading="eager"
-              decoding="async"
-              fetchpriority="high"
-            />
+          <div
+            class:list={[
+              "release-stage__media",
+              { "release-stage__media--themed": Boolean(themedScreenshots) },
+            ]}
+          >
+            {
+              themedScreenshots ? (
+                <>
+                  <div class="release-stage__variant release-stage__variant--light">
+                    <Picture
+                      src={themedScreenshots.light}
+                      formats={["avif", "webp"]}
+                      fallbackFormat="webp"
+                      alt={screenshotAlt}
+                      widths={[640, 960, 1280, 1920]}
+                      sizes="(min-width: 1280px) 1080px, calc(100vw - 40px)"
+                      loading="eager"
+                      decoding="async"
+                      fetchpriority="high"
+                    />
+                  </div>
+                  <div class="release-stage__variant release-stage__variant--dark">
+                    <Picture
+                      src={themedScreenshots.dark}
+                      formats={["avif", "webp"]}
+                      fallbackFormat="webp"
+                      alt={screenshotAlt}
+                      widths={[640, 960, 1280, 1920]}
+                      sizes="(min-width: 1280px) 1080px, calc(100vw - 40px)"
+                      loading="eager"
+                      decoding="async"
+                      fetchpriority="high"
+                    />
+                  </div>
+                </>
+              ) : (
+                <Picture
+                  src={projectScreenshot}
+                  formats={["avif", "webp"]}
+                  fallbackFormat="webp"
+                  alt={screenshotAlt}
+                  widths={[640, 960, 1280, 1920]}
+                  sizes="(min-width: 1280px) 1080px, calc(100vw - 40px)"
+                  loading="eager"
+                  decoding="async"
+                  fetchpriority="high"
+                />
+              )
+            }
           </div>
           {frontmatter.heroCaption && (
             <figcaption class="release-stage__caption">
@@ -411,6 +451,32 @@ const SEO: SEO & {
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  .release-stage__media--themed {
+    background: var(--paper-subtle);
+  }
+
+  .release-stage__variant--dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .release-stage__variant--light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .release-stage__variant--dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .release-stage__variant--light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme])) .release-stage__variant--dark {
+      display: block;
+    }
   }
 
   .release-stage__caption {

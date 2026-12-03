@@ -16,7 +16,8 @@ import judgementRequiredScreenshot from "../assets/projects/judgement-required/s
 import landIndexScreenshot from "../assets/projects/land-index/screenshot.webp";
 import matesMotivateScreenshot from "../assets/projects/mates-motivate/screenshot.webp";
 import mochiAppIcon from "../assets/projects/mochi/app-icon.webp";
-import mochiScreenshot from "../assets/projects/mochi/workspace-dark.webp";
+import mochiDarkScreenshot from "../assets/projects/mochi/workspace-dark.webp";
+import mochiLightScreenshot from "../assets/projects/mochi/workspace-light.webp";
 import murrayGreyAssociationAustraliaScreenshot from "../assets/projects/murray-grey-association-australia/screenshot.webp";
 import observerScreenshot from "../assets/projects/observer/screenshot.webp";
 import simplexlScreenshot from "../assets/projects/simplexl/screenshot.webp";
@@ -44,7 +45,7 @@ export const projectScreenshots = {
   "judgement-required": judgementRequiredScreenshot,
   "land-index": landIndexScreenshot,
   "mates-motivate": matesMotivateScreenshot,
-  mochi: mochiScreenshot,
+  mochi: mochiDarkScreenshot,
   "murray-grey-association-australia": murrayGreyAssociationAustraliaScreenshot,
   observer: observerScreenshot,
   simplexl: simplexlScreenshot,
@@ -61,6 +62,20 @@ export function getProjectScreenshot(key: string) {
   const screenshot = projectScreenshots[key as keyof typeof projectScreenshots];
   if (!screenshot) throw new Error(`Unknown project screenshot key: ${key}`);
   return screenshot;
+}
+
+export const projectThemedScreenshots = {
+  mochi: {
+    light: mochiLightScreenshot,
+    dark: mochiDarkScreenshot,
+  },
+};
+
+export function getProjectThemedScreenshots(key: string) {
+  return (
+    projectThemedScreenshots[key as keyof typeof projectThemedScreenshots] ??
+    null
+  );
 }
 
 export const projectAppIcons = {
