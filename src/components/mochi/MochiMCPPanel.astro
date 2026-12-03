@@ -1,0 +1,378 @@
+---
+import {
+  mochiMcpCapabilities,
+  mochiMcpConfigSnippet,
+  mochiMcpToolGroups,
+  mochiRelease,
+} from "../../data/mochi-release";
+---
+
+<section id="mcp" class="mochi-mcp" aria-labelledby="mochi-mcp-heading">
+  <header class="mochi-mcp__bar">
+    <h3 id="mochi-mcp-heading">Local Rust MCP server (mochi-mcp)</h3>
+    <span>Bundled inside Mochi.app · stdio over local SQLite · 10 tools</span>
+  </header>
+
+  <div class="mochi-mcp__endpoints">
+    <div class="mochi-mcp__endpoint-card">
+      <div class="mochi-mcp__endpoint-head">
+        <strong>Bundled stdio binary</strong>
+        <span>Works even when Mochi is closed</span>
+      </div>
+      <code class="mochi-mcp__path">{mochiRelease.bundledMcpPath}</code>
+      <p>
+        Shipped directly inside <code>Mochi.app/Contents/MacOS/</code> and built on the official
+        Rust <code>rmcp</code> crate, sharing <code>crates/mochi-core</code> with the desktop app.
+      </p>
+    </div>
+
+    <div class="mochi-mcp__endpoint-card">
+      <div class="mochi-mcp__endpoint-head">
+        <strong>Shared local SQLite store</strong>
+        <span>WAL mode · 1.5 s live refresh</span>
+      </div>
+      <code class="mochi-mcp__path">{mochiRelease.dbPath}</code>
+      <p>
+        External edits bump <code>change_seq</code> in SQLite so the running desktop window picks up
+        new notes, folder changes, and updates automatically.
+      </p>
+    </div>
+  </div>
+
+  <div class="mochi-mcp__grid">
+    {mochiMcpCapabilities.map((item) => (
+      <div class="mochi-mcp__cell">
+        <span class="mochi-mcp__label">{item.label}</span>
+        <h4>{item.title}</h4>
+        <p>{item.detail}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="mochi-mcp__tools">
+    <div class="mochi-mcp__section-head">
+      <h4>Exposed MCP tools</h4>
+      <span>10 read, search, write, and soft-delete tools</span>
+    </div>
+
+    <dl class="mochi-mcp__tool-rows">
+      {mochiMcpToolGroups.map((entry) => (
+        <div class="mochi-mcp__tool-row">
+          <dt>{entry.group}</dt>
+          <dd>
+            <span class="mochi-mcp__tool-list">
+              {entry.tools.map((tool) => (
+                <code class="mochi-mcp__chip">{tool}</code>
+              ))}
+            </span>
+            <span class="mochi-mcp__tool-note">{entry.detail}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <div class="mochi-mcp__config">
+    <div class="mochi-mcp__section-head">
+      <h4>Client configuration snippet</h4>
+      <button
+        type="button"
+        class="mochi-copy-btn mochi-copy-btn--subtle"
+        data-copy-text={mochiMcpConfigSnippet}
+        data-copy-default="Copy JSON"
+      >
+        Copy JSON
+      </button>
+    </div>
+    <p class="mochi-mcp__config-note">
+      Paste into Claude Desktop, Cursor, or Antigravity, or copy your exact pre-filled paths inside
+      Mochi under <strong>Settings → Local MCP Server</strong>.
+    </p>
+    <pre class="mochi-mcp__pre"><code>{mochiMcpConfigSnippet}</code></pre>
+  </div>
+</section>
+
+<style>
+  .mochi-mcp {
+    --mochi-breakout-width: min(calc(100vw - 2.5rem), 64rem);
+    position: relative;
+    left: 50%;
+    width: var(--mochi-breakout-width);
+    max-width: none;
+    margin: clamp(2.25rem, 5vw, 3.5rem) 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper-subtle);
+    transform: translateX(-50%);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .mochi-mcp__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+  }
+
+  .mochi-mcp__bar h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .mochi-mcp__endpoints {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border-bottom: 1px solid var(--line);
+    background: var(--line);
+  }
+
+  .mochi-mcp__endpoint-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.05rem 1.25rem;
+    background: color-mix(in srgb, var(--signal-soft) 32%, var(--paper));
+  }
+
+  .mochi-mcp__endpoint-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.75rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .mochi-mcp__endpoint-head strong {
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .mochi-mcp__endpoint-head span {
+    color: var(--ink-muted);
+    font-size: 0.76rem;
+  }
+
+  .mochi-mcp__path {
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 0.22rem 0.5rem !important;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink) !important;
+    background: var(--paper) !important;
+    font-family: var(--font-mono);
+    font-size: 0.76rem !important;
+    overflow-wrap: anywhere;
+  }
+
+  .mochi-mcp__endpoint-card p {
+    margin: 0.1rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .mochi-mcp__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border-bottom: 1px solid var(--line);
+    background: var(--line);
+  }
+
+  .mochi-mcp__cell {
+    padding: 1.1rem 1.25rem;
+    background: var(--paper);
+  }
+
+  .mochi-mcp__label {
+    display: inline-block;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  .mochi-mcp__cell h4 {
+    margin: 0.3rem 0 0;
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .mochi-mcp__cell p {
+    margin: 0.45rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .mochi-mcp__tools,
+  .mochi-mcp__config {
+    background: var(--paper);
+  }
+
+  .mochi-mcp__tools {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mochi-mcp__section-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-subtle);
+  }
+
+  .mochi-mcp__section-head h4 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .mochi-mcp__section-head span {
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+  }
+
+  .mochi-mcp__tool-rows {
+    margin: 0;
+  }
+
+  .mochi-mcp__tool-row {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: 0.85rem 1.25rem;
+    align-items: baseline;
+    padding: 0.85rem 1.25rem;
+  }
+
+  .mochi-mcp__tool-row + .mochi-mcp__tool-row {
+    border-top: 1px solid var(--line);
+  }
+
+  .mochi-mcp__tool-row dt {
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .mochi-mcp__tool-row dd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+  }
+
+  .mochi-mcp__tool-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .mochi-mcp__chip {
+    padding: 0.16rem 0.5rem !important;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink) !important;
+    background: var(--paper-subtle) !important;
+    font-family: var(--font-mono);
+    font-size: 0.76rem !important;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .mochi-mcp__tool-note {
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .mochi-mcp__config-note {
+    margin: 0;
+    padding: 0.85rem 1.25rem 0;
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .mochi-mcp__pre {
+    margin: 0.75rem 1.25rem 1.25rem !important;
+    padding: 0.9rem 1rem !important;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--code-surface) !important;
+    color: var(--code-ink);
+    font-size: clamp(0.73rem, 2.2vw, 0.82rem);
+    line-height: 1.55;
+    overflow-x: auto;
+  }
+
+  .mochi-mcp__pre code {
+    color: inherit !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .mochi-copy-btn {
+    flex: 0 0 auto;
+    padding: 0.38rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 550;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .mochi-copy-btn:is(:hover, :focus-visible) {
+    border-color: var(--signal);
+    color: var(--signal);
+    background: var(--signal-soft);
+  }
+
+  .mochi-copy-btn[data-copied="true"] {
+    border-color: #34d399;
+    color: #06281c;
+    background: #34d399;
+  }
+
+  @media (max-width: 820px) {
+    .mochi-mcp {
+      --mochi-breakout-width: calc(100vw - 1.5rem);
+    }
+
+    .mochi-mcp__endpoints,
+    .mochi-mcp__grid,
+    .mochi-mcp__tool-row {
+      grid-template-columns: 1fr;
+    }
+
+    .mochi-mcp__tool-row {
+      gap: 0.45rem;
+    }
+  }
+</style>

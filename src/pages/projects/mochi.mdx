@@ -1,0 +1,157 @@
+---
+layout: ../../layouts/ProductReleaseLayout.astro
+title: Mochi
+seoTitle: "Mochi: a local-first Markdown and Mermaid notes app"
+description: A free, local-first macOS Markdown and Mermaid notes app with SQLite FTS5 search, a bundled Rust MCP server, OKLCH themes, and optional cloud sync.
+tags:
+  - macOS app
+  - Rust / Tauri
+  - Markdown & Mermaid
+  - MCP
+featured: false
+period: "2026"
+status: Free macOS release (v0.1.0)
+role: Creator / design / Rust & React engineering
+caseStudyLabel: Product release
+imageKey: mochi
+appIconKey: mochi
+imageAlt: Mochi running on macOS in Obsidian Dark mode, showing the frosted two-pane sidebar with Favourites and Cmd+1 to Cmd+4 quick-switch badges, coloured tag pills, an amber callout with eight-colour picker, a three-state checklist with an In progress badge, and a live theme-aware Mermaid architecture diagram.
+heroCaptionLabel: Obsidian Dark workspace
+heroCaption: Mochi's two-pane macOS workspace in Obsidian Dark, pairing a frosted sidebar and Cmd+1 to Cmd+9 quick switching with three-state checklists, coloured callouts, and inline theme-aware Mermaid diagrams.
+canonicalUrl: /projects/mochi
+publishedDate: "2026-12-03"
+release:
+  version: "0.1.0"
+  releaseDateLabel: "3 December 2026"
+  downloadUrl: "/downloads/Mochi-0.1.0-arm64.dmg"
+  downloadFileName: "Mochi-0.1.0-arm64.dmg"
+  downloadSize: "10.5 MB"
+  architecture: "Apple Silicon (arm64)"
+  macosRequirement: "macOS 13.1 (Ventura) or later"
+  price: "Free"
+  signingStatus: "Ad-hoc signed"
+  secondaryHref: "#install"
+  secondaryLabel: "Install guide"
+  applicationCategory: "ProductivityApplication"
+  feedbackDescription: "Send a note if you run into a macOS quirk, hit a Markdown round-trip edge case, or are curious about how it works under the hood. I’m full-time at Spatial Media now, though I’m always glad to hear how the app holds up in practice."
+---
+
+import CaseStudyDataBand from "../../components/CaseStudyDataBand.astro";
+import MochiGalleryFigure from "../../components/mochi/MochiGalleryFigure.astro";
+import MochiMCPPanel from "../../components/mochi/MochiMCPPanel.astro";
+import MochiThemesPanel from "../../components/mochi/MochiThemesPanel.astro";
+import MochiInstallGuide from "../../components/mochi/MochiInstallGuide.astro";
+import MochiShortcutsAndSyntax from "../../components/mochi/MochiShortcutsAndSyntax.astro";
+import MochiReleaseNotes from "../../components/mochi/MochiReleaseNotes.astro";
+import { mochiAtAGlance } from "../../data/mochi-release";
+import workspaceDark from "../../assets/projects/mochi/workspace-dark.webp";
+import workspaceLight from "../../assets/projects/mochi/workspace-light.webp";
+import themeStudio from "../../assets/projects/mochi/theme-studio.webp";
+import quickSwitcher from "../../assets/projects/mochi/quick-switcher.webp";
+
+## Why I built Mochi
+
+Every notes app I try seems to ask for an awkward trade-off. Apple Notes gets speed, calm, and native macOS feel right, yet the moment you want portable Markdown, a live Mermaid diagram, or an AI tool to read and update a note without copy-pasting, you hit a wall. Tools like Notion push everything into the cloud and feel sluggish for quick capture, while Obsidian tends to turn into a plugin maintenance project before it feels like a quiet Mac app.
+
+I wanted Apple Notes' speed and tactile feel paired with proper Markdown, inline Mermaid diagrams, and a local Model Context Protocol server, similar to the local AI workflow I built for [Cadence](/projects/cadence). I also wanted to see how close a Rust, Tauri v2, and Tiptap v3 desktop build could actually get to native macOS ergonomics, with optional Supabase and Yjs sync layered on top rather than baked into the critical path.
+
+So I built Mochi. It started life as a working prototype called Slick Notes before earning its own name, its peeled iridescent sticker icon, and a safe `VACUUM INTO` migration path for earlier local databases. Everything opens straight into a local SQLite vault on your Mac with no account required.
+
+<CaseStudyDataBand
+  label="Mochi 0.1.0: core release specs"
+  items={mochiAtAGlance}
+/>
+
+## Making a webview feel like a Mac app
+
+The biggest layout change happened early. The first prototype used a traditional three-pane layout (`Sidebar`, `NoteList`, `NoteEditor`), which ate horizontal space and kept a noisy middle column staring at you while writing. I ripped out the middle list altogether and rebuilt around a two-pane editorial shell: a frosted macOS sidebar (`NSVisualEffectMaterial::Sidebar`, synced directly to light and dark appearance via `set_window_appearance`) beside a clean writing canvas with a hidden-by-default formatting toolbar and Focus Mode (`⌘⇧F`).
+
+A lot of the feel came down to small interactions that are easy to skip in cross-platform apps. I wired native Force Touch trackpad haptics through AppKit's `NSHapticFeedbackManager` (`alignment`, `levelChange`, and `generic`, toggleable in Settings) for subtle detents on checklist toggles, pinning, theme switches, and context actions. Right-clicking almost anything opens a tailored context menu: vaults, folders, Drafts, Deleted, tag pills, checklists, tables, links, code blocks, and Mermaid diagrams all carry their own actions.
+
+Navigation leans heavily on the keyboard. `⌘1` to `⌘9` jumps straight to your Favourites first and then fills the remaining slots from the top visible sidebar notes, with quiet `⌘1` to `⌘9` badges right in the tree. You can sort notes manually with pointer drag-to-reorder (persisted in SQLite `sort_order`) or by alphabetical order, last edited, or created date, and pick full-Unicode emoji icons with skin tones (`emojibase-data`) for both notes and folders.
+
+Real use also caught an async bug that looked invisible in casual testing. Clicking rapidly between notes raced Tauri IPC reads against editor unmounts, occasionally flashing stale note content or dropping the last edit. Fixing it meant adding monotonic selection sequence guards, an in-memory note cache, and explicit unmount save flushing inside `useWorkspace`.
+
+<MochiGalleryFigure
+  label="Two-pane macOS workspace in Warm Paper and Obsidian Dark"
+  layout="theme-pair"
+  light={workspaceLight}
+  dark={workspaceDark}
+  alt="Mochi two-pane macOS workspace showing the frosted sidebar with Quick Actions, Drafts, Favourites with Cmd+1 and Cmd+2 badges, collapsible folders, and a note containing coloured tag pills, an amber callout with eight-colour picker, a three-state checklist, and a live theme-aware Mermaid diagram."
+  caption="Obsidian Dark and Warm Paper appearances with matching Mermaid diagram theming, three-state checklists, coloured callouts, and sidebar quick-switch shortcuts. Toggle this site's theme to preview both."
+/>
+
+## Lossless Markdown, three-state checklists, and live Mermaid
+
+The editor runs on Tiptap v3 with `@tiptap/markdown` so every note stays plain, portable Markdown in SQLite rather than a proprietary editor AST. Stock Markdown serialisation drops a surprising number of everyday formatting details once you leave basic bold and headings, so I wrote custom Markdown tokenisers and round-trip Vitest suites (`src/lib/markdownExtensions.ts` and `src/lib/taskListExtension.ts`) to keep richer formatting lossless: multi-colour highlights (`<mark data-color="...">` and `==highlight==`), subscript, superscript, non-left text alignment, and eight-colour callout blockquotes that understand both Mochi's `[!callout:color]` markers and GitHub alert syntax (`[!NOTE]`, `[!TIP]`, `[!WARNING]`, and friends).
+
+Standard binary checkboxes also get frustrating on real work notes, where half the list is neither untouched nor finished. Mochi extends Tiptap's task list into three states: `todo`, `doing` (In progress), and `done`. A normal click completes an item with a crisp impact haptic; holding a checkbox for 420 ms plays a five-step accelerating haptic ramp over a visual hold ring and locks the item into In progress. You can also press `Shift+Space` on a focused checkbox or type `- [/] ` directly, and everything round-trips cleanly as `- [ ]`, `- [/]`, and `- [x]`.
+
+For technical notes, fenced `` ```mermaid `` blocks render inline inside `CodeBlockNodeView` with `securityLevel: 'strict'`, dynamically mapping your active OKLCH theme tokens into Mermaid's SVG palette whenever you switch themes. Click Edit Source to tweak syntax inline, or convert any code block to a Mermaid diagram from its context menu. Rounding out daily editing are screenshot paste and drag-and-drop (auto-compressing large images to WebP up to 1600 px), `Cmd+Click` external links, language autocomplete on code blocks, word count and reading time, and a floating `⌘F` find-and-replace popover that sits over the canvas without shifting your text.
+
+<MochiGalleryFigure
+  label="Theme Studio and #tag-aware Quick Switcher"
+  layout="two-up"
+  items={[
+    {
+      src: themeStudio,
+      surface: "light",
+      label: "Sepia Editorial & Theme Studio",
+      alt: "Mochi in Sepia Editorial light serif theme with the Theme Studio drawer open on the right showing Warm Paper, Obsidian Dark, Sepia Editorial, and Nordic Slate presets alongside live typography, line width, font size, and OKLCH token editors.",
+      caption:
+        "Theme Studio previews appearance, typography, line width (56 to 84 ch), font size (13 to 20 px), and OKLCH or hex tokens in real time with CSS.supports safety guards, reverting cleanly if dismissed unsaved.",
+    },
+    {
+      src: quickSwitcher,
+      surface: "dark",
+      label: "Cmd+K Quick Switcher & #tag filtering",
+      alt: "Mochi Quick Switcher modal in Obsidian Dark filtering by #arch, showing a clickable #Architecture tag suggestion chip and three matching notes with folder paths and matched tag badges.",
+      caption:
+        "Press Cmd+K for ranked SQLite FTS5 search or type # to filter by tags with live suggestion chips and combined full-text queries.",
+    },
+  ]}
+/>
+
+## Local SQLite first, with a bundled Rust MCP server
+
+Under the hood, the repository is a three-crate Rust workspace: `crates/mochi-core` owns the SQLite database, migrations, themes, and search; `crates/mochi-mcp` exposes that repository over the Model Context Protocol; and `src-tauri` wraps the macOS shell, vibrancy, haptics, menus, deep links, and loopback OAuth listener.
+
+Every write goes straight to a WAL-mode SQLite database (`~/Library/Application Support/dev.danielferguson.mochi/mochi.db`) with a 5-second busy timeout and an FTS5 virtual table (`unicode61` tokeniser) kept current by insert, update, and delete triggers. Search queries rank matches with BM25 weighted 2:1 for note titles over body Markdown and combine cleanly with `#tag` filters. If an earlier Slick Notes database exists on disk, first launch copies it safely into `mochi.db` using SQLite `VACUUM INTO` without touching the original file.
+
+Keeping the database core outside Tauri made the MCP story straightforward. `crates/mochi-mcp` compiles into a standalone Rust binary using the official `rmcp` crate and ships directly inside `Mochi.app/Contents/MacOS/mochi-mcp`. Point Claude Desktop, Cursor, or Antigravity at that binary over stdio and they can read, search, create, update, append to, and organise notes even when Mochi isn't running. When Mochi is open, a background watcher polls a monotonic `change_seq` counter in SQLite every 1.5 seconds and refreshes the workspace automatically as soon as an external AI client writes a change. Deletions over MCP only move notes to Trash.
+
+<MochiMCPPanel />
+
+## OKLCH themes and optional cloud sync
+
+Mochi ships with four built-in OKLCH palettes: Obsidian Dark (default), Warm Paper, Sepia Editorial (paired with New York serif for longer reading), and Nordic Slate, accented by soft adaptive iridescent borders on active items and modals. Theme Studio lets you adjust reading font, line width, font size, canvas, accent, and text tokens live with `CSS.supports` guards so a half-typed colour never breaks the UI, reset unsaved edits with one click, or export and import custom themes as JSON.
+
+<MochiThemesPanel />
+
+Sync and collaboration stay strictly opt-in. Any note inside `On My Mac` stays on disk and never enters the `sync_outbox` table. If you want notes synced across machines or shared with someone else, Settings lets you sign in with Google, GitHub, or Microsoft PKCE SSO (using an ephemeral `127.0.0.1` loopback OAuth callback server alongside `mochi://auth/callback` deep links) and create Cloud Vaults backed by Supabase Postgres provisioned through OpenTofu.
+
+Offline edits in a Cloud Vault queue locally in `sync_outbox` and push in dependency order (vaults, folders, then notes) before pulling remote state. Opening a shared cloud note attaches a Yjs CRDT document (`SupabaseYjsProvider`) over a private Supabase Realtime channel (`note:<uuid>`) for live co-editing and collaborator cursors. Sharing uses cryptographic time-limited one-time passcodes (`SN-XXXX-XXXX`, stored only as SHA-256 digests in Postgres) with configurable viewer or editor access, expiry windows from 15 minutes to 7 days, and max-use caps.
+
+Before packaging this release, I ran a dedicated Postgres security hardening pass (`20261203000002_security_hardening.sql`) across the cloud layer: moving internal `SECURITY DEFINER` helpers into a non-exposed `private` schema, locking Realtime broadcast and presence behind `realtime.messages` RLS policies, enforcing owner-only sharing by default (`allow_editor_sharing`) with automatic invite revocation when access changes, blocking cross-vault moves and folder hierarchy cycles via triggers, revoking direct reads on `otp_invites`, and throttling OTP redemption attempts.
+
+## Installing Mochi 0.1.0
+
+Mochi is free and targets Apple Silicon Macs (`arm64`) running macOS 13.1 (Ventura) or later. Because this `.dmg` is ad-hoc signed rather than notarised with a paid Apple Developer ID certificate, macOS Gatekeeper quarantines browser downloads until you clear the quarantine attribute once in Terminal. The install steps and SHA-256 digest are below, and `mochi-mcp` is already bundled inside the app.
+
+<MochiInstallGuide />
+
+## Markdown syntax and keyboard shortcuts
+
+Most of Mochi's formatting and navigation works without leaving the keyboard. Slash commands (`/`), Markdown shortcuts, and `⌘1` to `⌘9` note slots cover almost every daily action.
+
+<MochiShortcutsAndSyntax />
+
+## Limits and release notes
+
+A few boundaries are worth stating clearly for v0.1.0. This disk image is built for Apple Silicon (`arm64`) only and is ad-hoc signed, so Intel Macs aren't covered and first launch requires the one-line `xattr` command above. Because Mochi uses Tauri's WKWebView for the editor canvas rather than pure AppKit text views, it trades a tiny bit of memory footprint for Tiptap v3, inline Mermaid SVG rendering, and Yjs CRDT compatibility.
+
+The source repository is currently private while early v0.1 rough edges shake out. Cloud sync and SSO in this `.dmg` are pre-wired to my hosted Supabase backend if you choose to sign in and create a Cloud Vault, while local `On My Mac` vaults stay strictly offline on your machine.
+
+<MochiReleaseNotes />
+
+If you try Mochi on your Mac and hit a Markdown round-trip quirk, a macOS vibrancy glitch, or an MCP workflow snag, send a note. Those real-world edges are the first things I'll fix.

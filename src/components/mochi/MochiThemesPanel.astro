@@ -1,0 +1,283 @@
+---
+import { mochiThemes } from "../../data/mochi-release";
+---
+
+<section
+  id="themes"
+  class="mochi-themes"
+  aria-labelledby="mochi-themes-heading"
+>
+  <header class="mochi-themes__bar">
+    <h3 id="mochi-themes-heading">Built-in OKLCH theme presets</h3>
+    <span>Editable live in Theme Studio with CSS.supports guards &amp; JSON export</span>
+  </header>
+
+  <div class="mochi-themes__grid">
+    {mochiThemes.map((theme) => (
+      <article class="mochi-theme-card">
+        <div
+          class="mochi-theme-card__specimen"
+          style={`--specimen-canvas: ${theme.canvasBg}; --specimen-sidebar: ${theme.sidebarBg}; --specimen-border: ${theme.borderSubtle}; --specimen-ink: ${theme.textPrimary}; --specimen-muted: ${theme.textSecondary}; --specimen-accent: ${theme.accent}; --specimen-accent-ink: ${theme.accentText};`}
+          aria-hidden="true"
+        >
+          <div class="mochi-theme-card__sidebar">
+            <span class="mochi-theme-card__pill" />
+            <span class="mochi-theme-card__line" />
+            <span class="mochi-theme-card__line mochi-theme-card__line--short" />
+          </div>
+          <div class="mochi-theme-card__canvas">
+            <span class="mochi-theme-card__title-bar" />
+            <span class="mochi-theme-card__body-bar" />
+            <span class="mochi-theme-card__body-bar mochi-theme-card__body-bar--short" />
+            <span class="mochi-theme-card__chip">Aa</span>
+          </div>
+        </div>
+
+        <div class="mochi-theme-card__meta">
+          <div class="mochi-theme-card__head">
+            <h4>
+              {theme.name}
+              {theme.badge && <span class="mochi-theme-card__badge">{theme.badge}</span>}
+            </h4>
+            <span class="mochi-theme-card__kind">{theme.appearance}</span>
+          </div>
+
+          <p>{theme.summary}</p>
+
+          <dl class="mochi-theme-card__tokens">
+            <div>
+              <dt>Typography</dt>
+              <dd>{theme.fontLabel} · {theme.measure}</dd>
+            </div>
+            <div>
+              <dt>Canvas</dt>
+              <dd><code>{theme.canvasBg}</code></dd>
+            </div>
+            <div>
+              <dt>Accent</dt>
+              <dd><code>{theme.accent}</code></dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .mochi-themes {
+    --mochi-breakout-width: min(calc(100vw - 2.5rem), 64rem);
+    position: relative;
+    left: 50%;
+    width: var(--mochi-breakout-width);
+    max-width: none;
+    margin: clamp(2.25rem, 5vw, 3.5rem) 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper-subtle);
+    transform: translateX(-50%);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .mochi-themes__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+  }
+
+  .mochi-themes__bar h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .mochi-themes__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .mochi-theme-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    background: var(--paper);
+  }
+
+  .mochi-theme-card__specimen {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    min-height: 5.4rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--specimen-canvas);
+  }
+
+  .mochi-theme-card__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.8rem 0.65rem;
+    border-right: 1px solid var(--specimen-border);
+    background: var(--specimen-sidebar);
+  }
+
+  .mochi-theme-card__pill {
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--specimen-accent);
+    opacity: 0.88;
+  }
+
+  .mochi-theme-card__line {
+    height: 0.35rem;
+    border-radius: 999px;
+    background: var(--specimen-muted);
+    opacity: 0.35;
+  }
+
+  .mochi-theme-card__line--short {
+    width: 68%;
+  }
+
+  .mochi-theme-card__canvas {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .mochi-theme-card__title-bar {
+    width: 58%;
+    height: 0.55rem;
+    border-radius: 3px;
+    background: var(--specimen-ink);
+    opacity: 0.9;
+  }
+
+  .mochi-theme-card__body-bar {
+    width: 82%;
+    height: 0.34rem;
+    border-radius: 3px;
+    background: var(--specimen-muted);
+    opacity: 0.45;
+  }
+
+  .mochi-theme-card__body-bar--short {
+    width: 60%;
+  }
+
+  .mochi-theme-card__chip {
+    position: absolute;
+    right: 0.85rem;
+    bottom: 0.7rem;
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+    color: var(--specimen-accent-ink);
+    background: var(--specimen-accent);
+    font-size: 0.72rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .mochi-theme-card__meta {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 1.2rem 1.1rem;
+  }
+
+  .mochi-theme-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mochi-theme-card__head h4 {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+
+  .mochi-theme-card__badge {
+    padding: 0.08rem 0.45rem;
+    border: 1px solid var(--signal-line);
+    border-radius: 999px;
+    color: var(--signal);
+    background: var(--signal-soft);
+    font-size: 0.71rem;
+    font-weight: 550;
+  }
+
+  .mochi-theme-card__kind {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .mochi-theme-card__meta p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .mochi-theme-card__tokens {
+    display: grid;
+    gap: 0.35rem;
+    margin: auto 0 0;
+    padding-top: 0.7rem;
+    border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+    font-size: 0.79rem;
+  }
+
+  .mochi-theme-card__tokens > div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  .mochi-theme-card__tokens dt {
+    color: var(--ink-muted);
+    font-weight: 550;
+  }
+
+  .mochi-theme-card__tokens dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .mochi-theme-card__tokens code {
+    font-size: 0.74rem !important;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 780px) {
+    .mochi-themes {
+      --mochi-breakout-width: calc(100vw - 1.5rem);
+    }
+
+    .mochi-themes__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

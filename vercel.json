@@ -19,6 +19,11 @@
       "permanent": true
     },
     {
+      "source": "/mochi",
+      "destination": "/projects/mochi",
+      "permanent": true
+    },
+    {
       "source": "/downloads/Cadence-1.0.0-arm64.dmg",
       "destination": "/downloads/Cadence-1.2.0-arm64.dmg",
       "permanent": false

@@ -18,6 +18,12 @@ const projectJourney: Record<string, ProjectJourneyDestination> = {
       "The companion iPhone camera teleprompter, with Smart Contrast and two-way Mac sync.",
   },
   "/projects/cadence-ios": {
+    title: "Mochi",
+    href: "/projects/mochi",
+    description:
+      "A free, local-first macOS Markdown and Mermaid notes app with SQLite FTS5 search, a bundled Rust MCP server, and optional cloud sync.",
+  },
+  "/projects/mochi": {
     title: "Judgement Required",
     href: "/projects/judgement-required",
     description:

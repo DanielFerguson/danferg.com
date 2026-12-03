@@ -34,6 +34,7 @@ const caseStudyLabel = frontmatter.caseStudyLabel || "Product release";
 const nextProject = getNextProject(frontmatter.canonicalUrl);
 const contactTitle = `Trying ${frontmatter.title} on your Mac, or curious how it was built?`;
 const contactDescription =
+  release?.feedbackDescription ||
   "Send a note if you run into a macOS quirk, want to compare local speech engines, or are curious about how it works under the hood. I’m full-time at Spatial Media now, though I’m always glad to hear how the app holds up in practice.";
 const contactMailto = createContactMailto({
   subject: `Note on ${frontmatter.title} v${release?.version ?? "1.2.0"}`,
@@ -78,7 +79,8 @@ const softwareJsonLd = release
       softwareVersion: release.version,
       operatingSystem: release.macosRequirement,
       processorRequirements: release.architecture,
-      applicationCategory: "UtilitiesApplication",
+      applicationCategory:
+        release.applicationCategory ?? "UtilitiesApplication",
       fileSize: release.downloadSize,
       datePublished: frontmatter.publishedDate,
       dateModified: frontmatter.updatedDate || frontmatter.publishedDate,
@@ -240,7 +242,9 @@ const SEO: SEO & {
           </div>
           {frontmatter.heroCaption && (
             <figcaption class="release-stage__caption">
-              <span>Notch Live Activity</span>
+              <span>
+                {frontmatter.heroCaptionLabel ?? "Notch Live Activity"}
+              </span>
               <span>{frontmatter.heroCaption}</span>
             </figcaption>
           )}
@@ -433,6 +437,10 @@ const SEO: SEO & {
 
   .release-body :global(.article-prose) {
     margin-inline: auto;
+  }
+
+  .release-body :global(.article-prose :not(pre) > code) {
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 780px) {

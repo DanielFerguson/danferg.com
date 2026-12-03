@@ -1,0 +1,274 @@
+---
+import {
+  mochiChangelogReleases,
+  mochiRelease,
+  mochiStorageLocations,
+} from "../../data/mochi-release";
+---
+
+<section
+  id="release-notes"
+  class="mochi-notes"
+  aria-labelledby="mochi-notes-heading"
+>
+  <header class="mochi-notes__bar">
+    <h3 id="mochi-notes-heading">Release notes and local storage</h3>
+    <span>Current build: v{mochiRelease.version} ({mochiRelease.releaseDateLabel})</span>
+  </header>
+
+  <div class="mochi-notes__body">
+    <div class="mochi-changelog-stack">
+      {mochiChangelogReleases.map((release) => (
+        <div class="mochi-changelog">
+          <div class="mochi-changelog__head">
+            <span class="mochi-changelog__ver">v{release.version}</span>
+            <time datetime={release.date}>{release.dateLabel}</time>
+            <p>{release.summary}</p>
+          </div>
+
+          <ul class="mochi-changelog__list">
+            {release.items.map((item) => (
+              <li>
+                <strong>{item.title}</strong>
+                <span>{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mochi-storage">
+      <div class="mochi-storage__head">
+        <h4>Where your files live on disk</h4>
+        <span>Local-first by default</span>
+      </div>
+
+      <dl class="mochi-storage__list">
+        {mochiStorageLocations.map((loc) => (
+          <div>
+            <dt>{loc.label}</dt>
+            <dd>
+              <code>{loc.path}</code>
+              <span>{loc.detail}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mochi-privacy-note">
+        <h4>Local vaults versus Cloud Vaults</h4>
+        <p>
+          Notes kept inside <strong>On My Mac</strong> never touch the network and are never queued
+          into <code>sync_outbox</code>. Signing in with Google, GitHub, or Microsoft in Settings
+          unlocks optional <strong>Cloud Vaults</strong> backed by Supabase Postgres, private
+          Realtime Yjs channels, and owner-controlled OTP sharing.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mochi-notes {
+    --mochi-breakout-width: min(calc(100vw - 2.5rem), 64rem);
+    position: relative;
+    left: 50%;
+    width: var(--mochi-breakout-width);
+    max-width: none;
+    margin: clamp(2.25rem, 5vw, 3.5rem) 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper-subtle);
+    transform: translateX(-50%);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .mochi-notes__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+  }
+
+  .mochi-notes__bar h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .mochi-notes__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .mochi-changelog-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .mochi-changelog,
+  .mochi-storage {
+    padding: clamp(1.1rem, 2.2vw, 1.45rem);
+    background: var(--paper);
+  }
+
+  .mochi-changelog__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    align-items: baseline;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mochi-changelog__ver {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--signal-line);
+    border-radius: 999px;
+    color: var(--signal);
+    background: var(--signal-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .mochi-changelog__head time {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .mochi-changelog__head p {
+    flex-basis: 100%;
+    margin: 0.25rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .mochi-changelog__list {
+    margin: 0.95rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mochi-changelog__list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0;
+  }
+
+  .mochi-changelog__list li + li {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  }
+
+  .mochi-changelog__list strong {
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .mochi-changelog__list span {
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .mochi-storage__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mochi-storage__head h4,
+  .mochi-privacy-note h4 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .mochi-storage__head span {
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+  }
+
+  .mochi-storage__list {
+    margin: 0.85rem 0 0;
+  }
+
+  .mochi-storage__list > div + div {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  }
+
+  .mochi-storage__list dt {
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .mochi-storage__list dd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0.25rem 0 0;
+  }
+
+  .mochi-storage__list code {
+    font-size: 0.75rem !important;
+    overflow-wrap: anywhere;
+  }
+
+  .mochi-storage__list span {
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .mochi-privacy-note {
+    margin-top: 1.25rem;
+    padding: 0.95rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper-subtle);
+  }
+
+  .mochi-privacy-note p {
+    margin: 0.45rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 860px) {
+    .mochi-notes {
+      --mochi-breakout-width: calc(100vw - 1.5rem);
+    }
+
+    .mochi-notes__body {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

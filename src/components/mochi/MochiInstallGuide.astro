@@ -1,0 +1,384 @@
+---
+import { mochiRelease } from "../../data/mochi-release";
+---
+
+<section
+  id="install"
+  class="mochi-install"
+  aria-labelledby="mochi-install-heading"
+>
+  <header class="mochi-install__bar">
+    <h3 id="mochi-install-heading">Install Mochi {mochiRelease.version} on macOS</h3>
+    <span class="mochi-install__req">
+      {mochiRelease.architecture} · {mochiRelease.macosRequirement}
+    </span>
+  </header>
+
+  <ol class="mochi-install__steps">
+    <li class="mochi-install__step">
+      <span class="mochi-install__num" aria-hidden="true">1</span>
+      <div class="mochi-install__content">
+        <p class="mochi-install__title">Download the disk image</p>
+        <p class="mochi-install__detail">
+          Grab{" "}
+          <a
+            href={mochiRelease.downloadUrl}
+            download={mochiRelease.downloadFileName}
+          >
+            {mochiRelease.downloadFileName}
+          </a>{" "}
+          ({mochiRelease.downloadSize}). The bundle contains both the native desktop app and the{" "}
+          <code>mochi-mcp</code> Rust server binary with no installer wizard or background updater.
+        </p>
+      </div>
+    </li>
+
+    <li class="mochi-install__step">
+      <span class="mochi-install__num" aria-hidden="true">2</span>
+      <div class="mochi-install__content">
+        <p class="mochi-install__title">Drag Mochi into Applications</p>
+        <p class="mochi-install__detail">
+          Double-click the <code>.dmg</code>, drag <strong>Mochi</strong> onto
+          the <strong>Applications</strong> folder shortcut, and eject the disk image.
+        </p>
+      </div>
+    </li>
+
+    <li class="mochi-install__step mochi-install__step--command">
+      <span class="mochi-install__num" aria-hidden="true">3</span>
+      <div class="mochi-install__content">
+        <p class="mochi-install__title">
+          Clear the macOS download quarantine flag (first launch only)
+        </p>
+        <p class="mochi-install__detail">
+          Version {mochiRelease.version} is ad-hoc signed rather than notarised with a paid
+          Apple Developer ID certificate. Because macOS attaches a{" "}
+          <code>com.apple.quarantine</code> flag to any <code>.dmg</code>{" "}
+          downloaded in a browser, Gatekeeper will otherwise warn that{" "}
+          <em>“Mochi is damaged and can’t be opened”</em> or{" "}
+          <em>“Apple could not verify Mochi”</em>. Run this once in{" "}
+          <strong>Terminal</strong>, then open Mochi normally:
+        </p>
+
+        <div class="mochi-command">
+          <pre class="mochi-command__pre"><code>{mochiRelease.quarantineCommand}</code></pre>
+          <button
+            type="button"
+            class="mochi-install-copy"
+            data-copy-text={mochiRelease.quarantineCommand}
+            data-copy-default="Copy command"
+          >
+            Copy command
+          </button>
+        </div>
+      </div>
+    </li>
+
+    <li class="mochi-install__step">
+      <span class="mochi-install__num" aria-hidden="true">4</span>
+      <div class="mochi-install__content">
+        <p class="mochi-install__title">Start writing locally, or connect MCP and Cloud Sync</p>
+        <p class="mochi-install__detail">
+          Mochi opens straight into an <strong>On My Mac</strong> SQLite vault with no sign-in
+          required. When you want AI tool access or optional cloud sync, open{" "}
+          <strong>Settings</strong> from the bottom-left sidebar to copy your{" "}
+          <code>mochi-mcp</code> JSON config or sign in with Google, GitHub, or Microsoft.
+        </p>
+      </div>
+    </li>
+  </ol>
+
+  <footer class="mochi-install__verify">
+    <div class="mochi-verify__row">
+      <div class="mochi-verify__meta">
+        <span class="mochi-verify__label">SHA-256 checksum</span>
+        <code class="mochi-verify__hash">{mochiRelease.sha256}</code>
+      </div>
+      <button
+        type="button"
+        class="mochi-install-copy mochi-install-copy--subtle"
+        data-copy-text={mochiRelease.sha256}
+        data-copy-default="Copy SHA-256"
+      >
+        Copy SHA-256
+      </button>
+    </div>
+
+    <details class="mochi-verify__details">
+      <summary>How to verify the download locally</summary>
+      <p>
+        Run <code>{mochiRelease.checksumCommand}</code> in Terminal and confirm
+        the output matches the digest above before opening the disk image.
+      </p>
+    </details>
+  </footer>
+</section>
+
+<script>
+  const setupMochiCopyButtons = () => {
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-copy-text]")
+      .forEach((button) => {
+        if (button.dataset.copyBound === "true") return;
+        button.dataset.copyBound = "true";
+
+        let resetTimer = 0;
+
+        button.addEventListener("click", async () => {
+          const text = button.dataset.copyText || "";
+          const defaultLabel = button.dataset.copyDefault || "Copy";
+          if (!text) return;
+
+          try {
+            await navigator.clipboard.writeText(text);
+            button.textContent = "Copied";
+            button.dataset.copied = "true";
+          } catch {
+            button.textContent = "Select to copy";
+          }
+
+          window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            button.textContent = defaultLabel;
+            delete button.dataset.copied;
+          }, 2200);
+        });
+      });
+  };
+
+  setupMochiCopyButtons();
+</script>
+
+<style>
+  .mochi-install {
+    --mochi-breakout-width: min(calc(100vw - 2.5rem), 64rem);
+    position: relative;
+    left: 50%;
+    width: var(--mochi-breakout-width);
+    max-width: none;
+    margin: clamp(2.25rem, 5vw, 3.5rem) 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper-subtle);
+    transform: translateX(-50%);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .mochi-install__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-subtle);
+  }
+
+  .mochi-install__bar h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .mochi-install__req {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  .mochi-install__steps {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--paper);
+  }
+
+  .mochi-install__step {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.85rem;
+    margin: 0;
+    padding: clamp(1.1rem, 2.2vw, 1.4rem) 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mochi-install__step--command {
+    background: color-mix(in srgb, var(--signal-soft) 36%, var(--paper));
+  }
+
+  .mochi-install__num {
+    display: inline-flex;
+    width: 1.75rem;
+    height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--signal-line);
+    border-radius: 999px;
+    color: var(--signal);
+    background: var(--signal-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 650;
+    line-height: 1;
+  }
+
+  .mochi-install__content {
+    min-width: 0;
+  }
+
+  .mochi-install__title {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .mochi-install__detail {
+    margin: 0.4rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.91rem;
+    line-height: 1.65;
+  }
+
+  .mochi-command {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.9rem;
+    padding: 0.75rem 0.95rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--code-surface);
+  }
+
+  .mochi-command__pre {
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--code-ink);
+    font-size: clamp(0.74rem, 3.1vw, 0.88rem);
+    line-height: 1.4;
+    overflow-x: auto;
+  }
+
+  .mochi-command__pre code {
+    color: inherit !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .mochi-install-copy {
+    flex: 0 0 auto;
+    padding: 0.42rem 0.8rem;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: var(--radius-sm);
+    color: var(--inverse-ink);
+    background: rgb(255 255 255 / 10%);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 550;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .mochi-install-copy:is(:hover, :focus-visible) {
+    border-color: rgb(255 255 255 / 45%);
+    background: rgb(255 255 255 / 18%);
+  }
+
+  .mochi-install-copy[data-copied="true"] {
+    border-color: #34d399;
+    color: #06281c;
+    background: #34d399;
+  }
+
+  .mochi-install-copy--subtle {
+    border-color: var(--line-strong);
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  .mochi-install-copy--subtle:is(:hover, :focus-visible) {
+    border-color: var(--signal);
+    color: var(--signal);
+    background: var(--signal-soft);
+  }
+
+  .mochi-install__verify {
+    padding: 0.95rem 1.25rem;
+    background: var(--paper-subtle);
+  }
+
+  .mochi-verify__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mochi-verify__meta {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.75rem;
+    align-items: baseline;
+  }
+
+  .mochi-verify__label {
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .mochi-verify__hash {
+    font-family: var(--font-mono);
+    font-size: 0.76rem !important;
+    color: var(--ink-soft) !important;
+    background: transparent !important;
+    padding: 0 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .mochi-verify__details {
+    margin-top: 0.7rem;
+    font-size: 0.83rem;
+    color: var(--ink-muted);
+  }
+
+  .mochi-verify__details summary {
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .mochi-verify__details p {
+    margin: 0.5rem 0 0;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 760px) {
+    .mochi-install {
+      --mochi-breakout-width: calc(100vw - 1.5rem);
+    }
+
+    .mochi-install__step {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+  }
+</style>

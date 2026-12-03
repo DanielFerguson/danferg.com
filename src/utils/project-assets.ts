@@ -15,6 +15,8 @@ import helpingGroupScreenshot from "../assets/projects/helping-group/screenshot.
 import judgementRequiredScreenshot from "../assets/projects/judgement-required/screenshot.webp";
 import landIndexScreenshot from "../assets/projects/land-index/screenshot.webp";
 import matesMotivateScreenshot from "../assets/projects/mates-motivate/screenshot.webp";
+import mochiAppIcon from "../assets/projects/mochi/app-icon.webp";
+import mochiScreenshot from "../assets/projects/mochi/workspace-dark.webp";
 import murrayGreyAssociationAustraliaScreenshot from "../assets/projects/murray-grey-association-australia/screenshot.webp";
 import observerScreenshot from "../assets/projects/observer/screenshot.webp";
 import simplexlScreenshot from "../assets/projects/simplexl/screenshot.webp";
@@ -42,6 +44,7 @@ export const projectScreenshots = {
   "judgement-required": judgementRequiredScreenshot,
   "land-index": landIndexScreenshot,
   "mates-motivate": matesMotivateScreenshot,
+  mochi: mochiScreenshot,
   "murray-grey-association-australia": murrayGreyAssociationAustraliaScreenshot,
   observer: observerScreenshot,
   simplexl: simplexlScreenshot,
@@ -63,6 +66,7 @@ export function getProjectScreenshot(key: string) {
 export const projectAppIcons = {
   cadence: cadenceAppIcon,
   "cadence-ios": cadenceIOSAppIcon,
+  mochi: mochiAppIcon,
 };
 
 export function getProjectAppIcon(key: string) {

@@ -110,6 +110,7 @@ const projects = defineCollection({
     hideScreenshot: z.boolean().optional(),
     imageAlt: z.string().min(1).optional(),
     heroCaption: z.string().min(1).optional(),
+    heroCaptionLabel: z.string().min(1).optional(),
     release: z
       .object({
         version: z.string().min(1),
@@ -123,6 +124,8 @@ const projects = defineCollection({
         signingStatus: z.string().min(1).optional(),
         secondaryHref: z.string().min(1).optional(),
         secondaryLabel: z.string().min(1).optional(),
+        applicationCategory: z.string().min(1).optional(),
+        feedbackDescription: z.string().min(1).optional(),
       })
       .optional(),
     canonicalUrl: canonicalPath,
