@@ -2,15 +2,15 @@
 layout: ../../layouts/ProductReleaseLayout.astro
 title: Mochi
 seoTitle: "Mochi: a local-first Markdown and Mermaid notes app"
-description: A free, local-first macOS Markdown and Mermaid notes app with SQLite FTS5 search, a bundled Rust MCP server, OKLCH themes, and optional cloud sync.
+description: A free, local-first Markdown and Mermaid notes app for macOS, Windows, and Linux with SQLite FTS5 search, a Rust MCP server, OKLCH themes, and optional sync.
 tags:
-  - macOS app
+  - Desktop app
   - Rust / Tauri
   - Markdown & Mermaid
   - MCP
 featured: false
 period: "2026"
-status: Free macOS release (v0.1.0)
+status: Free desktop release (v0.2.1)
 role: Creator / design / Rust & React engineering
 caseStudyLabel: Product release
 imageKey: mochi
@@ -20,20 +20,49 @@ heroCaptionLabel: Two-pane macOS workspace
 heroCaption: Mochi's Warm Paper and Obsidian Dark appearances, pairing a frosted sidebar and Cmd+1 to Cmd+9 quick switching with three-state checklists, coloured callouts, and inline theme-aware Mermaid diagrams. Toggle this site's theme to preview both.
 canonicalUrl: /projects/mochi
 publishedDate: "2026-12-03"
+updatedDate: "2026-12-04"
 release:
-  version: "0.1.0"
-  releaseDateLabel: "3 December 2026"
-  downloadUrl: "/downloads/Mochi-0.1.0-arm64.dmg"
-  downloadFileName: "Mochi-0.1.0-arm64.dmg"
-  downloadSize: "10.5 MB"
-  architecture: "Apple Silicon (arm64)"
-  macosRequirement: "macOS 13.1 (Ventura) or later"
+  version: "0.2.1"
+  releaseDateLabel: "4 December 2026"
+  downloadUrl: "https://mochi.danferg.com/latest/macos"
+  downloadFileName: "Mochi_0.2.1_universal.dmg"
+  downloadSize: "18.4 MB"
+  downloadsUrl: "https://mochi.danferg.com/"
+  downloadsUrlLabel: "All builds & checksums at mochi.danferg.com"
+  architecture: "macOS Universal, Windows (x64/ARM64), Linux (x86_64/ARM64)"
+  macosRequirement: "macOS 13.1+, Windows 10/11, Linux"
+  operatingSystems: "macOS 13.1 or later, Windows 10/11, Linux"
   price: "Free"
-  signingStatus: "Ad-hoc signed"
+  signingStatus: "Signed releases · Auto-updates"
   secondaryHref: "#install"
   secondaryLabel: "Install guide"
   applicationCategory: "ProductivityApplication"
-  feedbackDescription: "Send a note if you run into a macOS quirk, hit a Markdown round-trip edge case, or are curious about how it works under the hood. I’m full-time at Spatial Media now, though I’m always glad to hear how the app holds up in practice."
+  feedbackDescription: "Send a note if you run into a platform quirk on macOS, Windows, or Linux, hit a Markdown round-trip edge case, or are curious about how it works under the hood. I’m full-time at Spatial Media now, though I’m always glad to hear how the app holds up in practice."
+  downloads:
+    - id: macos
+      label: "macOS"
+      platform: "macOS Universal"
+      subtitle: "Apple Silicon & Intel"
+      format: ".dmg"
+      size: "18.4 MB"
+      url: "https://mochi.danferg.com/latest/macos"
+      fileName: "Mochi_0.2.1_universal.dmg"
+    - id: windows
+      label: "Windows"
+      platform: "Windows"
+      subtitle: "Windows 10/11 x64"
+      format: ".exe"
+      size: "6.1 MB"
+      url: "https://mochi.danferg.com/latest/windows"
+      fileName: "Mochi_0.2.1_x64-setup.exe"
+    - id: linux
+      label: "Linux"
+      platform: "Linux"
+      subtitle: "x86_64 AppImage"
+      format: ".AppImage"
+      size: "83.9 MB"
+      url: "https://mochi.danferg.com/latest/linux"
+      fileName: "Mochi_0.2.1_amd64.AppImage"
 ---
 
 import CaseStudyDataBand from "../../components/CaseStudyDataBand.astro";
@@ -56,7 +85,7 @@ I wanted Apple Notes' speed and tactile feel paired with proper Markdown, inline
 So I built Mochi. It started life as a working prototype called Slick Notes before earning its own name, its peeled iridescent sticker icon, and a safe `VACUUM INTO` migration path for earlier local databases. Everything opens straight into a local SQLite vault on your Mac with no account required.
 
 <CaseStudyDataBand
-  label="Mochi 0.1.0: core release specs"
+  label="Mochi 0.2.1: core release specs"
   items={mochiAtAGlance}
 />
 
@@ -123,9 +152,9 @@ Offline edits in a Cloud Vault queue locally in `sync_outbox` and push in depend
 
 Before packaging this release, I ran a dedicated Postgres security hardening pass (`20261203000002_security_hardening.sql`) across the cloud layer: moving internal `SECURITY DEFINER` helpers into a non-exposed `private` schema, locking Realtime broadcast and presence behind `realtime.messages` RLS policies, enforcing owner-only sharing by default (`allow_editor_sharing`) with automatic invite revocation when access changes, blocking cross-vault moves and folder hierarchy cycles via triggers, revoking direct reads on `otp_invites`, and throttling OTP redemption attempts.
 
-## Installing Mochi 0.1.0
+## Installing Mochi 0.2.1
 
-Mochi is free and targets Apple Silicon Macs (`arm64`) running macOS 13.1 (Ventura) or later. Because this `.dmg` is ad-hoc signed rather than notarised with a paid Apple Developer ID certificate, macOS Gatekeeper quarantines browser downloads until you clear the quarantine attribute once in Terminal. The install steps and SHA-256 digest are below, and `mochi-mcp` is already bundled inside the app.
+Mochi is free and now ships for macOS (Universal for Apple Silicon and Intel, macOS 13.1 Ventura or later), Windows 10/11 (x64 and ARM64 `.exe` and `.msi`), and Linux (x86_64 and ARM64 `.AppImage`, `.deb`, and `.rpm`). Releases are signed, include automatic updates via Tauri, and are hosted at [mochi.danferg.com](https://mochi.danferg.com/) alongside `SHA256SUMS.txt` and standalone `mochi-mcp` binaries.
 
 <MochiInstallGuide />
 
@@ -137,10 +166,10 @@ Most of Mochi's formatting and navigation works without leaving the keyboard. Sl
 
 ## Limits and release notes
 
-A few boundaries are worth stating clearly for v0.1.0. This disk image is built for Apple Silicon (`arm64`) only and is ad-hoc signed, so Intel Macs aren't covered and first launch requires the one-line `xattr` command above. Because Mochi uses Tauri's WKWebView for the editor canvas rather than pure AppKit text views, it trades a tiny bit of memory footprint for Tiptap v3, inline Mermaid SVG rendering, and Yjs CRDT compatibility.
+A few boundaries are worth stating clearly for v0.2.1. Expanding to Universal macOS, Windows, and Linux with signed Tauri auto-updates removed the Apple Silicon-only restriction from v0.1.0, though a few native touches remain macOS-specific (frosted sidebar vibrancy and Force Touch trackpad haptics only apply on macOS, while the SQLite core, Tiptap editor, themes, MCP server, and optional cloud sync run cross-platform). Because Mochi uses the platform webview through Tauri for the editor canvas rather than pure native text views, it trades a small amount of memory footprint for Tiptap v3, inline Mermaid SVG rendering, and Yjs CRDT compatibility.
 
-The source repository is currently private while early v0.1 rough edges shake out. Cloud sync and SSO in this `.dmg` are pre-wired to my hosted Supabase backend if you choose to sign in and create a Cloud Vault, while local `On My Mac` vaults stay strictly offline on your machine.
+The source repository is currently private while early v0.2 rough edges shake out. Cloud sync and SSO in the release builds are pre-wired to my hosted Supabase backend if you choose to sign in and create a Cloud Vault, while local vaults stay strictly offline on your machine.
 
 <MochiReleaseNotes />
 
-If you try Mochi on your Mac and hit a Markdown round-trip quirk, a macOS vibrancy glitch, or an MCP workflow snag, send a note. Those real-world edges are the first things I'll fix.
+If you try Mochi on macOS, Windows, or Linux and hit a Markdown round-trip quirk, a platform glitch, or an MCP workflow snag, send a note. Those real-world edges are the first things I'll fix.

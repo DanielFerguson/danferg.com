@@ -10,7 +10,7 @@ import {
 <section id="mcp" class="mochi-mcp" aria-labelledby="mochi-mcp-heading">
   <header class="mochi-mcp__bar">
     <h3 id="mochi-mcp-heading">Local Rust MCP server (mochi-mcp)</h3>
-    <span>Bundled inside Mochi.app · stdio over local SQLite · 10 tools</span>
+    <span>Bundled &amp; standalone binaries · stdio over local SQLite · 10 tools</span>
   </header>
 
   <div class="mochi-mcp__endpoints">
@@ -21,8 +21,16 @@ import {
       </div>
       <code class="mochi-mcp__path">{mochiRelease.bundledMcpPath}</code>
       <p>
-        Shipped directly inside <code>Mochi.app/Contents/MacOS/</code> and built on the official
-        Rust <code>rmcp</code> crate, sharing <code>crates/mochi-core</code> with the desktop app.
+        Bundled inside <code>Mochi.app/Contents/MacOS/</code> on macOS, with standalone Windows
+        and Linux archives published at{" "}
+        <a
+          href={mochiRelease.downloadsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          mochi.danferg.com
+        </a>. Built on the official Rust <code>rmcp</code> crate sharing{" "}
+        <code>crates/mochi-core</code> with the desktop app.
       </p>
     </div>
 

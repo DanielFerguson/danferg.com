@@ -44,6 +44,11 @@
       "permanent": false
     },
     {
+      "source": "/downloads/Mochi-0.1.0-arm64.dmg",
+      "destination": "https://mochi.danferg.com/latest/macos",
+      "permanent": false
+    },
+    {
       "source": "/:path*/index",
       "destination": "/:path*",
       "permanent": true

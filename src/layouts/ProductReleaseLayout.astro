@@ -15,6 +15,8 @@ import { pageTitle } from "../utils/seo";
 
 const { frontmatter } = Astro.props;
 const release = frontmatter.release;
+const multiDownloads = release?.downloads ?? [];
+const hasMultiPlatformDownloads = multiDownloads.length > 1;
 const projectScreenshot = getProjectScreenshot(frontmatter.imageKey);
 const themedScreenshots = getProjectThemedScreenshots(frontmatter.imageKey);
 const appIcon = frontmatter.appIconKey
@@ -34,27 +36,42 @@ const screenshotAlt =
   frontmatter.imageAlt || `${frontmatter.title} product interface screenshot`;
 const caseStudyLabel = frontmatter.caseStudyLabel || "Product release";
 const nextProject = getNextProject(frontmatter.canonicalUrl);
-const contactTitle = `Trying ${frontmatter.title} on your Mac, or curious how it was built?`;
+const contactTitle = hasMultiPlatformDownloads
+  ? `Trying ${frontmatter.title}, or curious how it was built?`
+  : `Trying ${frontmatter.title} on your Mac, or curious how it was built?`;
 const contactDescription =
   release?.feedbackDescription ||
   "Send a note if you run into a macOS quirk, want to compare local speech engines, or are curious about how it works under the hood. I’m full-time at Spatial Media now, though I’m always glad to hear how the app holds up in practice.";
 const contactMailto = createContactMailto({
   subject: `Note on ${frontmatter.title} v${release?.version ?? "1.2.0"}`,
-  body: `G'day Dan,\n\nI tried ${frontmatter.title} and wanted to share a quick note.\n\nMac model & macOS version:\n`,
+  body: hasMultiPlatformDownloads
+    ? `G'day Dan,\n\nI tried ${frontmatter.title} and wanted to share a quick note.\n\nOperating system & version:\n`
+    : `G'day Dan,\n\nI tried ${frontmatter.title} and wanted to share a quick note.\n\nMac model & macOS version:\n`,
 });
 
 const endcapActions = [
-  ...(release?.downloadUrl
+  ...(hasMultiPlatformDownloads && release
     ? [
         {
-          meta: `${release.price ?? "Free"} · v${release.version} · ${release.downloadSize}`,
-          label: `Download ${frontmatter.title} for Mac (.dmg)`,
-          href: release.downloadUrl,
-          description: `${release.architecture} · ${release.macosRequirement}`,
-          download: release.downloadFileName ?? true,
+          meta: `${release.price ?? "Free"} · v${release.version} · macOS, Windows & Linux`,
+          label: `Download ${frontmatter.title} (Mac, Windows & Linux)`,
+          href: release.downloadsUrl ?? "#install",
+          description:
+            "Universal .dmg, Windows x64/ARM64 installers, Linux AppImage/.deb/.rpm, and SHA-256 checksums",
+          external: Boolean(release.downloadsUrl),
         },
       ]
-    : []),
+    : release?.downloadUrl
+      ? [
+          {
+            meta: `${release.price ?? "Free"} · v${release.version} · ${release.downloadSize}`,
+            label: `Download ${frontmatter.title} for Mac (.dmg)`,
+            href: release.downloadUrl,
+            description: `${release.architecture} · ${release.macosRequirement}`,
+            download: release.downloadFileName ?? true,
+          },
+        ]
+      : []),
   {
     meta: "Feedback & notes",
     label: `Send feedback on ${frontmatter.title}`,
@@ -77,9 +94,12 @@ const softwareJsonLd = release
       name: frontmatter.title,
       description: frontmatter.description,
       url: pageUrl,
-      downloadUrl: new URL(release.downloadUrl, siteUrl).toString(),
+      downloadUrl: new URL(
+        release.downloadsUrl ?? release.downloadUrl,
+        siteUrl,
+      ).toString(),
       softwareVersion: release.version,
-      operatingSystem: release.macosRequirement,
+      operatingSystem: release.operatingSystems ?? release.macosRequirement,
       processorRequirements: release.architecture,
       applicationCategory:
         release.applicationCategory ?? "UtilitiesApplication",
@@ -147,7 +167,7 @@ const SEO: SEO & {
                   src={appIcon}
                   formats={["avif", "webp"]}
                   fallbackFormat="webp"
-                  alt={`${frontmatter.title} macOS application icon`}
+                  alt={`${frontmatter.title} ${hasMultiPlatformDownloads ? "desktop" : "macOS"} application icon`}
                   widths={[64, 128, 256]}
                   sizes="60px"
                   loading="eager"
@@ -163,7 +183,75 @@ const SEO: SEO & {
           {frontmatter.description}
         </p>
 
-        {release?.downloadUrl && (
+        {hasMultiPlatformDownloads ? (
+          <div
+            class="release-hero__downloads"
+            data-motion-intro-item
+            data-release-downloads
+          >
+            <div class="release-hero__actions">
+              {multiDownloads.map((item: {
+                id: string;
+                label: string;
+                format: string;
+                size: string;
+                url: string;
+                fileName?: string;
+              }, index: number) => {
+                const isExternal = /^https?:\/\//.test(item.url);
+                return (
+                  <a
+                    class:list={[
+                      "btn",
+                      index === 0 ? "btn--primary" : "btn--secondary",
+                      "release-hero__download",
+                    ]}
+                    href={item.url}
+                    download={isExternal ? undefined : (item.fileName ?? true)}
+                    data-platform-download={item.id}
+                    data-motion-interactive
+                  >
+                    <span
+                      aria-hidden="true"
+                      data-motion-arrow
+                      data-motion-axis="y"
+                    >
+                      ↓
+                    </span>
+                    <span>{item.label}</span>
+                    <span class="release-hero__download-meta">
+                      {item.format} · {item.size}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+
+            <div class="release-hero__subactions">
+              <a
+                class="release-hero__sublink"
+                href={release.secondaryHref || "#install"}
+              >
+                {release.secondaryLabel || "Install guide"}
+                <span aria-hidden="true">↓</span>
+              </a>
+              {release.downloadsUrl && (
+                <>
+                  <span class="release-hero__subsep" aria-hidden="true">·</span>
+                  <a
+                    class="release-hero__sublink"
+                    href={release.downloadsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {release.downloadsUrlLabel || "All builds & checksums"}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </>
+              )}
+            </div>
+          </div>
+        ) : release?.downloadUrl && (
           <div class="release-hero__actions" data-motion-intro-item>
             <a
               class="btn btn--primary release-hero__download"
@@ -191,6 +279,40 @@ const SEO: SEO & {
               </span>
             </a>
           </div>
+        )}
+
+        {hasMultiPlatformDownloads && (
+          <script is:inline>
+            (() => {
+              const nav = navigator;
+              const ua = (
+                nav.userAgentData?.platform ||
+                nav.platform ||
+                nav.userAgent ||
+                ""
+              ).toLowerCase();
+              let detected = "macos";
+              if (ua.includes("win")) detected = "windows";
+              else if (ua.includes("linux") && !ua.includes("android"))
+                detected = "linux";
+              else if (ua.includes("mac")) detected = "macos";
+              else return;
+
+              if (detected === "macos") return;
+              const host = document.querySelector("[data-release-downloads]");
+              if (!host) return;
+              const links = host.querySelectorAll("[data-platform-download]");
+              const target = host.querySelector(
+                `[data-platform-download="${detected}"]`,
+              );
+              if (!target) return;
+              links.forEach((el) => {
+                const active = el === target;
+                el.classList.toggle("btn--primary", active);
+                el.classList.toggle("btn--secondary", !active);
+              });
+            })();
+          </script>
         )}
 
         <dl class="release-meta" data-motion-intro-item>
@@ -378,12 +500,50 @@ const SEO: SEO & {
     line-height: 1.65;
   }
 
+  .release-hero__downloads {
+    margin-top: 1.5rem;
+  }
+
+  .release-hero__downloads .release-hero__actions {
+    margin-top: 0;
+  }
+
   .release-hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
     align-items: center;
     margin-top: 1.5rem;
+  }
+
+  .release-hero__subactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.7rem;
+    align-items: center;
+    margin-top: 0.85rem;
+    color: var(--ink-muted);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .release-hero__sublink {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 140ms ease;
+  }
+
+  .release-hero__sublink:is(:hover, :focus-visible) {
+    color: var(--signal);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .release-hero__subsep {
+    color: var(--line-strong);
   }
 
   .release-hero__download-meta {
@@ -395,6 +555,16 @@ const SEO: SEO & {
     font-weight: 450;
     line-height: 1;
     font-variant-numeric: tabular-nums;
+  }
+
+  .btn--secondary .release-hero__download-meta {
+    border-left-color: var(--line-strong);
+    color: var(--ink-muted);
+  }
+
+  .btn--secondary:is(:hover, :focus-visible) .release-hero__download-meta {
+    border-left-color: var(--signal-line);
+    color: var(--signal);
   }
 
   .release-meta {

@@ -51,6 +51,30 @@ export interface MochiStorageLocation {
   detail: string;
 }
 
+export interface MochiAlternateDownload {
+  label: string;
+  format: string;
+  size: string;
+  url: string;
+}
+
+export interface MochiPlatformDownload {
+  id: "macos" | "windows" | "linux";
+  name: string;
+  shortLabel: string;
+  subtitle: string;
+  architecture: string;
+  requirement: string;
+  url: string;
+  fileName: string;
+  format: string;
+  size: string;
+  bytes: number;
+  sha256: string;
+  verifyCommand: string;
+  alternates: MochiAlternateDownload[];
+}
+
 export interface MochiChangelogRelease {
   version: string;
   date: string;
@@ -62,24 +86,113 @@ export interface MochiChangelogRelease {
   }>;
 }
 
+export const mochiPlatformDownloads: MochiPlatformDownload[] = [
+  {
+    id: "macos",
+    name: "macOS Universal",
+    shortLabel: "macOS",
+    subtitle: "Apple Silicon & Intel (.dmg)",
+    architecture: "Universal (Apple Silicon & Intel)",
+    requirement: "macOS 13.1 (Ventura) or later",
+    url: "https://mochi.danferg.com/latest/macos",
+    fileName: "Mochi_0.2.1_universal.dmg",
+    format: ".dmg",
+    size: "18.4 MB",
+    bytes: 19_244_618,
+    sha256: "29e3d5b791fa1e4baf49b9be06471226495e986fd0e180602034098cc32373f3",
+    verifyCommand: "shasum -a 256 ~/Downloads/Mochi_0.2.1_universal.dmg",
+    alternates: [],
+  },
+  {
+    id: "windows",
+    name: "Windows",
+    shortLabel: "Windows",
+    subtitle: "Windows 10/11 x64 installer",
+    architecture: "x64 & ARM64",
+    requirement: "Windows 10 or 11",
+    url: "https://mochi.danferg.com/latest/windows",
+    fileName: "Mochi_0.2.1_x64-setup.exe",
+    format: ".exe",
+    size: "6.1 MB",
+    bytes: 6_392_314,
+    sha256: "2d7d1ef98e369e9f7ddc30bb159582b9f92668dcda6f67bfdc671ec1695bc855",
+    verifyCommand:
+      "Get-FileHash -Algorithm SHA256 $env:USERPROFILE\\Downloads\\Mochi_0.2.1_x64-setup.exe",
+    alternates: [
+      {
+        label: "ARM64 (.exe)",
+        format: ".exe",
+        size: "5.8 MB",
+        url: "https://mochi.danferg.com/latest/windows-arm64",
+      },
+      {
+        label: "x64 (.msi)",
+        format: ".msi",
+        size: "7.9 MB",
+        url: "https://mochi.danferg.com/downloads/v0.2.1/Mochi_0.2.1_x64_en-US.msi",
+      },
+    ],
+  },
+  {
+    id: "linux",
+    name: "Linux",
+    shortLabel: "Linux",
+    subtitle: "x86_64 AppImage, .deb & .rpm",
+    architecture: "x86_64 & ARM64",
+    requirement: "Modern 64-bit Linux",
+    url: "https://mochi.danferg.com/latest/linux",
+    fileName: "Mochi_0.2.1_amd64.AppImage",
+    format: ".AppImage",
+    size: "83.9 MB",
+    bytes: 87_927_288,
+    sha256: "67878465a88aa82f3305e89ea93fd7606e5e682be8cf73ef959fd97ec897a8e7",
+    verifyCommand: "sha256sum ~/Downloads/Mochi_0.2.1_amd64.AppImage",
+    alternates: [
+      {
+        label: "ARM64 (.AppImage)",
+        format: ".AppImage",
+        size: "81.8 MB",
+        url: "https://mochi.danferg.com/latest/linux-arm64",
+      },
+      {
+        label: "x64 (.deb)",
+        format: ".deb",
+        size: "9.1 MB",
+        url: "https://mochi.danferg.com/downloads/v0.2.1/Mochi_0.2.1_amd64.deb",
+      },
+      {
+        label: "x64 (.rpm)",
+        format: ".rpm",
+        size: "9.1 MB",
+        url: "https://mochi.danferg.com/downloads/v0.2.1/Mochi-0.2.1-1.x86_64.rpm",
+      },
+    ],
+  },
+];
+
 export const mochiRelease = {
   name: "Mochi",
-  version: "0.1.0",
-  releaseDate: "2026-12-03",
-  releaseDateLabel: "3 December 2026",
-  downloadUrl: "/downloads/Mochi-0.1.0-arm64.dmg",
-  downloadFileName: "Mochi-0.1.0-arm64.dmg",
-  downloadSize: "10.5 MB",
-  downloadBytes: 10_494_197,
-  sha256: "306c5cf82665a114f521b6472e388ed5ac4a8c1e151f241a7cc087ed589ee1af",
+  version: "0.2.1",
+  releaseDate: "2026-12-04",
+  releaseDateLabel: "4 December 2026",
+  downloadsUrl: "https://mochi.danferg.com/",
+  checksumsUrl: "https://mochi.danferg.com/latest/checksums",
+  downloadUrl: "https://mochi.danferg.com/latest/macos",
+  downloadFileName: "Mochi_0.2.1_universal.dmg",
+  downloadSize: "18.4 MB",
+  downloadBytes: 19_244_618,
+  sha256: "29e3d5b791fa1e4baf49b9be06471226495e986fd0e180602034098cc32373f3",
   quarantineCommand: "xattr -cr /Applications/Mochi.app",
-  checksumCommand: "shasum -a 256 ~/Downloads/Mochi-0.1.0-arm64.dmg",
-  architecture: "Apple Silicon (arm64)",
+  linuxAppImageCommand:
+    "chmod +x Mochi_0.2.1_amd64.AppImage && ./Mochi_0.2.1_amd64.AppImage",
+  checksumCommand: "shasum -a 256 ~/Downloads/Mochi_0.2.1_universal.dmg",
+  architecture: "macOS Universal, Windows (x64/ARM64), Linux (x86_64/ARM64)",
   macosRequirement: "macOS 13.1 (Ventura) or later",
   price: "Free",
-  signingStatus: "Ad-hoc signed",
+  signingStatus: "Signed releases · Automatic updates via Tauri",
   bundledMcpPath: "/Applications/Mochi.app/Contents/MacOS/mochi-mcp",
   dbPath: "~/Library/Application Support/dev.danielferguson.mochi/mochi.db",
+  platforms: mochiPlatformDownloads,
 } as const;
 
 export const mochiMcpConfigSnippet = JSON.stringify(
@@ -100,16 +213,16 @@ export const mochiMcpConfigSnippet = JSON.stringify(
 
 export const mochiAtAGlance = [
   {
-    value: "10.5 MB",
-    title: "Self-contained macOS .dmg",
+    value: "3 platforms",
+    title: "macOS, Windows & Linux",
     detail:
-      "Native Tauri v2 desktop bundle with SQLite FTS5 and the bundled mochi-mcp binary inside.",
+      "Signed Tauri v2 builds with Universal macOS (.dmg), Windows (.exe/.msi), Linux (.AppImage/.deb/.rpm), and automatic updates.",
   },
   {
     value: "10 tools",
-    title: "Bundled Rust MCP server",
+    title: "Rust MCP server",
     detail:
-      "Official rmcp stdio server reading and writing the same local SQLite database as the app.",
+      "Official rmcp stdio server bundled on macOS and published as standalone binaries for macOS, Windows, and Linux.",
   },
   {
     value: "3 states",
@@ -301,13 +414,13 @@ export const mochiStorageLocations: MochiStorageLocation[] = [
     label: "Local SQLite database",
     path: "~/Library/Application Support/dev.danielferguson.mochi/mochi.db",
     detail:
-      "WAL-mode SQLite database holding On My Mac vaults, folders, notes, tags, custom themes, FTS5 search index, and sync outbox.",
+      "WAL-mode SQLite database holding local vaults, folders, notes, tags, custom themes, FTS5 search index, and sync outbox (on Windows: %APPDATA%\\dev.danielferguson.mochi\\mochi.db; on Linux: ~/.local/share/dev.danielferguson.mochi/mochi.db).",
   },
   {
-    label: "Bundled Rust MCP server",
+    label: "Rust MCP server (mochi-mcp)",
     path: "/Applications/Mochi.app/Contents/MacOS/mochi-mcp",
     detail:
-      "Standalone rmcp stdio binary shipped inside the app bundle and auto-detected by Settings → Local MCP Server.",
+      "Standalone rmcp stdio binary bundled inside Mochi.app on macOS and published as standalone archives for macOS, Windows, and Linux on mochi.danferg.com.",
   },
   {
     label: "Legacy database migration",
@@ -324,6 +437,30 @@ export const mochiStorageLocations: MochiStorageLocation[] = [
 ];
 
 export const mochiChangelogReleases: MochiChangelogRelease[] = [
+  {
+    version: "0.2.1",
+    date: "2026-12-04",
+    dateLabel: "4 December 2026",
+    summary:
+      "Expands Mochi from Apple Silicon macOS-only to Universal macOS, Windows, and Linux desktop builds with signed releases and automatic Tauri updates hosted at mochi.danferg.com.",
+    items: [
+      {
+        title: "Cross-platform desktop builds (macOS Universal, Windows & Linux)",
+        detail:
+          "Added Universal macOS (.dmg for Apple Silicon and Intel), Windows 10/11 (x64 and ARM64 .exe and .msi installers), and Linux (x86_64 and ARM64 .AppImage, .deb, and .rpm packages).",
+      },
+      {
+        title: "Signed releases and automatic updates via Tauri",
+        detail:
+          "Published signed release artifacts with built-in Tauri updater support and a central SHA256SUMS.txt manifest at mochi.danferg.com.",
+      },
+      {
+        title: "Standalone cross-platform mochi-mcp archives",
+        detail:
+          "Published standalone mochi-mcp stdio server binaries for Universal macOS, Windows (x64 and ARM64), and Linux (x86_64 and ARM64) alongside each desktop release.",
+      },
+    ],
+  },
   {
     version: "0.1.0",
     date: "2026-12-03",

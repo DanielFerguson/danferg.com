@@ -11,6 +11,7 @@ const canonicalPath = z
   .regex(/^\/(?!\/).+|^\/$/, "Use a root-relative canonical path");
 const imageUrl = z.string().min(1);
 const audioUrl = z.union([canonicalPath, z.url()]);
+const downloadUrl = z.union([canonicalPath, z.url()]);
 const articleAudio = z.object({
   provider: z.literal("elevenlabs"),
   storage: z.enum(["vercel-static", "cloudflare-r2"]),
@@ -115,17 +116,35 @@ const projects = defineCollection({
       .object({
         version: z.string().min(1),
         releaseDateLabel: z.string().min(1).optional(),
-        downloadUrl: canonicalPath,
+        downloadUrl,
         downloadFileName: z.string().min(1),
         downloadSize: z.string().min(1),
+        downloadsUrl: z.url().optional(),
+        downloadsUrlLabel: z.string().min(1).optional(),
         architecture: z.string().min(1),
         macosRequirement: z.string().min(1),
+        operatingSystems: z.string().min(1).optional(),
         price: z.string().min(1).optional(),
         signingStatus: z.string().min(1).optional(),
         secondaryHref: z.string().min(1).optional(),
         secondaryLabel: z.string().min(1).optional(),
         applicationCategory: z.string().min(1).optional(),
         feedbackDescription: z.string().min(1).optional(),
+        downloads: z
+          .array(
+            z.object({
+              id: z.enum(["macos", "windows", "linux"]),
+              label: z.string().min(1),
+              platform: z.string().min(1),
+              subtitle: z.string().min(1).optional(),
+              format: z.string().min(1),
+              size: z.string().min(1),
+              url: downloadUrl,
+              fileName: z.string().min(1).optional(),
+            }),
+          )
+          .min(1)
+          .optional(),
       })
       .optional(),
     canonicalUrl: canonicalPath,
