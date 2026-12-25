@@ -20,6 +20,7 @@ import mochiDarkScreenshot from "../assets/projects/mochi/workspace-dark.webp";
 import mochiLightScreenshot from "../assets/projects/mochi/workspace-light.webp";
 import murrayGreyAssociationAustraliaScreenshot from "../assets/projects/murray-grey-association-australia/screenshot.webp";
 import observerScreenshot from "../assets/projects/observer/screenshot.webp";
+import roomfulScreenshot from "../assets/projects/roomful/screenshot.png";
 import simplexlScreenshot from "../assets/projects/simplexl/screenshot.webp";
 import slipspireScreenshot from "../assets/projects/slipspire/screenshot.webp";
 import studListScreenshot from "../assets/projects/studlist/screenshot.webp";
@@ -48,6 +49,7 @@ export const projectScreenshots = {
   mochi: mochiDarkScreenshot,
   "murray-grey-association-australia": murrayGreyAssociationAustraliaScreenshot,
   observer: observerScreenshot,
+  roomful: roomfulScreenshot,
   simplexl: simplexlScreenshot,
   slipspire: slipspireScreenshot,
   studlist: studListScreenshot,

@@ -1,0 +1,78 @@
+---
+layout: ../../layouts/ProjectLayout.astro
+title: Roomful
+seoTitle: Roomful party games for 4 to 24 friends
+description: I built 16 party games for 4 to 24 people. Everyone joins once on their phone. To finish the night, you can play a quiz about what happened in the other games.
+tags:
+  - Game design
+  - Real-time multiplayer
+  - TypeScript
+featured: false
+period: "2026"
+status: Live
+role: Creator / game design / engineering
+externalUrl: https://games.danferg.com/
+externalLabel: Open Roomful
+imageKey: roomful
+imageAlt: Roomful’s home screen with illustrated cards for Read the Room, Most Likely To, The Perfect Split and Who Said That?
+caseStudyLabel: Personal game project
+canonicalUrl: /projects/roomful
+publishedDate: "2026-12-26"
+---
+
+import RoomfulRound from "../../components/RoomfulRound.astro";
+import RoomfulRecall from "../../components/RoomfulRecall.astro";
+import CaseStudyFigure from "../../components/CaseStudyFigure.astro";
+import gallery from "../../assets/projects/roomful/gallery.png";
+
+## Five whiteboards
+
+I had 15 to 20 friends coming over in a couple of days and was trying to work out what we could all play together. I liked the idea behind a game called Disagreeable, but it came with five little whiteboards.
+
+The sensible thing to do was probably to buy some more whiteboards.
+
+Everyone was going to have a phone in their pocket anyway, so I started wondering what else we could play if we used those. I wanted to be able to play as well, which ruled out spending the evening collecting answers and adding up scores.
+
+One of the first games I built was Read the Room. You vote on a statement, then guess what percentage of the people in the room will agree with it. You can be the only person who disagrees and still win the round.
+
+An exact guess scores 100 points. You lose two for every percentage point you’re out, down to zero.
+
+<RoomfulRound />
+
+I wanted to hear someone justify why booking the holiday house entitles them to the best bedroom. So once the votes are in, the host reveals the split and decides when to move on. If the argument’s going well, the next question can wait.
+
+## What belongs on the TV?
+
+I started with six games. Everyone scans a QR code or enters a room code, picks a name and stays in the same room as we switch games. Once that worked, I got a bit carried away. I used Codex to work on several more games in parallel and ended up with 16.
+
+Each one raised a slightly different question about what people should be able to see. In [Lost in Translation](https://games.danferg.com/games/lost-in-translation), I write a sentence and someone else draws it. The next person gets the drawing and has to describe it. If they can see my original sentence on the TV, I’ve just ruined the game.
+
+<CaseStudyFigure
+  number={1}
+  label="Lost in Translation"
+  items={[{
+    src: gallery,
+    alt: "The TV shows a drawing of a surfing cat, a guess that it’s a fox on a fast skateboard, then a drawing of a fox in sunglasses on a skateboard.",
+    caption: "A test round with five simulated players. Somewhere between Mia and Ari, a cat catching its first wave became a fox on a rocket-powered skateboard.",
+  }]}
+/>
+
+The phones and the optional TV display run the same React and TypeScript app. A Cloudflare Worker directs everyone with the same room code to a single Durable Object. It runs the timers and saves the state of the game in SQLite, so if you refresh your browser halfway through a round you get your seat back, including the vote you’ve already cast.
+
+Each phone has its own WebSocket connection to the room. Before sending an update, the room works out what that player is allowed to see. In Undercover, even as the host I only get my own secret word. I can still play along and try to work out who’s got a different one.
+
+## Testing a party game on my own
+
+I asked Codex to put five simulated players in a room with me so I could try the games on my phone. I promptly got stuck trying to create the room. All I got back was “Check your host passphrase.”
+
+The host form now tells me how many digits it expects and lets me check what’s been filled in. There’s an automated test that gets the passphrase wrong, corrects it and refreshes the page to make sure the host still has their seat.
+
+I can now rehearse all 16 games with 20 simulated players and a TV. One test fills the room with 24 people called Alexandra McBride, numbered 01 to 24. It plays a round and checks that all 24 names and scores fit on a 720p TV screen. The awards at the end of the night get their own screens.
+
+I put together a [guide to all 16 games](https://games.danferg.com/games/) so I could share it in the Facebook event chat before everyone arrived. Anyone can read the rules. Creating a room requires a host passphrase, and guests just need the room code.
+
+I saved [Were You Paying Attention?](https://games.danferg.com/games/were-you-paying-attention) for the end. It builds a quiz from results the room has already seen.
+
+Without scrolling back up, what percentage of your room thought the person who booked the house should get first pick of the bedrooms?
+
+<RoomfulRecall />

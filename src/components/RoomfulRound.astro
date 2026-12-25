@@ -1,0 +1,202 @@
+---
+import SpeechBubbles from "../assets/projects/roomful/read-the-room.svg";
+import { players, resultFor, rounds } from "../data/roomful";
+
+const initialGuess = 50;
+const example = resultFor(0, true, initialGuess);
+---
+
+<figure class="roomful" id="read-the-room" aria-labelledby="sample-title">
+  <figcaption>
+    <SpeechBubbles width="84" height="64" />
+    <div>
+      <b id="sample-title">Read the Room</b>
+      <span>You and {players - 1} simulated players</span>
+    </div>
+  </figcaption>
+  <p class="prompt" tabindex="-1">{rounds[0].prompt}</p>
+  <p class="example">
+    Say you agree and guess {initialGuess}%. If {example.agree} of the {players} players
+    agree, including you, that’s {example.percent}%. You score {example.points} out of 100.
+  </p>
+  <form hidden>
+    <fieldset aria-label="Your vote">
+      <label><input type="radio" name="vote" value="yes" required /> Agree</label>
+      <label><input type="radio" name="vote" value="no" /> Disagree</label>
+    </fieldset>
+    <div class="prediction">
+      <label for="roomful-guess">What percentage will agree, including you?</label>
+      <output for="roomful-guess">{initialGuess}%</output>
+    </div>
+    <input type="range" id="roomful-guess" min="0" max="100" value={initialGuess} />
+    <button type="submit">Reveal the vote</button>
+  </form>
+  <div class="result" hidden>
+    <div class="votes" aria-hidden="true">
+      {Array.from({ length: players }, () => <span />)}
+    </div>
+    <p tabindex="-1"></p>
+    <button type="button">Next statement</button>
+  </div>
+</figure>
+
+<script>
+  import { players, resultFor, rounds } from "../data/roomful";
+
+  const card = document.querySelector<HTMLElement>("#read-the-room")!;
+  const prompt = card.querySelector<HTMLElement>(".prompt")!;
+  const ballot = card.querySelector("form")!;
+  const slider = ballot.querySelector<HTMLInputElement>('[type="range"]')!;
+  const guess = ballot.querySelector("output")!;
+  const result = card.querySelector<HTMLElement>(".result")!;
+  const summary = result.querySelector("p")!;
+  const next = result.querySelector("button")!;
+  const recall = document.querySelector<HTMLDetailsElement>("#roomful-recall");
+  let round = 0;
+
+  function updateRecall(answer?: string) {
+    if (!recall) return;
+    recall.open = false;
+    const text = recall.querySelector("p")!;
+    text.hidden = !answer;
+    text.textContent = answer ?? "";
+    recall.querySelector("a")!.hidden = Boolean(answer);
+  }
+
+  function showGuess() {
+    guess.value = slider.value + "%";
+    slider.setAttribute("aria-valuetext", guess.value);
+  }
+
+  slider.addEventListener("input", showGuess);
+  ballot.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const yes = new FormData(ballot).get("vote") === "yes";
+    const { agree, percent, points } = resultFor(round, yes, slider.valueAsNumber);
+    result.querySelectorAll(".votes span").forEach((seat, i) => {
+      seat.classList.toggle("yes", i < agree);
+    });
+    summary.textContent = `${agree} of ${players} agreed (${percent}%). You guessed ${guess.value} and scored ${points} out of 100.`;
+    if (round === 0) {
+      updateRecall(`${percent}%. That’s ${agree} of ${players} people. You guessed ${guess.value}.`);
+    }
+    next.textContent = round === rounds.length - 1 ? "Play again" : "Next statement";
+    ballot.hidden = true;
+    result.hidden = false;
+    summary.focus();
+  });
+  next.addEventListener("click", () => {
+    round = (round + 1) % rounds.length;
+    prompt.textContent = rounds[round].prompt;
+    ballot.reset();
+    showGuess();
+    result.hidden = true;
+    ballot.hidden = false;
+    prompt.focus();
+  });
+
+  updateRecall();
+  showGuess();
+  card.querySelector<HTMLElement>(".example")!.hidden = true;
+  ballot.hidden = false;
+</script>
+
+<style>
+  .roomful {
+    --border: 2px solid #201c1c;
+    margin: 2.25rem 0;
+    padding: 0 clamp(1rem, 4vw, 2rem) 1.5rem;
+    border: var(--border);
+    border-radius: 1.25rem;
+    box-shadow: 0 5px #201c1c;
+    color-scheme: light;
+    color: #201c1c;
+    background: #fff9ec;
+    line-height: 1.4;
+  }
+  .roomful, .prompt, .result p { scroll-margin-top: 7rem; }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-bottom: var(--border);
+    padding-block: 0.9rem;
+    font-size: 0.9rem;
+  }
+  figcaption b {
+    display: block;
+    font-size: 1.25rem;
+    letter-spacing: -0.04em;
+  }
+  figcaption svg { width: clamp(3.5rem, 15vw, 5.25rem); height: auto; }
+  .roomful .prompt {
+    margin: 1.5rem 0;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .roomful .example { margin-bottom: 0; }
+  fieldset, .prediction, .votes {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  fieldset label, button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex: 1;
+    min-height: 3.125rem;
+    border-radius: 0.85rem;
+    border: var(--border);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px #201c1c;
+  }
+  fieldset label:has(:checked) {
+    box-shadow: none;
+    transform: translateY(3px);
+    background: #a1e7c6;
+  }
+  fieldset label:last-child:has(:checked) { background: #ffbad9; }
+  input { cursor: pointer; accent-color: #201c1c; }
+  input[type="radio"] { width: 1rem; height: 1rem; }
+  .prediction {
+    margin-top: 1.5rem;
+    justify-content: space-between;
+    font-size: 1rem;
+    font-weight: 550;
+  }
+  output { font-size: 1.5rem; font-weight: 750; }
+  input[type="range"] { width: 100%; min-height: 2.75rem; display: block; }
+  button { margin-top: 0.75rem; width: 100%; background: #ffde56; }
+  button:hover { background: #ffcb32; }
+  :is(button, input[type="range"], .prompt, .result p):focus-visible,
+  fieldset label:has(:focus-visible) {
+    outline: 3px solid #4f39f6;
+    outline-offset: 4px;
+  }
+  .votes { gap: 0.2rem; }
+  .votes span {
+    flex: 1;
+    height: 2rem;
+    border: 1px solid;
+    border-radius: 0.25rem;
+    background: #ffbad9;
+  }
+  .votes .yes { background: #a1e7c6; }
+  .result p { font-weight: 600; }
+  @media (max-width: 375px) {
+    fieldset { gap: 0.45rem; font-size: 0.95rem; }
+    fieldset label { flex: 1 0 auto; gap: 0.3rem; }
+    .votes { gap: 1px; }
+  }
+  @media print {
+    .roomful form, .roomful .result { display: none; }
+    .roomful .example[hidden] { display: block !important; }
+  }
+</style>

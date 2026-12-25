@@ -42,6 +42,12 @@ const projectJourney: Record<string, ProjectJourneyDestination> = {
       "An original mobile ice-sliding puzzle game built as a creative reset.",
   },
   "/projects/slipspire": {
+    title: "Roomful",
+    href: "/projects/roomful",
+    description:
+      "Sixteen party games for up to 24 friends, built because I only had five whiteboards.",
+  },
+  "/projects/roomful": {
     title: "Hakea Fire",
     href: "/projects/hakea-fire",
     description:
