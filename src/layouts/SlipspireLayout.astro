@@ -1,0 +1,134 @@
+---
+import { Image } from "astro:assets";
+import NavBar from "@components/NavBar.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import icon from "../assets/projects/slipspire/app-icon.webp";
+import { pageTitle } from "../utils/seo";
+
+interface Props {
+  page: "support" | "privacy";
+  description: string;
+}
+
+const { page, description } = Astro.props;
+const support = page === "support";
+const heading = support ? "Slipspire support" : "Slipspire privacy policy";
+const canonicalUrl = `/slipspire/${page}`;
+---
+
+<BaseLayout
+  title={pageTitle(support ? "Slipspire support for iPhone" : heading)}
+  headline={heading}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  imageUrl={icon.src}
+  imageWidth={icon.width}
+  imageHeight={icon.height}
+  imageType="image/webp"
+  imageAlt="Slipspire’s blue skater in a pink scarf"
+  openGraph={{ type: "website" }}
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Slipspire", url: "/projects/slipspire" },
+    { name: heading, url: canonicalUrl },
+  ]}
+>
+  <NavBar />
+  <main id="main-content">
+    <header class="band page-hero-band">
+      <div class="band__frame">
+        <div class="masthead">
+          <Image
+            src={icon}
+            width={96}
+            height={96}
+            densities={[1, 2]}
+            alt=""
+            loading="eager"
+          />
+          <div>
+            <p class="page-hero__eyebrow">iPhone game by Dan Ferguson</p>
+            <h1 class="page-hero__title">{heading}</h1>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="band">
+      <div class="band__frame">
+        <div class="prose-shell">
+          <article data-pagefind-body>
+            <slot />
+          </article>
+          <nav aria-label="More about Slipspire">
+            {
+              support ? (
+                <a href="/slipspire/privacy">Slipspire privacy policy</a>
+              ) : (
+                <a href="/slipspire/support">Slipspire support</a>
+              )
+            }
+            <a href="/projects/slipspire">How I built Slipspire</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .band__frame {
+    padding-block: clamp(2rem, 4vw, 3rem);
+  }
+
+  .masthead,
+  .prose-shell {
+    width: min(100%, 44rem);
+    margin-inline: auto;
+  }
+
+  .masthead {
+    display: flex;
+    gap: clamp(1rem, 3vw, 1.75rem);
+    align-items: center;
+  }
+
+  .masthead img {
+    width: clamp(4rem, 10vw, 6rem);
+    height: auto;
+    border-radius: 22%;
+  }
+
+  .page-hero__eyebrow {
+    margin-bottom: 0.5rem;
+  }
+
+  .page-hero__title {
+    max-width: none;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .prose-shell {
+    padding-block: 0;
+    overflow-wrap: anywhere;
+  }
+
+  article :global(h2) {
+    margin-top: 1.6em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 32rem) {
+    .masthead {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

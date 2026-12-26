@@ -1,0 +1,59 @@
+---
+import SlipspireLayout from "@layouts/SlipspireLayout.astro";
+import { createContactMailto } from "../../utils/contact-links";
+
+const mailto = createContactMailto({
+  subject: "Slipspire privacy",
+  body: "G’day Dan,\n\n",
+});
+---
+
+<SlipspireLayout
+  page="privacy"
+  description="See what Slipspire saves on your iPhone, how to delete your game data and how Dan Ferguson handles support emails and privacy requests."
+>
+  <p>Last updated <time datetime="2026-12-26">26 December 2026</time></p>
+  <p>
+    Slipspire works offline without an account. The game doesn’t send me any
+    personal information, moves or scores. I don’t sell or share player data.
+  </p>
+  <p>
+    The game doesn’t ask for device permissions. It has no ads, in-app
+    purchases, analytics, tracking or third-party software development kits.
+  </p>
+
+  <h2>What stays on your iPhone</h2>
+  <p>
+    Slipspire saves your settings, best move counts, stars and completed
+    challenges on your iPhone. It remembers your moves on unfinished courses
+    so you can pick up where you left off. It updates these records as you
+    play and keeps a previous local save for recovery. I don’t have a copy.
+  </p>
+  <p>
+    To delete the game and its local data, open <strong>Settings</strong> on
+    your iPhone, then <strong>General</strong> and <strong>iPhone Storage</strong>.
+    Choose <strong>Slipspire</strong>, tap <strong>Delete App</strong> and
+    confirm. Apple’s <a href="https://support.apple.com/en-au/108429">Offload
+    App option</a> keeps the saved data.
+  </p>
+
+  <h2>Apple backups and diagnostics</h2>
+  <p>
+    Depending on your settings, <a href="https://support.apple.com/en-au/108770">iCloud
+    Backup</a> may include your game data. You manage those backups separately.
+    If you opt in to <a href="https://www.apple.com/au/legal/privacy/data/en/app-analytics/">sharing
+    analytics with app developers</a>, Apple may share crash reports and usage
+    statistics with me.
+  </p>
+
+  <h2>If you email me</h2>
+  <p>
+    I receive your email address, message and any attachments you choose to
+    send. I use them to reply and investigate the issue. Emails may stay in
+    my inbox after we finish talking.
+  </p>
+  <p>
+    For privacy questions or to ask me to delete your support emails,
+    contact me at <a href={mailto}>gday@danferg.com</a>.
+  </p>
+</SlipspireLayout>

@@ -1,0 +1,61 @@
+---
+import SlipspireLayout from "@layouts/SlipspireLayout.astro";
+import { createContactMailto } from "../../utils/contact-links";
+
+const mailto = createContactMailto({
+  subject: "Slipspire support",
+  body: "G’day Dan,\n\n",
+});
+---
+
+<SlipspireLayout
+  page="support"
+  description="Get help with Slipspire on iPhone. Find out how to move, change controls, earn stars and resume a course, or email Dan Ferguson for support."
+>
+  <p>
+    Need a hand? Email me at <a href={mailto}>gday@danferg.com</a>. If something
+    went wrong, tell me which course you were on, your last move and what
+    happened. Your iPhone model and iOS version can help too.
+  </p>
+
+  <h2>How do I move?</h2>
+  <p>
+    Swipe up, down, left or right. The skater looks where you’re aiming. Lift
+    your finger to glide or slide back to where you started to cancel.
+  </p>
+  <p>
+    Use walls and crystals to stop and line up your next move. Glide through
+    the mint green beacon to finish. You can swipe again as you approach a stop
+    to line up the next glide.
+  </p>
+
+  <h2>Can I tap instead?</h2>
+  <p>
+    Open <strong>Settings</strong> in Slipspire and turn on <strong>Direction
+    buttons</strong>. They appear automatically with VoiceOver. You can also
+    adjust swipe sensitivity, reduce motion or turn off sound effects and haptics.
+  </p>
+
+  <h2>What if I get stuck?</h2>
+  <p>
+    Tap <strong>Undo</strong> to take back a move or <strong>Clue</strong> for
+    a hint. Still stuck? Tap <strong>Show move</strong> to see the next swipe.
+    You can still earn all three stars, but you’ll need to finish without
+    <strong>Show move</strong> to earn the Solo feather.
+  </p>
+
+  <h2>How do I earn three stars?</h2>
+  <p>
+    Earn one for finishing, one for matching the target move count and one
+    for finishing without Undo. Stars carry over between attempts. Tap
+    <strong>Restart</strong> for another shot at a clean run.
+  </p>
+
+  <h2>Where’s my progress?</h2>
+  <p>
+    Tap <strong>Resume</strong> on the home screen or open <strong>Courses</strong>
+    and choose an unfinished course. Slipspire saves your progress on your
+    iPhone. It doesn’t sync between devices. Deleting the app also deletes
+    your local progress, so email me before trying a reinstall.
+  </p>
+</SlipspireLayout>
