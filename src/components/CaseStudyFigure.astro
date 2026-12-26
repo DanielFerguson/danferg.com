@@ -13,6 +13,7 @@ export interface Props {
   number: string | number;
   label: string;
   layout?: "single" | "two-up" | "three-up";
+  portrait?: boolean;
   items: CaseStudyImage[];
 }
 
@@ -20,6 +21,7 @@ const {
   number,
   label,
   layout = "single",
+  portrait = false,
   items,
 } = Astro.props;
 
@@ -37,6 +39,7 @@ const imageSizes = {
 <figure
   class="case-study-figure"
   data-layout={layout}
+  data-portrait={portrait || undefined}
   aria-label={`${accessibleLabel}, figure ${figureNumber}`}
 >
   <figcaption class="case-study-figure__bar">
@@ -57,7 +60,7 @@ const imageSizes = {
               fallbackFormat="webp"
               alt={image.alt}
               widths={[480, 720, 960, 1280]}
-              sizes={imageSizes[layout]}
+              sizes={portrait ? "(max-width: 400px) 80vw, 340px" : imageSizes[layout]}
               loading="lazy"
               decoding="async"
             />
@@ -170,6 +173,38 @@ const imageSizes = {
     .case-study-figure[data-layout="two-up"] .case-study-figure__media,
     .case-study-figure[data-layout="three-up"] .case-study-figure__media {
       aspect-ratio: 16 / 10;
+    }
+  }
+
+  /* A portrait screen needs enough height for the board labels to be read. */
+  .case-study-figure[data-portrait] .case-study-figure__media {
+    aspect-ratio: auto;
+    height: 42rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    background:
+      radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--signal) 10%, transparent), transparent 68%),
+      var(--paper-subtle);
+  }
+
+  .case-study-figure[data-portrait] .case-study-figure__media :global(picture) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .case-study-figure[data-portrait] .case-study-figure__media :global(img) {
+    width: auto;
+    height: auto;
+    max-height: 100%;
+    max-width: min(100%, 22rem);
+    border-radius: var(--radius-md);
+    box-shadow: 0 0.8rem 2rem rgb(15 17 26 / 15%);
+  }
+
+  @media (max-width: 760px) {
+    .case-study-figure[data-portrait] .case-study-figure__media,
+    .case-study-figure[data-portrait] .case-study-figure__media :global(picture) {
+      height: auto;
     }
   }
 </style>

@@ -39,7 +39,7 @@ const projectJourney: Record<string, ProjectJourneyDestination> = {
     title: "Slipspire",
     href: "/projects/slipspire",
     description:
-      "An original mobile ice-sliding puzzle game built as a creative reset.",
+      "An ice-sliding puzzle game I made for my wife, first in Godot and then as a native iPhone app.",
   },
   "/projects/slipspire": {
     title: "Roomful",

@@ -1,24 +1,26 @@
 ---
 layout: ../../layouts/ProjectLayout.astro
 title: Slipspire
-seoTitle: "Slipspire: an ice-sliding puzzle game for mobile"
-description: An original, swipe-driven ice-sliding puzzle game for mobile, built as a creative reset and a return to the mechanics that first drew me into computer science.
+seoTitle: Slipspire, an ice-sliding puzzle game for iPhone
+description: I made an ice-sliding puzzle game for my wife. When I rebuilt it for iPhone, I realised I’d given away most of the puzzle before you’d even lifted your thumb.
 tags:
   - Game design
-  - Mobile development
+  - Swift
+  - SwiftUI
   - Godot
 featured: false
 period: "2026"
-status: Unreleased / active development
+status: Unreleased / playtesting on iPhone
 role: Solo creator / game design / engineering / art direction
 externalUrl: https://github.com/DanielFerguson/slipspire
-externalLabel: View source on GitHub
+externalLabel: Original Godot project on GitHub
 imageKey: slipspire
-imageAlt: Three current Slipspire screens showing the home destination, a Foundation Campaign puzzle, and the course-completion panel.
+imageAlt: Slipspire on iPhone showing the home screen, the locked beacon in Clockwork Vault and a three-star finish on First Glide.
 caseStudyLabel: Personal game project
-visualLabel: CURRENT_BUILD / HOME_GAMEPLAY_COMPLETION
+visualLabel: Slipspire on iPhone
 canonicalUrl: /projects/slipspire
 publishedDate: "2026-07-16"
+updatedDate: "2026-12-26"
 ---
 
 import CaseStudyFigure from "../../components/CaseStudyFigure.astro";
@@ -26,183 +28,195 @@ import CaseStudyDataBand from "../../components/CaseStudyDataBand.astro";
 import CaseStudyMotion from "../../components/CaseStudyMotion.astro";
 import home from "../../assets/projects/slipspire/home.webp";
 import courses from "../../assets/projects/slipspire/courses.webp";
+import firstGlide from "../../assets/projects/slipspire/first-glide.webp";
 import gameplayFoundation from "../../assets/projects/slipspire/gameplay-foundation.webp";
 import gameplayPowder from "../../assets/projects/slipspire/gameplay-powder.webp";
 import gameplayMechanisms from "../../assets/projects/slipspire/gameplay-mechanisms.webp";
+import gameplaySummit from "../../assets/projects/slipspire/gameplay-summit.webp";
 import completion from "../../assets/projects/slipspire/completion.webp";
-import powderConcept from "../../assets/projects/slipspire/powder-concept.webp";
+import summitComplete from "../../assets/projects/slipspire/summit-complete.webp";
+import chapters from "../../assets/projects/slipspire/chapters.webp";
 import appIcon from "../../assets/projects/slipspire/app-icon.webp";
 
 export const currentBuild = [
   {
-    value: "12",
-    title: "Foundation courses",
-    detail: "The deliberately bounded first release campaign.",
+    value: "51",
+    title: "Courses",
+    detail: "Eight chapters from Foundation to Summit.",
   },
   {
-    value: "33",
-    title: "Preview courses",
-    detail: "Six opt-in chapters for testing advanced mechanics.",
+    value: "343",
+    title: "Minimum moves",
+    detail: "The shortest routes through all 51 courses added together.",
   },
   {
-    value: "584",
-    title: "Automated checks",
-    detail: "Gameplay, saves, input, content, flow, and release boundaries.",
+    value: "153",
+    title: "Stars",
+    detail: "One each for finishing, matching the target and finishing without Undo.",
   },
   {
-    value: "0.2.0-dev",
-    title: "Current version",
-    detail: "Playable and substantial, but intentionally unreleased.",
+    value: "7",
+    title: "Whiteout replays",
+    detail: "You get a second and a half to study the board before the snow rolls in.",
   },
 ];
 
-## Why I started building a puzzle game
+## A game for my wife
 
-Slipspire started right after I wound down [Communiti Labs](/projects/communitilabs) and took some time off. After years of product strategy, customer work, fundraising, and running a company, I didn't want my next project to begin with a market map. I wanted to follow curiosity and make something purely for the fun of how a rule feels.
+My wife loves those little games you can pick up for five minutes and then have an awful lot of trouble putting down. I wanted to make one for her.
 
-My wife loves small, self-contained games you can pick up in a spare moment and still find surprisingly hard to put down, and I wanted to make one for her. The idea also went much further back. Growing up, I loved the frozen-floor and ice-gym puzzles in the Pokémon games (FireRed, LeafGreen, Sapphire, Emerald, and Diamond). You picked a direction, committed to it, and kept sliding until something stopped you. One small rule turned a tight room into something you had to read and mentally rehearse before moving. That mechanic stuck with me, and game design is the reason I ended up in computer science in the first place.
+I’d just wound down [Communiti Labs](/projects/communitilabs) and taken some time off. After years of fundraising, working with customers and running a company, I quite liked the idea of building something without having to work out how big the market was for it.
 
-Slipspire is an original mobile puzzle game built around that ice-sliding tradition, rather than a recreation of any Pokémon map, character, world, or story. The levels, name, visual identity, mascot, progression, and supporting systems are all its own.
+Game design was what got me into computer science in the first place. Growing up, I loved the ice puzzles in the Pokémon games. I played FireRed, LeafGreen, Sapphire, Emerald and Diamond. You could be a couple of squares away from where you wanted to go and have to work your way around the entire room to get there.
 
-## The rule at the centre of it
+I built the first version of Slipspire in Godot. You swipe in one of four directions and keep sliding until you hit something. You can’t steer. A crystal that’s in your way on one move might be the only thing that’ll stop you in the right spot on the next one.
 
-The interaction stays deliberately small: pick one of four directions and commit to the glide. Your character slides across the ice until a wall, crystal, boundary, or another mechanic stops or redirects them, and hitting the goal ends the move straight away.
-
-Once you're sliding, you can't steer, so the whole puzzle comes down to reading where you'll stop. Every crystal pulls double duty: it might block the direct line, or it might be the exact brake you need to line up the next turn. The best courses make you move away from the goal first, find a better landing point, and stitch a route together one stop at a time.
-
-On a phone, that fits a swipe naturally. Dragging previews the path and stopping point before you let go, blocked directions show up clearly before you waste a move, and optional direction buttons are there if you prefer tapping.
-
-<CaseStudyMotion
-  number="02"
-  label="Core loop: preview, commit, glide"
-  src="/images/projects/slipspire/first-glide.gif"
-  poster={gameplayFoundation}
-  width={360}
-  height={640}
-  alt="Slipspire's first course previewing a rightward route, sliding the mascot across the ice, and displaying the three-medal completion panel."
-  caption="A development-renderer capture of the first course: preview the stopping point, commit to the swipe, then clear the course. The static gameplay image is shown when reduced motion is preferred."
-/>
-
-Building a game has also given me room to bounce between puzzle design, interaction, illustration, animation, sound, progression, and all the tiny details that make a tap or collision feel right. It's been a good reminder that software can be playful as well as useful.
+I wanted to play it on my iPhone, so I went back to the Godot project and rebuilt the game from scratch in Swift and SwiftUI. I adapted the original 45 courses and added six more for the final chapter, Summit.
 
 <CaseStudyFigure
-  number="03"
-  label="Current build: home screen and campaign"
+  number={1}
+  label="Slipspire on iPhone"
   layout="two-up"
+  portrait
   items={[
     {
       src: home,
-      alt: "Slipspire's current home screen with its round scarf-wearing mascot, Foundation Campaign progress, and Start Sliding, Courses, and Settings actions.",
-      caption:
-        "The current Home destination establishes the frozen-spire world while keeping the next action immediate.",
+      alt: "Slipspire’s round, blue skater in a pink scarf above the Start sliding button.",
+      caption: "Once you’ve started a puzzle, you can pick up where you left off. The game saves your moves on the phone.",
       fit: "contain",
     },
     {
       src: courses,
-      alt: "Slipspire's Foundation Campaign browser showing the first course available and later courses locked in a two-column progression.",
-      caption:
-        "The 12-course Foundation Campaign teaches the base movement vocabulary before the preview chapters add new rules.",
+      alt: "The 12 Foundation courses, with First Glide available and the other 11 locked.",
+      caption: "I kept the original 12 courses together in Foundation. Each one you finish opens the next.",
       fit: "contain",
     },
   ]}
 />
 
-## What's in the current build
+## Why I took the arrows out
 
-Slipspire currently sits at an unreleased `0.2.0-dev` build in Godot. To keep the first release bounded, I capped the Foundation Campaign at 12 courses, climbing from a one-move introduction up to larger boards with deceptive lines and 15-move target routes.
+One of the things I’d carried across from Godot was a preview of each move. I could put my thumb down, drag it in each direction and see exactly where I’d end up, all without making a move.
 
-The surrounding game loop is already wired up: Home, chapter and course selection, gameplay, completion, settings, hints, undo, restart, progression, local saves, and three medals per course (one for clearing, one for matching the target move count, and a clean medal for finishing without undo or restart).
+I found the arrows made the game too easy. Working out where I’d stop was the bit I’d enjoyed as a kid, and here I was drawing it on the ice.
 
-Sitting behind that release campaign is a separate developer-preview curriculum: six opt-in chapters with 33 extra courses testing Powder that stops a slide, one-way ridges, turning currents, movable blocks, fragile ice, pressure and persistent switches, gates, runes, goal seals, and an optional post-clear Whiteout mode. Those chapters are a sandbox for seeing where the game could go next, kept out of the first release until playtesting shows which mechanics actually read clearly and feel fun to solve.
+I did like the way the little skater looked in the direction I was swiping. That told me the phone had picked up what I was trying to do. So I kept the eyes and got rid of the arrows and the line across the ice.
 
-<CaseStudyDataBand label="2026: current build" items={currentBuild} />
+<CaseStudyMotion
+  number={2}
+  label="First Glide"
+  src="/images/projects/slipspire/first-glide.webp"
+  poster={firstGlide}
+  width={506}
+  height={1000}
+  alt="The skater slides right into the green beacon and earns three stars for finishing First Glide in one move."
+  caption="I recorded the first course in the iPhone simulator. As soon as you cross the beacon, you’re done."
+/>
+
+The second course takes two swipes, up then left. If you did that quickly, the game ignored the second swipe because the skater was still travelling up the board. Now you can swipe left while you’re still moving up. The game remembers that swipe and turns you left as soon as you hit the wall.
+
+By the end of Foundation the beacon is only two squares to your left and three up. The shortest way to get there takes 15 swipes.
 
 <CaseStudyFigure
-  number="04"
-  label="Foundation: from long route to reward"
+  number={3}
+  label="The last puzzle in Foundation and the first three stars"
   layout="two-up"
+  portrait
   items={[
     {
       src: gameplayFoundation,
-      alt: "Slipspire course White Horizon showing a ten-by-ten ice board with crystals, the mascot, a goal beacon, move counter, hint, undo, and restart controls.",
-      caption:
-        "White Horizon is the twelfth Foundation course: a larger board built entirely from the base ice-and-stopping-point vocabulary.",
+      alt: "White Horizon starts in the bottom right corner. A crystal sits immediately above the skater, with the beacon three rows up and two columns left.",
+      caption: "In White Horizon, how would you get onto the same row as the beacon?",
       fit: "contain",
     },
     {
       src: completion,
-      alt: "Slipspire's completion panel awarding clear, target, and clean medals after First Glide is completed in one move.",
-      caption:
-        "Completion makes three different kinds of mastery visible without turning the small game into a live service.",
+      alt: "First Glide’s result screen showing a crowned skater, the Solo feather and stars for Clear, Target and Clean.",
+      caption: "On First Glide you can earn all three stars with one swipe. You also get the Solo feather if you finish without asking the game to show you a move.",
       fit: "contain",
     },
   ]}
 />
 
-## Keeping the rules deterministic and learnable
+## How small can a puzzle be?
 
-Throwing new mechanics onto a board is easy enough, though it's just as easy to bury what made the base game readable. Each preview chapter follows a simple ladder: introduce one unfamiliar rule in a small, obvious board, combine it with existing geometry over the next few courses, and reserve capstones for bringing two established ideas together without crowding the screen with symbols.
+Clockwork Vault has just 15 squares. There’s a rune in the bottom left corner that you need to collect before the beacon will work. On the way there you can open a gate, then quite easily close it again by sliding back over the same lever.
 
-Under the hood, the full game state is deterministic. Player position, blocks, fractures, switches, gates, runes, and goal conditions are all resolved in the model before any animation plays out. The exact same rules drive live play, swipe previews, undo, failure states, validation, and a breadth-first solver that verifies every target route.
-
-Keeping simulation and presentation separate means I can tweak visuals and motion without accidentally altering a puzzle. It also lets an offline level factory generate and rank candidate boards, while leaving final selection to a human. A solver can prove a course is solvable, though it can't tell you whether it's understandable or fun.
+It takes at least 11 moves to get through that little room.
 
 <CaseStudyFigure
-  number="05"
-  label="Developer preview: expanding the vocabulary"
+  number={4}
+  label="Deep Powder and Clockwork Vault"
   layout="two-up"
+  portrait
   items={[
     {
       src: gameplayPowder,
-      alt: "Slipspire developer-preview course Deep Powder showing pale stopping tiles, crystals, the mascot, and the goal on a compact board.",
-      caption:
-        "Powder changes the stopping rule: entering it ends the current glide, creating a softer and more flexible kind of brake.",
+      alt: "Deep Powder has four snowflakes and three crystals on a five-by-five board.",
+      caption: "A snowflake stops you on its square. A crystal stops you one square short. That difference gives you a way into the beacon in Deep Powder.",
       fit: "contain",
     },
     {
       src: gameplayMechanisms,
-      alt: "Slipspire developer-preview course Clockwork Vault showing switches, linked gates, a rune, crystals, the mascot, and a sealed goal.",
-      caption:
-        "Clockwork Vault combines the preview system’s pressure plates, switches, gates, runes, and sealed goal in one compact capstone.",
+      alt: "Clockwork Vault has two gates, a pressure plate, a lever and a rune on a board five squares wide and three high.",
+      caption: "The dotted lines show which gate each switch controls. You have to come to a stop on the pressure plate, but you can slide straight over the lever.",
       fit: "contain",
     },
   ]}
 />
 
-## Directing the art with AI
+I used AI to generate the artwork, including the skater, the ice and the illustrations for each chapter. One of the early ice textures looked great on its own. It had all these fine cracks running through it.
 
-Because I'm working solo and can't illustrate a whole world by hand at this pace, I've used AI-generated imagery to explore environments, board materials, sprites, mechanic states, UI textures, chapter concepts, mascot poses, and the app icon.
-
-Most of the work goes into rejecting things rather than keeping the first decent output: holding the visual language together, keeping the mascot recognisable across poses, processing assets for runtime use, and keeping text, state, routes, focus, motion, and accessibility in live code. One early ice texture looked great on its own, for example, until I noticed its fine fracture lines looked too much like breakable ice. I threw it out and generated a cleaner surface without cracks or misleading lines. In a puzzle game, decoration can't lie about the rules.
-
-Every prompt, selected asset, runtime role, and retired prototype is logged in the repository so the provenance stays clear.
+In the Fracture chapter, the first time you cross a patch of thin ice it cracks. The next time you fall through. If I’m going to ask someone to remember which bits of ice they can still skate on, I can’t put cracks in for decoration. I threw out the texture.
 
 <CaseStudyFigure
-  number="06"
-  label="Art direction: from chapter concept to icon"
+  number={5}
+  label="The chapter illustrations and app icon"
   layout="two-up"
+  portrait
   items={[
     {
-      src: powderConcept,
-      alt: "Slipspire Powder chapter concept art showing the small round mascot gliding upward through a tall crystalline frozen spire.",
-      caption:
-        "A generated Powder chapter concept helped establish the scale, palette, and sense of ascent for the wider world.",
+      src: chapters,
+      alt: "Seven illustrated strips of snowfields, ridges, wind, ice blocks, cracked ice, a bronze gate and a mountain summit.",
+      caption: "I used the original Foundation illustration as a reference for the other seven. The app crops each banner out of this one image.",
       fit: "contain",
     },
     {
       src: appIcon,
-      alt: "Slipspire's current square app icon showing the white-and-cyan round mascot and magenta scarf inside a dark crystalline spire.",
-      caption:
-        "The current generated icon preserves the same mascot and palette in a silhouette designed to remain readable at launcher size.",
+      alt: "A smiling blue skater in a pink scarf gliding between the dark blue ice spires on the app icon.",
+      caption: "I kept the skater and the pink scarf from the Godot version.",
       fit: "contain",
     },
   ]}
 />
 
-## Where it stands
+## Testing the game
 
-Even with 584 automated checks and a playable campaign, Slipspire isn't in the App Store yet. An iOS developer-preview project and a Foundation-only release path are set up, though signing, physical device testing, touch and safe-area checks, playtests with unfamiliar players, final support and privacy URLs, and store submission still sit ahead.
+I wrote a solver that tries every move from each position it can reach. Being back on the same square can mean quite a different thing if you’ve moved a block, opened a gate or cracked the ice behind you. The solver keeps track of all of that and works backwards from the beacon to find the shortest route.
 
-Android is still on the eventual list, though I'd rather get one mobile release pipeline working cleanly first. The screenshots and GIF on this page come straight from the real Godot Mobile renderer as development captures, so they show where the build is right now rather than finished store readiness.
+<CaseStudyDataBand label="The iPhone build" items={currentBuild} />
 
-There's no App Store or Google Play link to share yet. For now, the source code, development history, release boundary, tests, and art logs live in the [Slipspire GitHub repository](https://github.com/DanielFerguson/slipspire). I started it hoping to build a small game my wife would enjoy, and even unfinished it's been a welcome return to making software just to see an idea come to life on a screen.
+If I’m fiddling with the animation of the skater falling through the ice, I don’t particularly want to play my way back to that spot every time I change it. I built a little playtest menu so I can jump straight to the move before the ice breaks, repeat it as often as I like and go back to my own game with my score and undo history intact.
+
+<CaseStudyFigure
+  number={6}
+  label="First Light, the last course in Summit"
+  layout="two-up"
+  portrait
+  items={[
+    {
+      src: gameplaySummit,
+      alt: "First Light starts at the top of a seven-by-seven board. Two runes, a lever and a gate stand between the skater and the sealed beacon.",
+      caption: "You need both runes to open the seal. There’s just one way to finish in 18 moves.",
+      fit: "contain",
+    },
+    {
+      src: summitComplete,
+      alt: "The Summit reached screen after First Light, with all 51 beacons lit and 153 stars collected.",
+      caption: "The solver earned those 153 stars. One of my automated tests plays through the whole game using the shortest route on each course.",
+      fit: "contain",
+    },
+  ]}
+/>
+
+I’m still playtesting Slipspire on my iPhone. The native build is local and I haven’t released it yet. You can find the [original Godot project on GitHub](https://github.com/DanielFerguson/slipspire).
