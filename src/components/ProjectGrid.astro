@@ -1,4 +1,6 @@
 ---
+import { getProjectStatus } from "../utils/project-assets";
+
 interface ProjectModule {
   url: string;
   frontmatter: {
@@ -9,6 +11,7 @@ interface ProjectModule {
     period?: string;
     role?: string;
     status?: string;
+    appStore?: { live: boolean };
   };
 }
 
@@ -23,6 +26,7 @@ const { projects } = Astro.props as Props;
   {
     projects.map((project) => {
       const isHighlight = Boolean(project.frontmatter.highlight);
+      const status = getProjectStatus(project.frontmatter);
 
       return (
         <a
@@ -38,11 +42,7 @@ const { projects } = Astro.props as Props;
           <span class="project-cell__top">
             <span class="project-cell__meta">
               {isHighlight && <span class="project-cell__badge">Featured</span>}
-              {project.frontmatter.status && (
-                <span class="project-cell__status">
-                  {project.frontmatter.status}
-                </span>
-              )}
+              {status && <span class="project-cell__status">{status}</span>}
             </span>
             {project.frontmatter.period && (
               <span class="project-cell__period">

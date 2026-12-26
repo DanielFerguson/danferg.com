@@ -1,11 +1,13 @@
 ---
 import type SEO from "types/SEO";
-import { getImage, Picture } from "astro:assets";
+import { getImage, Image, Picture } from "astro:assets";
 import BaseLayout from "./BaseLayout.astro";
 import NavBar from "@components/NavBar.astro";
 import ConversionEndcap from "@components/ConversionEndcap.astro";
 import {
+  getProjectAppIcon,
   getProjectExternalUrl,
+  getProjectStatus,
   getProjectScreenshot,
 } from "../utils/project-assets";
 import { getNextProject } from "../data/project-journey";
@@ -13,7 +15,11 @@ import { createContactMailto } from "../utils/contact-links";
 import { pageTitle } from "../utils/seo";
 
 const { frontmatter } = Astro.props;
-const projectUrl = getProjectExternalUrl(frontmatter);
+const status = getProjectStatus(frontmatter);
+const { appStore } = frontmatter;
+const storeUrl = appStore?.live ? appStore.url : null;
+const appIcon = frontmatter.appIconKey && getProjectAppIcon(frontmatter.appIconKey);
+const projectUrl = storeUrl || getProjectExternalUrl(frontmatter);
 const siteOrigin = Astro.site?.origin ?? "https://danferg.com";
 const parsedProjectUrl = projectUrl ? new URL(projectUrl, siteOrigin) : null;
 const projectLinkIsExternal =
@@ -22,7 +28,9 @@ const projectLinkHref =
   parsedProjectUrl && !projectLinkIsExternal
     ? `${parsedProjectUrl.pathname}${parsedProjectUrl.search}${parsedProjectUrl.hash}`
     : projectUrl;
-const projectLinkLabel = frontmatter.externalLabel || "Visit project";
+const projectLinkLabel = storeUrl
+  ? "Download on the App Store"
+  : frontmatter.externalLabel || "Visit project";
 const projectScreenshot = getProjectScreenshot(frontmatter.imageKey);
 const projectSocialImage = await getImage({
   src: projectScreenshot,
@@ -36,29 +44,36 @@ const screenshotAlt =
   frontmatter.imageAlt || `${frontmatter.title} product interface screenshot`;
 const caseStudyLabel = frontmatter.caseStudyLabel || "Case study";
 const nextProject = getNextProject(frontmatter.canonicalUrl);
-const contactTitle = `Interested in ${frontmatter.title}, or how it was built?`;
-const contactDescription =
+const contactTitle = appStore
+  ? `A question about ${frontmatter.title}?`
+  : `Interested in ${frontmatter.title}, or how it was built?`;
+const contactDescription = appStore?.feedback ||
   "I’m full-time as Head of Innovation at Spatial Media, so I have very limited consulting availability. I’m still glad to talk about how something was built, or introduce you to people I trust.";
 const contactMailto = createContactMailto({
   subject: `Enquiry after reading the ${frontmatter.title} case study`,
   body: `G'day Dan,\n\nI read your ${frontmatter.title} case study and would like to chat.\n\nA little context:\n`,
 });
 const endcapActions = [
-  {
+  ...(appStore ? [] : [{
     meta: "Get in touch",
     label: "Ask about this project",
     href: contactMailto,
-  },
+  }]),
   ...(projectUrl
     ? [
         {
-          meta: "Project link",
+          meta: storeUrl ? "iPhone" : "Project link",
           label: projectLinkLabel,
           href: projectLinkHref,
           external: projectLinkIsExternal,
         },
       ]
     : []),
+  ...(appStore ? [{
+    meta: "Help and feedback",
+    label: `${frontmatter.title} support`,
+    href: appStore.support,
+  }] : []),
   {
     meta: "Next project",
     label: nextProject.title,
@@ -111,12 +126,24 @@ const SEO: SEO & {
 
         <div class="project-header__main" data-motion-intro-item>
           <p class="page-hero__eyebrow">{caseStudyLabel}</p>
-          <h1>{frontmatter.title}</h1>
+          <h1 class:list={{ "project-header__app": appIcon }}>
+            {appIcon && (
+              <Image
+                src={appIcon}
+                alt=""
+                width={64}
+                height={64}
+                densities={[1, 2]}
+                loading="eager"
+              />
+            )}
+            {frontmatter.title}
+          </h1>
           <p class="project-header__lede">{frontmatter.description}</p>
           {projectUrl && (
             <div class="project-header__actions">
               <a
-                class="btn btn--secondary"
+                class:list={["btn", storeUrl ? "btn--primary" : "btn--secondary"]}
                 href={projectLinkHref}
                 target={projectLinkIsExternal ? "_blank" : undefined}
                 rel={projectLinkIsExternal ? "noopener noreferrer" : undefined}
@@ -131,7 +158,7 @@ const SEO: SEO & {
 
         <dl class="project-meta" data-motion-intro-item>
           {frontmatter.period && <div><dt>Period</dt><dd>{frontmatter.period}</dd></div>}
-          {frontmatter.status && <div><dt>Status</dt><dd>{frontmatter.status}</dd></div>}
+          {status && <div><dt>Status</dt><dd>{status}</dd></div>}
           {frontmatter.role && <div><dt>Role</dt><dd>{frontmatter.role}</dd></div>}
           {frontmatter.tags?.length > 0 && <div><dt>Disciplines</dt><dd>{frontmatter.tags.join(" · ")}</dd></div>}
         </dl>
@@ -207,6 +234,18 @@ const SEO: SEO & {
     font-weight: 500;
     line-height: 1.06;
     letter-spacing: -0.035em;
+  }
+
+  .project-header__app {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+  }
+
+  .project-header__app img {
+    width: 1.15em;
+    height: 1.15em;
+    border-radius: 22%;
   }
 
   .project-header__lede {

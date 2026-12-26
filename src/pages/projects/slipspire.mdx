@@ -10,10 +10,17 @@ tags:
   - Godot
 featured: false
 period: "2026"
-status: Unreleased / playtesting on iPhone
+status: Submitted for App Review
+appStore:
+  # Switch to true once the public listing opens on an iPhone.
+  live: false
+  url: https://apps.apple.com/app/id6852276407
+  support: /slipspire/support
+  feedback: If a swipe didn’t take you where you expected, tell me which course you were on and what you hit. A screenshot of the board helps too.
 role: Solo creator / game design / engineering / art direction
 externalUrl: https://github.com/DanielFerguson/slipspire
-externalLabel: Original Godot project on GitHub
+externalLabel: View Swift code on GitHub
+appIconKey: slipspire
 imageKey: slipspire
 imageAlt: Slipspire on iPhone showing the home screen, the locked beacon in Clockwork Vault and a three-star finish on First Glide.
 caseStudyLabel: Personal game project
@@ -69,7 +76,7 @@ I’d just wound down [Communiti Labs](/projects/communitilabs) and taken some t
 
 Game design was what got me into computer science in the first place. Growing up, I loved the ice puzzles in the Pokémon games. I played FireRed, LeafGreen, Sapphire, Emerald and Diamond. You could be a couple of squares away from where you wanted to go and have to work your way around the entire room to get there.
 
-I built the first version of Slipspire in Godot. You swipe in one of four directions and keep sliding until you hit something. You can’t steer. A crystal that’s in your way on one move might be the only thing that’ll stop you in the right spot on the next one.
+I built the [first version of Slipspire in Godot](https://github.com/DanielFerguson/slipspire/tree/add35f6521fe0375a6872b139f5f40aafc56e371). You swipe in one of four directions and keep sliding until you hit something. You can’t steer. A crystal that’s in your way on one move might be the only thing that’ll stop you in the right spot on the next one.
 
 I wanted to play it on my iPhone, so I went back to the Godot project and rebuilt the game from scratch in Swift and SwiftUI. I adapted the original 45 courses and added six more for the final chapter, Summit.
 
@@ -196,7 +203,7 @@ I wrote a solver that tries every move from each position it can reach. Being ba
 
 <CaseStudyDataBand label="The iPhone build" items={currentBuild} />
 
-If I’m fiddling with the animation of the skater falling through the ice, I don’t particularly want to play my way back to that spot every time I change it. I built a little playtest menu so I can jump straight to the move before the ice breaks, repeat it as often as I like and go back to my own game with my score and undo history intact.
+If I’m fiddling with the animation of the skater falling through the ice, I don’t particularly want to play my way back to that spot every time I change it. I built a little playtest menu into the development version so I can jump straight to the move before the ice breaks, repeat it as often as I like and go back to my own game with my score and undo history intact.
 
 <CaseStudyFigure
   number={6}
@@ -219,4 +226,8 @@ If I’m fiddling with the animation of the skater falling through the ice, I do
   ]}
 />
 
-I’m still playtesting Slipspire on my iPhone. The native build is local and I haven’t released it yet. You can find the [original Godot project on GitHub](https://github.com/DanielFerguson/slipspire).
+{frontmatter.appStore.live
+  ? "You can play all 51 courses for free on an iPhone running iOS 17 or later."
+  : "I’ve submitted Slipspire to Apple for review. All 51 courses will be free to play on an iPhone running iOS 17 or later."} There are no ads or in-app purchases. You can play offline and pick up where you left off without creating an account.
+
+I’ve put the [Swift source and the solver on GitHub](https://github.com/DanielFerguson/slipspire). If you’re curious about how the game remembers your moves, I’ve also written up [how to resume a course](/slipspire/support) and [what stays on your phone](/slipspire/privacy).

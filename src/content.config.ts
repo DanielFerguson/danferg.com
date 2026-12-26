@@ -104,6 +104,14 @@ const projects = defineCollection({
     role: z.string().min(1).optional(),
     externalUrl: z.url().optional(),
     externalLabel: z.string().min(1).optional(),
+    appStore: z
+      .object({
+        live: z.boolean(),
+        url: z.url().regex(/^https:\/\/apps\.apple\.com\/app\/id\d+$/),
+        support: canonicalPath,
+        feedback: z.string().min(1),
+      })
+      .optional(),
     caseStudyLabel: z.string().min(1).optional(),
     visualLabel: z.string().min(1).optional(),
     imageKey: z.string().min(1),

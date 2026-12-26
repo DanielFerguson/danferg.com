@@ -22,6 +22,7 @@ import murrayGreyAssociationAustraliaScreenshot from "../assets/projects/murray-
 import observerScreenshot from "../assets/projects/observer/screenshot.webp";
 import roomfulScreenshot from "../assets/projects/roomful/screenshot.png";
 import simplexlScreenshot from "../assets/projects/simplexl/screenshot.webp";
+import slipspireAppIcon from "../assets/projects/slipspire/app-icon.webp";
 import slipspireScreenshot from "../assets/projects/slipspire/screenshot.webp";
 import studListScreenshot from "../assets/projects/studlist/screenshot.webp";
 import swinLeadScreenshot from "../assets/projects/swin-lead/screenshot.webp";
@@ -84,12 +85,20 @@ export const projectAppIcons = {
   cadence: cadenceAppIcon,
   "cadence-ios": cadenceIOSAppIcon,
   mochi: mochiAppIcon,
+  slipspire: slipspireAppIcon,
 };
 
 export function getProjectAppIcon(key: string) {
   const icon = projectAppIcons[key as keyof typeof projectAppIcons];
   if (!icon) throw new Error(`Unknown project app icon key: ${key}`);
   return icon;
+}
+
+export function getProjectStatus(project: {
+  status?: string;
+  appStore?: { live: boolean };
+}) {
+  return project.appStore?.live ? "Available on the App Store" : project.status;
 }
 
 export function getProjectExternalUrl(project: {
